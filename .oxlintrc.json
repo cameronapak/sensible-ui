@@ -1,0 +1,9 @@
+{
+  "extends": ["./node_modules/outtrue/configs/all.json"],
+  "categories": { "correctness": "off" },
+  "rules": {
+    "outtrue/no-comments": "off",
+    "outtrue/prefer-shorthand": ["error", { "dvh": false }],
+    "outtrue/one-way-imports": ["error", { "layers": ["src/components", "src/pages"] }]
+  }
+}

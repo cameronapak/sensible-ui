@@ -22,6 +22,10 @@ export function ScopedDemo() {
             margin-inline: auto;
           }
 
+          p {
+            text-wrap: pretty;
+          }
+
           .comparison {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));

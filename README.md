@@ -303,6 +303,10 @@ bun run dev
 `bun run build` bundles the core and optional utility stylesheets into `dist`.
 `bun run build:site` renders the same demo used by the Bun preview into `dist/static` with its CSS for static hosting.
 
+Run `bun run lint` from the repository root to check `src` with [Outtrue](https://github.com/jakubkrehel/outtrue) and Oxlint. `bun run check` also runs it in CI. Outtrue checks JSX and imports, including the rule that components cannot import gallery pages. It does not lint CSS files or HTML inside example strings.
+
+[`.oxlintrc.json`](.oxlintrc.json) extends Outtrue’s `all` preset. We allow comments to explain browser workarounds and skip the viewport shorthand suggestion because Sensible UI’s `max-h-screen` already uses `100dvh`.
+
 ## Attributions
 
 > [!NOTE]

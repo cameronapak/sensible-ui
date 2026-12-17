@@ -4,6 +4,10 @@
   --container-width: 76rem;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 .docs-github-icon {
   color: black;
 }
@@ -29,7 +33,6 @@
 
 .landing-lead {
   font-size: 1.125rem;
-  text-wrap: pretty;
 }
 
 .landing-agent {

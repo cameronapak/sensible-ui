@@ -16,10 +16,10 @@ function CodeExample({
   const source = code.trim();
 
   return (
-    <div class={`docs-example${showPreview ? "" : " docs-code-only"}`}>
+    <div class={showPreview ? "docs-example" : "docs-example docs-code-only"}>
       {showPreview && (
         <div
-          class={`docs-preview${dark ? " dark" : ""}`}
+          class={dark ? "docs-preview dark" : "docs-preview"}
           dangerouslySetInnerHTML={{ __html: source }}
         />
       )}
@@ -1651,7 +1651,7 @@ export function Home() {
           Give each bar a visible <code>label</code>. When people need the
           number, show it as text inside the label with{" "}
           <code>aria-hidden="true"</code>; screen readers already announce the
-          bar's value.
+          bar’s value.
           Change the color with <code>--primary</code>, and pick one dark
           enough to stand out from its lighter track. The bar is a block, so
           put it after text rather than inside a sentence. In a row with other
@@ -1710,7 +1710,7 @@ export function Home() {
           Wrap a text <code>input</code> or <code>textarea</code> in{" "}
           <code>&lt;sensible-input-group&gt;</code> to put icons, text, and
           buttons inside the same border. The group shows one focus ring when
-          the field has keyboard focus, and it takes the field's{" "}
+          the field has keyboard focus, and it takes the field’s{" "}
           <code>aria-invalid</code> and <code>disabled</code> states. Put
           icons, <code>span</code> text, and native buttons directly inside it.
           With a text area, put rows of text or actions in a <code>div</code>{" "}
@@ -1790,8 +1790,7 @@ export function Home() {
           <kbd>Esc</kbd> closes it. It also closes once its control scrolls
           out of view, so it never floats away from it. Touch behavior is
           tested with emulated touch input, not yet on real phones or tablets.
-          If the
-          browser's anchor positioning leaves a tooltip away from its control,
+          If the browser’s anchor positioning leaves a tooltip away from its control,
           as Firefox does in a right-to-left part of a left-to-right page, the
           script places it beside the control. Only one tooltip shows at a
           time. <kbd>Esc</kbd> that closes a tooltip has{" "}
