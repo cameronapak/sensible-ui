@@ -15,10 +15,13 @@ Add the stylesheet to an HTML page to style native content and controls:
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sensible UI example</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/sensible-ui.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/sensible-ui.min.css"
+    />
   </head>
   <body>
     <main>
@@ -26,7 +29,7 @@ Add the stylesheet to an HTML page to style native content and controls:
       <p>Send a message and we will reply by email.</p>
       <form>
         <label for="email">Email</label>
-        <input id="email" name="email" type="email">
+        <input id="email" name="email" type="email" />
         <button type="submit">Send message</button>
       </form>
     </main>
@@ -39,7 +42,7 @@ Serve the file over HTTP, including when testing locally. The CDN URL pins versi
 If you use a bundler, install `@faith-tools/sensible-ui` and import the complete stylesheet in your CSS:
 
 ```css
-@import '@faith-tools/sensible-ui';
+@import "@faith-tools/sensible-ui";
 ```
 
 ### Limit styles to part of a page
@@ -47,14 +50,17 @@ If you use a bundler, install `@faith-tools/sensible-ui` and import the complete
 Use the scoped stylesheet when you add Sensible UI to an existing application and don't want its semantic defaults to affect the whole page:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/scoped/sensible-ui.min.css">
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/scoped/sensible-ui.min.css"
+/>
 ```
 
 ```html
 <section class="sensible-ui">
   <h2>Account settings</h2>
   <label for="display-name">Display name</label>
-  <input id="display-name">
+  <input id="display-name" />
   <button>Save changes</button>
 </section>
 ```
@@ -113,8 +119,14 @@ The full set of light and dark tokens is in [`src/css/theme.css`](src/css/theme.
 The `sensible-code` web component adds syntax highlighting, line wrapping, and a Copy button without adding JavaScript to the core stylesheet. Add its CSS and browser module to a page that needs it. Its CSS also works without the main Sensible UI stylesheet:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/src/css/code.css">
-<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/sensible-code.js"></script>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/src/css/code.css"
+/>
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/sensible-code.js"
+></script>
 ```
 
 Put the source in a read-only text area. The component creates `<pre><code>` when its JavaScript loads:
@@ -128,11 +140,11 @@ Put the source in a read-only text area. The component creates `<pre><code>` whe
 If you use a bundler, install `@faith-tools/sensible-ui`, then import the styles in your CSS and the component in your browser JavaScript:
 
 ```css
-@import '@faith-tools/sensible-ui/code/css';
+@import "@faith-tools/sensible-ui/code/css";
 ```
 
 ```js
-import '@faith-tools/sensible-ui/code';
+import "@faith-tools/sensible-ui/code";
 ```
 
 Code scrolls horizontally by default, including on narrow screens. Add `data-wrap="true"` to `<sensible-code>` to start with wrapped lines instead. When JavaScript loads, readers can use **Wrap lines** to switch either way for that block. The attribute also wraps the read-only text area when JavaScript is unavailable.
@@ -144,7 +156,7 @@ Without JavaScript, the read-only text area remains visible. In HTML source, esc
 Cross-document page view transitions are available as an opt-in stylesheet:
 
 ```css
-@import '@faith-tools/sensible-ui/view-transition';
+@import "@faith-tools/sensible-ui/view-transition";
 ```
 
 This enables same-origin navigation with `@view-transition { navigation: auto; }` when the user has not requested reduced motion. The default bundle does not enable page view transitions.
@@ -168,9 +180,12 @@ Sensible UI prefers Geist and Geist Mono, then falls back to your system fonts. 
 For a plain HTML site, load Geist from Google Fonts before Sensible UI:
 
 ```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
+  rel="stylesheet"
+/>
 ```
 
 For a Next.js app, install the official [`geist`](https://www.npmjs.com/package/geist) package:
@@ -182,15 +197,15 @@ npm install geist
 Then expose its font variables on your root layout. Sensible UI uses these variables automatically:
 
 ```tsx
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>{children}</body>
     </html>
-  )
+  );
 }
 ```
 
@@ -208,15 +223,21 @@ To use different fonts, override the theme tokens:
 Every component subpath is standalone. It includes the theme tokens and base styles that its component needs:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/src/css/entries/button.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/src/css/entries/card.css">
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/src/css/entries/button.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/src/css/entries/card.css"
+/>
 ```
 
 If you use a bundler, import the matching package subpaths in your CSS:
 
 ```css
-@import '@faith-tools/sensible-ui/button';
-@import '@faith-tools/sensible-ui/card';
+@import "@faith-tools/sensible-ui/button";
+@import "@faith-tools/sensible-ui/card";
 ```
 
 Use the root import when you want the complete bundle. Use subpath imports when you only need selected components.
@@ -234,13 +255,16 @@ The core bundle includes named layout helpers for common composition patterns:
 Atomic layout utilities are available as an optional stylesheet:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/sensible-ui.utilities.min.css">
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@1.7.0/dist/sensible-ui.utilities.min.css"
+/>
 ```
 
 If you use a bundler, import the utilities in your CSS instead:
 
 ```css
-@import '@faith-tools/sensible-ui/utilities';
+@import "@faith-tools/sensible-ui/utilities";
 ```
 
 The stylesheet provides familiar helpers such as `mt-4`, `px-2`, `gap-3`, `size-8`, `flex`, `grow`, `items-center`, `justify-between`, `sr-only`, `truncate`, `aspect-square`, `relative`, `inset-0`, and `overflow-auto`. It also includes text alignment, z-index, and min/max-height helpers. It is generated when Sensible UI is built, but consumers receive plain CSS and do not need JavaScript, template scanning, or configuration.

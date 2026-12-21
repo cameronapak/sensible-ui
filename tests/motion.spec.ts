@@ -99,20 +99,24 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     const known = page.locator("#known");
     expect(await known.boundingBox()).toMatchObject({ width: 200, height: 8 });
     // Sample the rendered bar on both sides of the 25% value boundary.
-    const [filled, track] = await page.evaluate(async (png) => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${png}`;
-      await image.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext("2d")!;
-      context.drawImage(image, 0, 0);
-      const y = Math.floor(image.height / 2);
-      return [0.2, 0.3].map(
-        (at) => context.getImageData(Math.floor(image.width * at), y, 1, 1).data[0],
-      );
-    }, (await known.screenshot()).toString("base64"));
+    const [filled, track] = await page.evaluate(
+      async (png) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, 0, 0);
+        const y = Math.floor(image.height / 2);
+        return [0.2, 0.3].map(
+          (at) =>
+            context.getImageData(Math.floor(image.width * at), y, 1, 1).data[0],
+        );
+      },
+      (await known.screenshot()).toString("base64"),
+    );
     expect(filled).toBeLessThan(40);
     expect(track).toBeGreaterThan(180);
 
