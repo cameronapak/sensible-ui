@@ -28,9 +28,7 @@ test("offers a copyable agent prompt before the showcase and preserves a no-scri
   );
   const source = await prompt.textContent();
   await onboarding.getByRole("button", { name: "Copy code" }).click();
-  await expect(
-    onboarding.getByRole("button", { name: "Copy code" }),
-  ).toHaveText("Copied");
+  await expect(onboarding.getByRole("status")).toHaveText("Copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     source,
   );
@@ -343,7 +341,7 @@ test("highlights and copies the installation snippets in their own languages", a
 
   for (const [section, position, language, source] of snippets) {
     const example = page.locator(`${section} > .docs-code-only`).nth(position);
-    await expect(example.locator(".sensible-code-toolbar span")).toHaveText(
+    await expect(example.locator(".sensible-code-toolbar > span")).toHaveText(
       language,
     );
     await expect(example.locator(".docs-preview")).toHaveCount(0);
@@ -375,7 +373,7 @@ test("documents CDN setup before optional bundler imports", async ({
 
   const section = page.locator("#code");
   await expect(section.locator("ol > li")).toHaveCount(3);
-  await expect(section.locator("ol .sensible-code-toolbar span")).toHaveText([
+  await expect(section.locator("ol .sensible-code-toolbar > span")).toHaveText([
     "HTML",
     "HTML",
     "HTML",
@@ -391,7 +389,7 @@ test("documents CDN setup before optional bundler imports", async ({
     { useInnerText: false },
   );
   await expect(
-    section.locator(":scope > .docs-code-only .sensible-code-toolbar span"),
+    section.locator(":scope > .docs-code-only .sensible-code-toolbar > span"),
   ).toHaveText(["CSS", "JAVASCRIPT"]);
   await expect(
     section.locator(":scope > .docs-code-only sensible-code > pre > code"),
