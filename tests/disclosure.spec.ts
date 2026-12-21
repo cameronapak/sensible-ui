@@ -27,13 +27,12 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
         await page.keyboard.press("Enter");
         for (const phase of ["closing", "closed"]) {
           if (phase === "closed") {
-            await page.locator("details").evaluate(async (el) => {
-              await Promise.all(
-                el
-                  .getAnimations({ subtree: true })
-                  .map((animation) => animation.finished),
-              );
+            await page.locator("details").evaluate((el) => {
+              for (const animation of el.getAnimations({ subtree: true })) {
+                animation.finish();
+              }
             });
+            await expect(page.getByText("John")).toBeHidden();
           }
           await page.keyboard.press("Tab");
           await expect(page.locator("#next")).toBeFocused();
