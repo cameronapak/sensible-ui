@@ -35,3 +35,29 @@ if (docsNav && layout) {
     if (wasStacked && event.target.closest("a")) docsNav.open = false;
   });
 }
+
+const controls = document.querySelector("[data-passage-controls]");
+if (controls) {
+  const parts = document.querySelector("[data-passage-result]").children;
+  controls.hidden = false;
+  controls.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-part]");
+    if (!button) return;
+    const part = parts[button.dataset.part];
+    part.hidden = !part.hidden;
+    button.setAttribute("aria-pressed", String(!part.hidden));
+
+    // A code element reads its source once. Preserve the reader's wrap choice.
+    const code = controls.nextElementSibling;
+    const replacement = code.cloneNode(false);
+    const textarea = document.createElement("textarea");
+    textarea.readOnly = true;
+    textarea.setAttribute("aria-label", "Passage HTML");
+    textarea.textContent = Array.from(parts)
+      .filter((item) => !item.hidden)
+      .map((item) => item.innerHTML)
+      .join("\n");
+    replacement.append(textarea);
+    code.replaceWith(replacement);
+  });
+}

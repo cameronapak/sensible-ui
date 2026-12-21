@@ -45,6 +45,24 @@ If you use a bundler, install `@faith-tools/sensible-ui` and import the complete
 @import "@faith-tools/sensible-ui";
 ```
 
+### Stacked and inline forms
+
+A plain `<form>` stacks its children, as in the contact example above. Setting `display: flex` alone keeps that column direction, so `flex: 1` on a field affects its height. For a single field and action, opt into a row:
+
+```html
+<form data-variant="inline">
+  <input
+    type="search"
+    name="passage"
+    aria-label="Passage"
+    placeholder="John 3:16"
+  />
+  <button type="submit">Read</button>
+</form>
+```
+
+The search field fills the space beside the button. If the field would shrink below 8rem, the button moves to the next line. Both controls are at least 44px tall with the full stylesheet or the standalone `input` and `button` modules together. On older releases such as 1.8.2, set `flex-direction: row` on your specific form and `min-height: 44px` on both controls.
+
 ### Limit styles to part of a page
 
 Use the scoped stylesheet when you add Sensible UI to an existing application and don't want its semantic defaults to affect the whole page:
@@ -78,6 +96,8 @@ Dark mode works when `dark` is on the scope root, inside it, or on an ancestor:
 ```html
 <section class="sensible-ui dark">...</section>
 ```
+
+For embedded readers and overlays, follow the [theme guide](docs/effective-theme.md) and try the [standalone reader](examples/effective-theme.html). It keeps a custom element and a note outside the reader on the same theme.
 
 Override scoped theme tokens on the scope root instead of `:root`:
 
@@ -149,6 +169,16 @@ import "@faith-tools/sensible-ui/code";
 
 Code scrolls horizontally by default, including on narrow screens. Add `data-wrap="true"` to `<sensible-code>` to start with wrapped lines instead. When JavaScript loads, readers can use **Wrap lines** to switch either way for that block. The attribute also wraps the read-only text area when JavaScript is unavailable.
 
+Even a single URL can overflow, so the toolbar keeps **Wrap lines** on single lines. For a compact install command, choose `data-toolbar="copy"` and set the wrapping policy yourself:
+
+```html
+<sensible-code data-toolbar="copy" data-wrap="true">
+  <textarea readonly>npm install @faith-tools/sensible-ui</textarea>
+</sensible-code>
+```
+
+Copy uses the original text, including indentation and line breaks. The toolbar reserves space for **Copy**, **Copied**, and **Copy failed** so feedback never moves the adjacent control. It announces the result without moving focus. To translate the controls, set `data-wrap-label`, `data-copy-label`, `data-copied-label`, and `data-failed-label` on `<sensible-code>` before it loads.
+
 Without JavaScript, the read-only text area remains visible. In HTML source, escape `&` before entity names. If the example contains `</textarea>`, write its opening angle bracket as `&lt;` to prevent the HTML parser from closing the text area. The component accepts Sugar High language names and common aliases such as `js` and `py`; an unknown or missing language displays as plain text. A `content` attribute would require quote escaping and would not provide readable source without JavaScript.
 
 ## Page view transitions
@@ -161,7 +191,22 @@ Cross-document page view transitions are available as an opt-in stylesheet:
 
 This enables same-origin navigation with `@view-transition { navigation: auto; }` when the user has not requested reduced motion. The default bundle does not enable page view transitions.
 
+## Toggle buttons
+
+Use `aria-pressed` for independent settings. Your app updates the attribute on click, including clicks from Space and Enter. Keep the label (or `aria-label` for an icon) the same in both states so assistive technology announces “Notes, pressed” and “Notes, not pressed.”
+
+```html
+<button type="button" data-variant="outline" aria-pressed="true">Notes</button>
+<button type="button" data-variant="outline" aria-pressed="false">Links</button>
+```
+
+Outline and ghost buttons show a bar while pressed. The bar stays visible under the pointer and inside the keyboard focus ring. For a high-emphasis selection, explicitly switch `data-variant` to `primary` when pressed and back to `outline` when released. Keep `aria-pressed` in sync.
+
+If only one option can be selected, such as a reading font, use labeled native `<input type="radio">` controls with the same `name` in a `<fieldset>` with a `<legend>`. The browser handles exclusivity and arrow keys.
+
 ## Motion preferences
+
+See [native disclosures](docs/disclosures.md) for nested targets and spacing overrides. The [reader manual](https://sensibleui.com/manual/) combines them with [responsive tables](docs/tables.md) and a [page-specific navigation script](src/pages/manual.tsx). The sidebar itself requires no JavaScript.
 
 Sensible UI respects `prefers-reduced-motion: reduce`. Smooth scrolling becomes immediate, accordion state changes happen without transitions, spinners keep their busy indicator without rotating, indeterminate progress bars show still stripes, and the optional page view transitions stay disabled.
 
@@ -242,6 +287,8 @@ If you use a bundler, import the matching package subpaths in your CSS:
 
 Use the root import when you want the complete bundle. Use subpath imports when you only need selected components.
 If markup combines components, such as `<div data-slot="table-container" class="card">`, import both subpaths.
+
+See [responsive tables](docs/tables.md) to stack simple records below 32rem or keep row headers in view while a matrix scrolls.
 
 ## Layouts and optional utilities
 

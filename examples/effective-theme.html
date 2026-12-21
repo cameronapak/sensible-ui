@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reader theme · Sensible UI</title>
+  <link rel="stylesheet" href="../dist/scoped/sensible-ui.css" />
+  <style>
+    main {
+      max-width: 32rem;
+      margin: 2rem auto;
+      padding: 1rem;
+      color-scheme: light;
+    }
+    #reader,
+    #note {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    #reader {
+      margin-top: 1rem;
+    }
+    #note {
+      position: fixed;
+      inset: auto 0 1rem;
+      margin-inline: auto;
+      width: min(30rem, 90vw);
+      max-height: 40vh;
+      background: var(--popover);
+      color: var(--popover-foreground);
+      box-shadow: 0 6px 24px oklch(0 0 0 / 12%);
+    }
+    #note small {
+      color: var(--muted-foreground);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+  </style>
+  <main class="sensible-ui">
+    <h1>Reader theme</h1>
+    <p>Open the note, then switch the reader theme.</p>
+    <section id="reader" class="sensible-ui" aria-label="Reader">
+      <verse-preview>
+        <template shadowrootmode="open">
+          <style>
+            :host {
+              display: block;
+              background: var(--background);
+              color: var(--foreground);
+            }
+            small {
+              color: var(--muted-foreground);
+            }
+          </style>
+          <small>Psalm 23:1 · KJV</small>
+          <div>The Lord is my shepherd; I shall not want.</div>
+        </template>
+      </verse-preview>
+      <div class="controls">
+        <button id="theme" aria-pressed="false">Dark mode</button>
+        <button data-variant="outline" popovertarget="note">Toggle note</button>
+      </div>
+    </section>
+  </main>
+  <div id="portal" class="sensible-ui">
+    <aside id="note" popover="manual" aria-label="Reading note">
+      <small>Reading note</small>
+      <div>What does a shepherd provide?</div>
+    </aside>
+  </div>
+  <script>
+    const toggle = document.querySelector("#theme");
+    function setTheme(theme) {
+      const dark = theme === "dark";
+      for (const root of document.querySelectorAll("#reader, #portal")) {
+        root.classList.toggle("dark", dark);
+        root.style.colorScheme = theme;
+      }
+      toggle.setAttribute("aria-pressed", String(dark));
+    }
+    setTheme("light");
+    toggle.onclick = () =>
+      setTheme(
+        toggle.getAttribute("aria-pressed") === "true" ? "light" : "dark",
+      );
+  </script>
+</html>

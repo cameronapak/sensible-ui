@@ -8,6 +8,8 @@ services:
     portals:
       - url: /scoped/
         title: Scoped demo
+      - url: /manual/
+        title: Scripture reader manual
       - url: /code-break
         title: Code stress cases
       - url: /table-break?data=worst

@@ -148,6 +148,12 @@ p {
   user-select: text;
 }
 
+.passage-panel {
+  background: var(--muted);
+  border-radius: var(--radius);
+  --min-item-size: 20rem;
+}
+
 @media (width < 40rem) {
   .docs-section {
     padding-block: 2rem;

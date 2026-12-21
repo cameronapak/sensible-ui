@@ -42,9 +42,10 @@
     > summary {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.5rem;
       padding: 1rem;
       font-size: 1rem !important;
-      line-height: 1 !important;
+      line-height: 1.25;
       font-weight: 500 !important;
 
       > * {
@@ -53,7 +54,7 @@
       }
       > :is(h2, h3, h4, h5, h6, p, span) {
         font-size: 1rem !important;
-        line-height: 1 !important;
+        line-height: inherit;
         font-weight: 500 !important;
       }
 
@@ -61,12 +62,19 @@
         content: "";
         width: 1em;
         height: 1em;
+        margin-block-start: calc((1lh - 1em) / 2);
         flex-shrink: 0;
         background-color: currentColor;
         mask-size: contain;
         mask-image: var(--icon-lucide-chevron);
         mask-repeat: no-repeat;
         transition: transform 0.2s var(--ease-out);
+
+        /* Keep the mask painted with the system text color. */
+        @media (forced-colors: active) {
+          forced-color-adjust: none;
+          background-color: ButtonText;
+        }
       }
     }
 
@@ -82,26 +90,26 @@
     }
 
     > :not(summary) {
-      padding: 0 1rem 1rem !important;
+      padding: 0 1rem 1rem;
     }
 
     :is(h2, h3, h4, h5, h6, p) {
       margin-bottom: 0 !important;
-      padding: 0;
     }
 
     &::details-content {
+      /* Clip expanding content without cutting off focus rings at the edges. */
+      overflow: clip;
+      overflow-clip-margin: 4px;
       transition:
         opacity 0.2s var(--ease-out),
         height 0.2s var(--ease-out);
-      transition-behavior: allow-discrete;
     }
 
+    /* Leave content-visibility to the browser so closing removes tab stops. */
     &:not([open])::details-content {
-      overflow: hidden;
       height: 0;
       opacity: 0;
-      content-visibility: visible;
     }
 
     &[open] {
@@ -110,10 +118,14 @@
       }
 
       &::details-content {
-        content-visibility: visible;
         opacity: 1;
         height: calc-size(auto, size);
       }
+    }
+
+    /* Fragment scrolling needs the final height of every enclosing panel. */
+    &:is(:target, :has(:target))::details-content {
+      transition-duration: 0s;
     }
   }
 

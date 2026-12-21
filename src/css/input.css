@@ -3,6 +3,11 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
+
+    &[data-variant="inline"] {
+      flex-flow: row wrap;
+      align-items: end;
+    }
   }
 
   input:not(
@@ -107,6 +112,13 @@
     [role]
   ) {
     padding: 0.25rem 0.75rem;
+
+    form[data-variant="inline"]
+      > &:not([type="submit"], [type="button"], [type="reset"]) {
+      flex: 1;
+      min-width: min(8rem, 100%);
+      min-height: 44px;
+    }
   }
 
   input[type="file"] {
