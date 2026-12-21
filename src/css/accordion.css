@@ -21,7 +21,6 @@
     outline: none;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    transition: translate 150ms var(--ease-out);
 
     @media (hover: hover) {
       &:hover {
@@ -35,8 +34,9 @@
       box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
     }
 
-    &:active:not(:disabled) {
-      translate: 0 0.125rem;
+    /* Keep typography's link press offset out of the panel. */
+    a[href]:not(:is(.button, .item)):active {
+      translate: none;
     }
 
     > summary {
@@ -105,7 +105,7 @@
     }
 
     &[open] {
-      summary::after {
+      > summary::after {
         transform: rotate(-180deg);
       }
 
@@ -118,7 +118,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    details,
     details > summary::after {
       transition-duration: 0s;
     }

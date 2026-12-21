@@ -59,13 +59,15 @@ const lucidePaths = {
   bold: '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
-  italic: '<line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/>',
+  italic:
+    '<line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/>',
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>',
   minus: '<path d="M5 12h14"/>',
   plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
   save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-  underline: '<path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/>',
+  underline:
+    '<path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
 } as const;
 
@@ -294,6 +296,10 @@ const buttonExample = `
   <button type="button" aria-pressed="true">Pressed</button>
   <button type="button" disabled>Disabled</button>
   <a class="button" href="#buttons">Link as button</a>
+  <div class="segmented" role="group" aria-label="SDK interface">
+    <button type="button" aria-pressed="true">Promise</button>
+    <button type="button" aria-pressed="false">Effect</button>
+  </div>
 </div>`;
 
 const textInputExample = `
@@ -813,25 +819,136 @@ const themeExample = `
 
 // The agent reference uses the gallery's actual HTML, not a second set of examples.
 export const agentExamples = [
-  ["Typography", "typography", typographyExample, "Use semantic headings, paragraphs, lists, quotations, and code."],
-  ["Buttons", "button", buttonExample, "Use native buttons for actions and a.button for navigation. Variants: primary (default), secondary, outline, ghost, link, destructive. Sizes: default, sm, lg, icon. Name icon-only controls; use native disabled and ARIA pressed/busy/invalid state."],
-  ["Form controls", "input", [textInputExample, textareaExample, selectExample, checkboxExample, radioExample, switchExample, rangeExample, dateExample, colorExample, fileExample].join("\n\n"), "Keep labels connected by for/id, group radio controls by name, and associate error descriptions with aria-describedby. A switch is a native checkbox with role=switch, not a separate component. Validation and state transitions remain application-owned."],
-  ["Image and figure", "image", imageExample, "Use meaningful alt text, or empty alt for decorative images. A figure can include a figcaption."],
-  ["Accordion", "accordion", accordionExample, "Native details/summary supplies keyboard and disclosure behavior without a script. Use open for initial state and a shared name for exclusive disclosure groups where supported."],
-  ["Dialog", "dialog", [dialogExample, lightDismissDialogExample, longDialogExample, nonModalDialogExample].join("\n\n"), "The app calls showModal() for modal dialogs or show() for non-modal ones. Supply aria-labelledby and an explicit close control. form method=dialog closes without submitting application data; closedby=any opts into light dismissal where supported. No dialog/js export exists."],
-  ["Description list", "description-list", descriptionListExample, "Use dl with dt/dd; related terms/details may be grouped in div elements."],
-  ["Table", "table", tableExample, "Keep table, caption, th, and td semantics. Import card too when using class=card on the table container. Label keyboard-focusable overflow regions; sorting and pagination are not supplied."],
-  ["Card", "card", cardExample, "Use class=card with direct header, section, and footer regions. data-slot=card-action marks a header action. Native controls inside need their own standalone imports when not using the complete bundle."],
-  ["Badge", "badge", badgeExample, "Use class=badge. Variants: primary (default), secondary, outline, destructive. aria-invalid=true styles invalid state; only linked badges navigate."],
-  ["Item", "item", itemExample, "Use class=item for a compact row. Do not nest interactive controls inside a linked item."],
-  ["Loading spinner", "spinner", spinnerExample, "aria-busy=true styles a busy region or control; data-variant=overlay dims existing content. Retain loading text or an accessible name. Import button/card too if using those standalone components."],
-  ["Progress", "progress", progressExample, "Use native progress with a visible label. Set value/max for known progress; omit value entirely for indeterminate work. Put aria-busy on the updating region. Customize --primary with sufficient track contrast."],
-  ["Button group", "button-group", buttonGroupExample, "sensible-button-group groups native controls; orientation=vertical stacks them. Authors supply role=group and a label when appropriate. No script or selection management is supplied; import button too for standalone composition."],
-  ["Input group", "input-group", inputGroupExample, "sensible-input-group wraps native input/textarea, text, icons, and buttons. Keep the native field's label. Optional input-group/js focuses the field when its surrounding text/icon is clicked; CSS and native controls work without it. Import input and button too as needed for standalone composition."],
-  ["Tooltip", "tooltip", tooltipExample, "sensible-tooltip contains its trigger first and a role=tooltip child. side accepts top (default), bottom, left, right. Load tooltip/js for visual interaction. Give icon-only triggers an independent accessible name and connect aria-describedby explicitly for no-JavaScript descriptions. Do not put essential or interactive content only in a tooltip; import button too for standalone buttons."],
-  ["Navigation", "navigation", [headerExample, sidebarExample, footerExample].join("\n\n"), "sensible-navbar, sensible-sidebar, and sensible-sidebar-layout provide CSS layout, not application menus. Keep labelled nav, lists, and links; aria-current=page marks the current destination. The layout accepts side=end. No navigation script exists. Combined buttons, badges, or details need their CSS imports when using standalone modules."],
-  ["Named layouts", "utils", layoutsExample, "Use stack/y-stack, x-stack, cluster, split, auto-grid, and container. Tune --layout-gap and --min-item-size. The complete core includes these; standalone compositions also need their component styles."],
-  ["Atomic utilities", "utilities", utilitiesExample, "Optional companion CSS, not part of core and not the full Tailwind API. No breakpoint-prefixed variants. Override --space-* after importing it. This example also uses card and named layouts."],
+  [
+    "Typography",
+    "typography",
+    typographyExample,
+    "Use semantic headings, paragraphs, lists, quotations, and code.",
+  ],
+  [
+    "Buttons",
+    "button",
+    buttonExample,
+    "Use native buttons for actions and a.button for navigation. Variants: primary (default), secondary, outline, ghost, link, destructive. Sizes: default, sm, lg, icon. Name icon-only controls; use native disabled and ARIA pressed/busy/invalid state.",
+  ],
+  [
+    "Form controls",
+    "input",
+    [
+      textInputExample,
+      textareaExample,
+      selectExample,
+      checkboxExample,
+      radioExample,
+      switchExample,
+      rangeExample,
+      dateExample,
+      colorExample,
+      fileExample,
+    ].join("\n\n"),
+    "Keep labels connected by for/id, group radio controls by name, and associate error descriptions with aria-describedby. A switch is a native checkbox with role=switch, not a separate component. Validation and state transitions remain application-owned.",
+  ],
+  [
+    "Image and figure",
+    "image",
+    imageExample,
+    "Use meaningful alt text, or empty alt for decorative images. A figure can include a figcaption.",
+  ],
+  [
+    "Accordion",
+    "accordion",
+    accordionExample,
+    "Native details/summary supplies keyboard and disclosure behavior without a script. Use open for initial state and a shared name for exclusive disclosure groups where supported.",
+  ],
+  [
+    "Dialog",
+    "dialog",
+    [
+      dialogExample,
+      lightDismissDialogExample,
+      longDialogExample,
+      nonModalDialogExample,
+    ].join("\n\n"),
+    "The app calls showModal() for modal dialogs or show() for non-modal ones. Supply aria-labelledby and an explicit close control. form method=dialog closes without submitting application data; closedby=any opts into light dismissal where supported. No dialog/js export exists.",
+  ],
+  [
+    "Description list",
+    "description-list",
+    descriptionListExample,
+    "Use dl with dt/dd; related terms/details may be grouped in div elements.",
+  ],
+  [
+    "Table",
+    "table",
+    tableExample,
+    "Keep table, caption, th, and td semantics. Import card too when using class=card on the table container. Label keyboard-focusable overflow regions; sorting and pagination are not supplied.",
+  ],
+  [
+    "Card",
+    "card",
+    cardExample,
+    "Use class=card with direct header, section, and footer regions. data-slot=card-action marks a header action. Native controls inside need their own standalone imports when not using the complete bundle.",
+  ],
+  [
+    "Badge",
+    "badge",
+    badgeExample,
+    "Use class=badge. Variants: primary (default), secondary, outline, destructive. aria-invalid=true styles invalid state; only linked badges navigate.",
+  ],
+  [
+    "Item",
+    "item",
+    itemExample,
+    "Use class=item for a compact row. Do not nest interactive controls inside a linked item.",
+  ],
+  [
+    "Loading spinner",
+    "spinner",
+    spinnerExample,
+    "aria-busy=true styles a busy region or control; data-variant=overlay dims existing content. Retain loading text or an accessible name. Import button/card too if using those standalone components.",
+  ],
+  [
+    "Progress",
+    "progress",
+    progressExample,
+    "Use native progress with a visible label. Set value/max for known progress; omit value entirely for indeterminate work. Put aria-busy on the updating region. Customize --primary with sufficient track contrast.",
+  ],
+  [
+    "Button group",
+    "button-group",
+    buttonGroupExample,
+    "sensible-button-group groups native controls; orientation=vertical stacks them. Authors supply role=group and a label when appropriate. No script or selection management is supplied; import button too for standalone composition.",
+  ],
+  [
+    "Input group",
+    "input-group",
+    inputGroupExample,
+    "sensible-input-group wraps native input/textarea, text, icons, and buttons. Keep the native field's label. Optional input-group/js focuses the field when its surrounding text/icon is clicked; CSS and native controls work without it. Import input and button too as needed for standalone composition.",
+  ],
+  [
+    "Tooltip",
+    "tooltip",
+    tooltipExample,
+    "sensible-tooltip contains its trigger first and a role=tooltip child. side accepts top (default), bottom, left, right. Load tooltip/js for visual interaction. Give icon-only triggers an independent accessible name and connect aria-describedby explicitly for no-JavaScript descriptions. Do not put essential or interactive content only in a tooltip; import button too for standalone buttons.",
+  ],
+  [
+    "Navigation",
+    "navigation",
+    [headerExample, sidebarExample, footerExample].join("\n\n"),
+    "sensible-navbar, sensible-sidebar, and sensible-sidebar-layout provide CSS layout, not application menus. Keep labelled nav, lists, and links; aria-current=page marks the current destination. The layout accepts side=end. No navigation script exists. Combined buttons, badges, or details need their CSS imports when using standalone modules.",
+  ],
+  [
+    "Named layouts",
+    "utils",
+    layoutsExample,
+    "Use stack/y-stack, x-stack, cluster, split, auto-grid, and container. Tune --layout-gap and --min-item-size. The complete core includes these; standalone compositions also need their component styles.",
+  ],
+  [
+    "Atomic utilities",
+    "utilities",
+    utilitiesExample,
+    "Optional companion CSS, not part of core and not the full Tailwind API. No breakpoint-prefixed variants. Override --space-* after importing it. This example also uses card and named layouts.",
+  ],
 ] as const;
 
 const navGroups = [
@@ -977,7 +1094,9 @@ export function Home() {
           class="landing-hero stack items-center text-center"
           aria-labelledby="landing-title"
         >
-          <h1 id="landing-title">Bring the beauty of shadcn/ui to plain HTML</h1>
+          <h1 id="landing-title">
+            Bring the beauty of shadcn/ui to plain HTML
+          </h1>
           <p class="landing-lead text-muted-foreground max-w-xl">
             Sensible UI styles native HTML with readable CSS and theme
             variables. Use the whole stylesheet, import one component, or limit
@@ -995,7 +1114,12 @@ export function Home() {
             >
               Browse components
             </a>
-            <a class="button" data-size="lg" data-variant="ghost" href="#use-with-agent">
+            <a
+              class="button"
+              data-size="lg"
+              data-variant="ghost"
+              href="#use-with-agent"
+            >
               Use with your agent
             </a>
           </div>
@@ -1008,17 +1132,23 @@ export function Home() {
           </p>
         </section>
 
-        <section class="landing-agent card" id="use-with-agent" aria-labelledby="agent-title">
+        <section
+          class="landing-agent card"
+          id="use-with-agent"
+          aria-labelledby="agent-title"
+        >
           <header>
             <h2 id="agent-title">Build with your agent</h2>
             <p class="text-muted-foreground">
-              Copy this prompt into your coding agent, then tell it what you want
-              to build. Your theme stays yours.
+              Copy this prompt into your coding agent, then tell it what you
+              want to build. Your theme stays yours.
             </p>
           </header>
           <section>
             <sensible-code language="plaintext" data-wrap="true">
-              <textarea readonly aria-label="Sensible UI agent prompt">{agentPrompt}</textarea>
+              <textarea readonly aria-label="Sensible UI agent prompt">
+                {agentPrompt}
+              </textarea>
             </sensible-code>
           </section>
           <footer class="cluster">
@@ -1090,29 +1220,30 @@ export function Home() {
           </nav>
 
           <div>
-      <section class="docs-section stack" id="getting-started">
-        <h2>Getting started</h2>
-        <p>
-          Pick the setup that matches your project. Every option gives you the
-          same styles.
-        </p>
-        <h3>Add it to an HTML page</h3>
-        <p>
-          Paste the stylesheet link into your page’s <code>head</code>. You
-          don’t need npm or JavaScript.
-        </p>
-        <CodeExample code={cdnLink} showPreview={false} />
-        <p>
-          Serve your page over HTTP, including when you test locally. The link
-          pins version {version}; change the version when you want to update.
-        </p>
-        <h3>Write HTML</h3>
-        <p>
-          Native elements don’t need classes. Headings, text, forms, and buttons
-          get their styles from the elements themselves.
-        </p>
-        <CodeExample
-          code={`<section>
+            <section class="docs-section stack" id="getting-started">
+              <h2>Getting started</h2>
+              <p>
+                Pick the setup that matches your project. Every option gives you
+                the same styles.
+              </p>
+              <h3>Add it to an HTML page</h3>
+              <p>
+                Paste the stylesheet link into your page’s <code>head</code>.
+                You don’t need npm or JavaScript.
+              </p>
+              <CodeExample code={cdnLink} showPreview={false} />
+              <p>
+                Serve your page over HTTP, including when you test locally. The
+                link pins version {version}; change the version when you want to
+                update.
+              </p>
+              <h3>Write HTML</h3>
+              <p>
+                Native elements don’t need classes. Headings, text, forms, and
+                buttons get their styles from the elements themselves.
+              </p>
+              <CodeExample
+                code={`<section>
   <h1>Get in touch</h1>
   <p>Send a message and we will reply by email.</p>
   <form>
@@ -1121,881 +1252,932 @@ export function Home() {
     <button type="button">Send message</button>
   </form>
 </section>`}
-        />
-        <p>
-          To add a component, copy an example below. A few patterns that HTML
-          can’t name use a class, such as <code>class="card"</code>. Choose a
-          style with an attribute, such as <code>data-variant="outline"</code>.
-          To change colors and corners, see <a href="#theming">Theming</a>.
-        </p>
-        <h3>Style part of an existing app</h3>
-        <p>
-          If your app already has its own styles, use the scoped stylesheet. It
-          styles only the markup inside a <code>.sensible-ui</code> wrapper. See{" "}
-          <a href="#scoped-mode">Scoped adoption</a>.
-        </p>
-        <h3>Use a bundler</h3>
-        <p>
-          Install <code>@faith-tools/sensible-ui</code>, then import the
-          complete stylesheet in your CSS:
-        </p>
-        <CodeExample
-          code="@import '@faith-tools/sensible-ui';"
-          language="css"
-          showPreview={false}
-        />
-        <p>
-          Standalone component imports include the theme and base styles they
-          need. When markup combines components, import each component. For
-          example, <code>&lt;div data-slot="table-container" class="card"&gt;</code>{" "}
-          needs both{" "}
-          <code>/table</code> and <code>/card</code>.
-        </p>
-        <details>
-          <summary>All public stylesheet exports</summary>
-          <div data-slot="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Export</th>
-                  <th scope="col">Purpose</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">
-                    <code>.</code>, <code>/css</code>
-                  </th>
-                  <td>Complete bundled stylesheet</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/min</code>
-                  </th>
-                  <td>Minified complete bundle</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/index</code>
-                  </th>
-                  <td>Source CSS entry point</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/base</code>
-                  </th>
-                  <td>Theme tokens and semantic reset</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/theme</code>
-                  </th>
-                  <td>Theme tokens and cascade layer order</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/accordion</code>, <code>/badge</code>,{" "}
-                    <code>/button</code>, <code>/card</code>
-                  </th>
-                  <td>Standalone component modules</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/code/css</code>
-                  </th>
-                  <td>
-                    Optional code component styles; JavaScript is under{" "}
-                    <code>/code</code>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/description-list</code>, <code>/dialog</code>,{" "}
-                    <code>/image</code>, <code>/input</code>, <code>/item</code>
-                  </th>
-                  <td>Standalone component modules</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/progress</code>, <code>/spinner</code>,{" "}
-                    <code>/table</code>, <code>/typography</code>
-                  </th>
-                  <td>Standalone component modules</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/button-group</code>, <code>/input-group</code>,{" "}
-                    <code>/navigation</code>, <code>/tooltip</code>
-                  </th>
-                  <td>Standalone custom element styles</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/input-group/js</code>, <code>/tooltip/js</code>
-                  </th>
-                  <td>Optional custom element behavior</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/utils</code>
-                  </th>
-                  <td>Named layouts, container, and composition helpers</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/utilities</code>, <code>/utilities/min</code>
-                  </th>
-                  <td>Optional generated atomic utilities</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <code>/view-transition</code>
-                  </th>
-                  <td>Optional same-origin page transitions</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </section>
+              />
+              <p>
+                To add a component, copy an example below. A few patterns that
+                HTML can’t name use a class, such as <code>class="card"</code>.
+                Choose a style with an attribute, such as{" "}
+                <code>data-variant="outline"</code>. To change colors and
+                corners, see <a href="#theming">Theming</a>.
+              </p>
+              <h3>Style part of an existing app</h3>
+              <p>
+                If your app already has its own styles, use the scoped
+                stylesheet. It styles only the markup inside a{" "}
+                <code>.sensible-ui</code> wrapper. See{" "}
+                <a href="#scoped-mode">Scoped adoption</a>.
+              </p>
+              <h3>Use a bundler</h3>
+              <p>
+                Install <code>@faith-tools/sensible-ui</code>, then import the
+                complete stylesheet in your CSS:
+              </p>
+              <CodeExample
+                code="@import '@faith-tools/sensible-ui';"
+                language="css"
+                showPreview={false}
+              />
+              <p>
+                Standalone component imports include the theme and base styles
+                they need. When markup combines components, import each
+                component. For example,{" "}
+                <code>
+                  &lt;div data-slot="table-container" class="card"&gt;
+                </code>{" "}
+                needs both <code>/table</code> and <code>/card</code>.
+              </p>
+              <details>
+                <summary>All public stylesheet exports</summary>
+                <div data-slot="table-container">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Export</th>
+                        <th scope="col">Purpose</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">
+                          <code>.</code>, <code>/css</code>
+                        </th>
+                        <td>Complete bundled stylesheet</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/min</code>
+                        </th>
+                        <td>Minified complete bundle</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/index</code>
+                        </th>
+                        <td>Source CSS entry point</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/base</code>
+                        </th>
+                        <td>Theme tokens and semantic reset</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/theme</code>
+                        </th>
+                        <td>Theme tokens and cascade layer order</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/accordion</code>, <code>/badge</code>,{" "}
+                          <code>/button</code>, <code>/card</code>
+                        </th>
+                        <td>Standalone component modules</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/code/css</code>
+                        </th>
+                        <td>
+                          Optional code component styles; JavaScript is under{" "}
+                          <code>/code</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/description-list</code>, <code>/dialog</code>,{" "}
+                          <code>/image</code>, <code>/input</code>,{" "}
+                          <code>/item</code>
+                        </th>
+                        <td>Standalone component modules</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/progress</code>, <code>/spinner</code>,{" "}
+                          <code>/table</code>, <code>/typography</code>
+                        </th>
+                        <td>Standalone component modules</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/button-group</code>, <code>/input-group</code>,{" "}
+                          <code>/navigation</code>, <code>/tooltip</code>
+                        </th>
+                        <td>Standalone custom element styles</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/input-group/js</code>, <code>/tooltip/js</code>
+                        </th>
+                        <td>Optional custom element behavior</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/utils</code>
+                        </th>
+                        <td>
+                          Named layouts, container, and composition helpers
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/utilities</code>, <code>/utilities/min</code>
+                        </th>
+                        <td>Optional generated atomic utilities</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          <code>/view-transition</code>
+                        </th>
+                        <td>Optional same-origin page transitions</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            </section>
 
-      <section class="docs-section stack" id="theming">
-        <h2>Theming</h2>
-        <p>
-          Sensible UI uses shadcn/ui-style theme tokens, such as{" "}
-          <code>--background</code>, <code>--primary</code>,{" "}
-          <code>--muted</code>, <code>--border</code>, and{" "}
-          <code>--radius</code>. Colors come in pairs: <code>--primary</code>{" "}
-          colors a surface, and <code>--primary-foreground</code> colors the
-          text on it.
-        </p>
-        <p>
-          Override tokens after the Sensible UI stylesheet. Put dark theme
-          values on <code>.dark</code>.
-        </p>
-        <CodeExample code={themeExample} language="css" showPreview={false} />
-        <p>
-          Find every light and dark token in{" "}
-          <a href="https://github.com/cameronapak/sensible-ui/blob/main/src/css/theme.css">
-            theme.css
-          </a>
-          . To change fonts, override <code>--font-sans</code> and{" "}
-          <code>--font-mono</code>.
-        </p>
-      </section>
+            <section class="docs-section stack" id="theming">
+              <h2>Theming</h2>
+              <p>
+                Sensible UI uses shadcn/ui-style theme tokens, such as{" "}
+                <code>--background</code>, <code>--primary</code>,{" "}
+                <code>--muted</code>, <code>--border</code>, and{" "}
+                <code>--radius</code>. Colors come in pairs:{" "}
+                <code>--primary</code> colors a surface, and{" "}
+                <code>--primary-foreground</code> colors the text on it.
+              </p>
+              <p>
+                Override tokens after the Sensible UI stylesheet. Put dark theme
+                values on <code>.dark</code>.
+              </p>
+              <CodeExample
+                code={themeExample}
+                language="css"
+                showPreview={false}
+              />
+              <p>
+                Find every light and dark token in{" "}
+                <a href="https://github.com/cameronapak/sensible-ui/blob/main/src/css/theme.css">
+                  theme.css
+                </a>
+                . To change fonts, override <code>--font-sans</code> and{" "}
+                <code>--font-mono</code>.
+              </p>
+            </section>
 
-      <section class="docs-section stack" id="dark-mode">
-        <h2>Dark mode</h2>
-        <p>
-          Add <code>class="dark"</code> to an ancestor to select the bundled
-          dark theme. Components use the same markup in both themes. System
-          preference behavior is not enabled by the core bundle.
-        </p>
-        <CodeExample code={darkExample} dark />
-      </section>
+            <section class="docs-section stack" id="dark-mode">
+              <h2>Dark mode</h2>
+              <p>
+                Add <code>class="dark"</code> to an ancestor to select the
+                bundled dark theme. Components use the same markup in both
+                themes. System preference behavior is not enabled by the core
+                bundle.
+              </p>
+              <CodeExample code={darkExample} dark />
+            </section>
 
-      <section class="docs-section stack" id="scoped-mode">
-        <h2>Limit styles to part of a page</h2>
-        <p>
-          Use the scoped bundle when adding Sensible UI to an existing
-          application. Semantic defaults apply only inside a neutral{" "}
-          <code>.sensible-ui</code> wrapper, leaving the rest of the page alone.
-        </p>
-        <CodeExample
-          code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/scoped/sensible-ui.min.css">`}
-          showPreview={false}
-        />
-        <CodeExample
-          code={`<section class="sensible-ui">
+            <section class="docs-section stack" id="scoped-mode">
+              <h2>Limit styles to part of a page</h2>
+              <p>
+                Use the scoped bundle when adding Sensible UI to an existing
+                application. Semantic defaults apply only inside a neutral{" "}
+                <code>.sensible-ui</code> wrapper, leaving the rest of the page
+                alone.
+              </p>
+              <CodeExample
+                code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/scoped/sensible-ui.min.css">`}
+                showPreview={false}
+              />
+              <CodeExample
+                code={`<section class="sensible-ui">
   <h2>Account settings</h2>
   <label for="display-name">Display name</label>
   <input id="display-name">
   <button>Save changes</button>
 </section>`}
-          showPreview={false}
-        />
-        <p>
-          If you use a bundler, import the scoped bundle in your CSS instead
-          of using the CDN link:
-        </p>
-        <CodeExample
-          code="@import '@faith-tools/sensible-ui/scoped';"
-          language="css"
-          showPreview={false}
-        />
-        <p>
-          Put the class on a wrapper, not on a card, table, link, or form
-          control. Sensible UI layout and utility classes such as{" "}
-          <code>.stack</code>, <code>.mt-4</code>, and <code>.size-8</code> also
-          belong on descendants, not the scope root. You can combine the scope
-          class with a host-owned wrapper class. Scoped component and utility
-          imports use the same names under <code>/scoped</code>, such as{" "}
-          <code>/scoped/button</code> and <code>/scoped/utilities</code>. Scoped
-          mode requires browser support for <code>@scope</code>.
-        </p>
-        <p>
-          <a href="./scoped/">View the scoped bundle beside host styles</a>.
-        </p>
-      </section>
+                showPreview={false}
+              />
+              <p>
+                If you use a bundler, import the scoped bundle in your CSS
+                instead of using the CDN link:
+              </p>
+              <CodeExample
+                code="@import '@faith-tools/sensible-ui/scoped';"
+                language="css"
+                showPreview={false}
+              />
+              <p>
+                Put the class on a wrapper, not on a card, table, link, or form
+                control. Sensible UI layout and utility classes such as{" "}
+                <code>.stack</code>, <code>.mt-4</code>, and{" "}
+                <code>.size-8</code> also belong on descendants, not the scope
+                root. You can combine the scope class with a host-owned wrapper
+                class. Scoped component and utility imports use the same names
+                under <code>/scoped</code>, such as <code>/scoped/button</code>{" "}
+                and <code>/scoped/utilities</code>. Scoped mode requires browser
+                support for <code>@scope</code>.
+              </p>
+              <p>
+                <a href="./scoped/">
+                  View the scoped bundle beside host styles
+                </a>
+                .
+              </p>
+            </section>
 
-      <section class="docs-section stack" id="typography">
-        <h2>Typography</h2>
-        <StandaloneImport path="typography" />
-        <p>
-          Headings, paragraphs, links, lists, code, keyboard input, quotations,
-          and inline text semantics are styled without classes. Keep the native
-          element that matches the content’s meaning.
-        </p>
-        <p>
-          Geist and Geist Mono are optional. The stylesheet prefers them but
-          does not load them, so your system fonts are used unless you provide
-          the fonts separately. See the{" "}
-          <a href="https://github.com/cameronapak/sensible-ui#fonts">
-            font setup in the README
-          </a>{" "}
-          for HTML and Next.js examples, or override <code>--font-sans</code>{" "}
-          and <code>--font-mono</code> to use your own fonts.
-        </p>
-        <CodeExample code={typographyExample} />
-      </section>
+            <section class="docs-section stack" id="typography">
+              <h2>Typography</h2>
+              <StandaloneImport path="typography" />
+              <p>
+                Headings, paragraphs, links, lists, code, keyboard input,
+                quotations, and inline text semantics are styled without
+                classes. Keep the native element that matches the content’s
+                meaning.
+              </p>
+              <p>
+                Geist and Geist Mono are optional. The stylesheet prefers them
+                but does not load them, so your system fonts are used unless you
+                provide the fonts separately. See the{" "}
+                <a href="https://github.com/cameronapak/sensible-ui#fonts">
+                  font setup in the README
+                </a>{" "}
+                for HTML and Next.js examples, or override{" "}
+                <code>--font-sans</code> and <code>--font-mono</code> to use
+                your own fonts.
+              </p>
+              <CodeExample code={typographyExample} />
+            </section>
 
-      <section class="docs-section stack" id="buttons">
-        <h2>Buttons</h2>
-        <StandaloneImport path="button" />
-        <p>
-          Native buttons, button-like inputs, and <code>a.button</code> are
-          supported. Use <code>data-variant</code> for primary, secondary,
-          outline, ghost, link, or destructive treatment. Use{" "}
-          <code>data-size</code> for <code>sm</code>, <code>lg</code>, or{" "}
-          <code>icon</code>. Native <code>disabled</code>,{" "}
-          <code>aria-pressed</code>, <code>aria-busy</code>, and{" "}
-          <code>aria-invalid</code> attributes style state.
-        </p>
-        <p>
-          Use a button for actions and a link for navigation. Give icon-only
-          buttons an accessible name. Enabled buttons scale down slightly while
-          pressed; reduced-motion preferences disable this movement.
-        </p>
-        <p>
-          Buttons use <code>touch-action: manipulation</code> to prevent
-          double-tap zoom while allowing scrolling and pinch zoom. The same
-          default applies to links with <code>href</code>, button-like inputs,
-          checkboxes, radios, selects, and disclosure summaries. Text fields and
-          page containers keep their default touch behavior.
-        </p>
-        <CodeExample code={buttonExample} />
-      </section>
+            <section class="docs-section stack" id="buttons">
+              <h2>Buttons</h2>
+              <StandaloneImport path="button" />
+              <p>
+                Native buttons, button-like inputs, and <code>a.button</code>{" "}
+                are supported. Use <code>data-variant</code> for primary,
+                secondary, outline, ghost, link, or destructive treatment. Use{" "}
+                <code>data-size</code> for <code>sm</code>, <code>lg</code>, or{" "}
+                <code>icon</code>. Native <code>disabled</code>,{" "}
+                <code>aria-pressed</code>, <code>aria-busy</code>, and{" "}
+                <code>aria-invalid</code> attributes style state.
+              </p>
+              <p>
+                Use a button for actions and a link for navigation. Give
+                icon-only buttons an accessible name. Enabled buttons scale down
+                slightly while pressed; reduced-motion preferences disable this
+                movement.
+              </p>
+              <p>
+                Buttons use <code>touch-action: manipulation</code> to prevent
+                double-tap zoom while allowing scrolling and pinch zoom. The
+                same default applies to links with <code>href</code>,
+                button-like inputs, checkboxes, radios, selects, and disclosure
+                summaries. Text fields and page containers keep their default
+                touch behavior.
+              </p>
+              <p>
+                Add <code>class="segmented"</code> to a group of buttons or a
+                tablist. Direct child buttons show selection through{" "}
+                <code>aria-pressed</code> or, for tabs,{" "}
+                <code>aria-selected</code>. Your app manages selection, keyboard
+                navigation, focus, and tab panels.
+              </p>
+              <CodeExample code={buttonExample} />
+            </section>
 
-      <section class="docs-section stack" id="forms">
-        <h2>Form controls</h2>
-        <StandaloneImport path="input" />
-        <p>
-          The input module styles native controls and their labels. Associate
-          every control with a label. Use <code>fieldset</code> and
-          <code>legend</code> for related choices, and use{" "}
-          <code>aria-describedby</code> when an error or hint needs to be
-          announced.
-        </p>
+            <section class="docs-section stack" id="forms">
+              <h2>Form controls</h2>
+              <StandaloneImport path="input" />
+              <p>
+                The input module styles native controls and their labels.
+                Associate every control with a label. Use <code>fieldset</code>{" "}
+                and
+                <code>legend</code> for related choices, and use{" "}
+                <code>aria-describedby</code> when an error or hint needs to be
+                announced.
+              </p>
 
-        <section class="docs-subsection stack" id="text-input">
-          <h3>Text-like inputs and states</h3>
-          <p>
-            Text, email, password, number, search, URL, and similar inputs share
-            the same semantic default.
-          </p>
-          <CodeExample code={textInputExample} />
-        </section>
+              <section class="docs-subsection stack" id="text-input">
+                <h3>Text-like inputs and states</h3>
+                <p>
+                  Text, email, password, number, search, URL, and similar inputs
+                  share the same semantic default.
+                </p>
+                <CodeExample code={textInputExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="textarea">
-          <h3>Textarea</h3>
-          <CodeExample code={textareaExample} />
-        </section>
+              <section class="docs-subsection stack" id="textarea">
+                <h3>Textarea</h3>
+                <CodeExample code={textareaExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="select">
-          <h3>Select</h3>
-          <p>
-            Use the native select when choosing one option from a list. Group
-            long option lists with optgroup.
-          </p>
-          <CodeExample code={selectExample} />
-        </section>
+              <section class="docs-subsection stack" id="select">
+                <h3>Select</h3>
+                <p>
+                  Use the native select when choosing one option from a list.
+                  Group long option lists with optgroup.
+                </p>
+                <CodeExample code={selectExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="checkbox">
-          <h3>Checkbox</h3>
-          <p>
-            Use checkboxes for independent choices. The checked and disabled
-            states are native.
-          </p>
-          <CodeExample code={checkboxExample} />
-        </section>
+              <section class="docs-subsection stack" id="checkbox">
+                <h3>Checkbox</h3>
+                <p>
+                  Use checkboxes for independent choices. The checked and
+                  disabled states are native.
+                </p>
+                <CodeExample code={checkboxExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="radio">
-          <h3>Radio group</h3>
-          <p>
-            Radio buttons with the same name represent one choice. Wrap the
-            group in a fieldset with a legend.
-          </p>
-          <CodeExample code={radioExample} />
-        </section>
+              <section class="docs-subsection stack" id="radio">
+                <h3>Radio group</h3>
+                <p>
+                  Radio buttons with the same name represent one choice. Wrap
+                  the group in a fieldset with a legend.
+                </p>
+                <CodeExample code={radioExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="switch">
-          <h3>Switch</h3>
-          <p>
-            Add <code>role="switch"</code> to a checkbox only when the control
-            immediately turns a setting on or off.
-          </p>
-          <CodeExample code={switchExample} />
-        </section>
+              <section class="docs-subsection stack" id="switch">
+                <h3>Switch</h3>
+                <p>
+                  Add <code>role="switch"</code> to a checkbox only when the
+                  control immediately turns a setting on or off.
+                </p>
+                <CodeExample code={switchExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="range">
-          <h3>Range</h3>
-          <p>
-            Provide a visible label and meaningful minimum, maximum, and initial
-            values.
-          </p>
-          <CodeExample code={rangeExample} />
-        </section>
+              <section class="docs-subsection stack" id="range">
+                <h3>Range</h3>
+                <p>
+                  Provide a visible label and meaningful minimum, maximum, and
+                  initial values.
+                </p>
+                <CodeExample code={rangeExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="date-time">
-          <h3>Date and time</h3>
-          <p>
-            Date and datetime-local inputs preserve each browser’s native picker
-            and keyboard behavior.
-          </p>
-          <CodeExample code={dateExample} />
-        </section>
+              <section class="docs-subsection stack" id="date-time">
+                <h3>Date and time</h3>
+                <p>
+                  Date and datetime-local inputs preserve each browser’s native
+                  picker and keyboard behavior.
+                </p>
+                <CodeExample code={dateExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="color">
-          <h3>Color</h3>
-          <CodeExample code={colorExample} />
-        </section>
+              <section class="docs-subsection stack" id="color">
+                <h3>Color</h3>
+                <CodeExample code={colorExample} />
+              </section>
 
-        <section class="docs-subsection stack" id="file">
-          <h3>File</h3>
-          <p>
-            Use the accept attribute as a picker hint, not as file validation.
-          </p>
-          <CodeExample code={fileExample} />
-        </section>
-      </section>
+              <section class="docs-subsection stack" id="file">
+                <h3>File</h3>
+                <p>
+                  Use the accept attribute as a picker hint, not as file
+                  validation.
+                </p>
+                <CodeExample code={fileExample} />
+              </section>
+            </section>
 
-      <section class="docs-section stack" id="image">
-        <h2>Image</h2>
-        <StandaloneImport path="image" />
-        <p>
-          Images receive responsive sizing and rounded corners. Use an empty alt
-          value for decorative images and useful alternative text for
-          informative images. Pair an image and caption with <code>figure</code>{" "}
-          and <code>figcaption</code>.
-        </p>
-        <CodeExample code={imageExample} />
-      </section>
+            <section class="docs-section stack" id="image">
+              <h2>Image</h2>
+              <StandaloneImport path="image" />
+              <p>
+                Images receive responsive sizing and rounded corners. Use an
+                empty alt value for decorative images and useful alternative
+                text for informative images. Pair an image and caption with{" "}
+                <code>figure</code> and <code>figcaption</code>.
+              </p>
+              <CodeExample code={imageExample} />
+            </section>
 
-      <section class="docs-section stack" id="accordion">
-        <h2>Accordion</h2>
-        <StandaloneImport path="accordion" />
-        <p>
-          Native <code>details</code> and <code>summary</code> provide
-          disclosure behavior without JavaScript. The <code>open</code>{" "}
-          attribute sets the initial state. Give related details elements the
-          same <code>name</code> when only one should remain open.
-        </p>
-        <CodeExample code={accordionExample} />
-      </section>
+            <section class="docs-section stack" id="accordion">
+              <h2>Accordion</h2>
+              <StandaloneImport path="accordion" />
+              <p>
+                Native <code>details</code> and <code>summary</code> provide
+                disclosure behavior without JavaScript. The <code>open</code>{" "}
+                attribute sets the initial state. Give related details elements
+                the same <code>name</code> when only one should remain open.
+              </p>
+              <CodeExample code={accordionExample} />
+            </section>
 
-      <section class="docs-section stack" id="dialog">
-        <h2>Dialog</h2>
-        <StandaloneImport path="dialog" />
-        <p>
-          A native <code>dialog</code> opens modally with{" "}
-          <code>showModal()</code> or non-modally with <code>show()</code>. The
-          standalone dialog import includes button styles; import{" "}
-          <code>/input</code> separately for form controls. JavaScript only
-          connects your trigger to the native method; no component runtime is
-          required. Do not set <code>open</code> directly to create a modal.
-        </p>
-        <p>
-          Identify the dialog with <code>aria-labelledby</code> and add{" "}
-          <code>aria-describedby</code> for a short description. Direct{" "}
-          <code>header</code>, <code>section</code>, and <code>footer</code>{" "}
-          children provide the title, scrollable content, and actions. Provide a
-          visible close control. A <code>form method="dialog"</code> closes
-          without submitting data; handle saving in your application and close
-          only after it succeeds. Choose initial focus with{" "}
-          <code>autofocus</code> when needed.
-        </p>
-        <CodeExample code={dialogExample} />
-        <div class="docs-subsection stack">
-          <h3>Optional backdrop dismissal</h3>
-          <p>
-            Modal dialogs close with Escape by default, but a backdrop click
-            does not dismiss them. Add <code>closedby="any"</code> only when
-            discarding the dialog is safe. Keep a visible close control for
-            browsers that do not support <code>closedby</code>.
-          </p>
-          <CodeExample code={lightDismissDialogExample} />
-        </div>
-        <div class="docs-subsection stack">
-          <h3>Long content</h3>
-          <p>
-            The content region scrolls while the header and actions stay visible.
-            On short viewports, the whole dialog scrolls so the body remains
-            readable. The same layout works in dark mode and at narrow widths.
-          </p>
-          <CodeExample code={longDialogExample} />
-        </div>
-        <div class="docs-subsection stack">
-          <h3>Non-modal</h3>
-          <p>
-            <code>show()</code> leaves the page interactive and has no backdrop
-            or automatic Escape dismissal. Always include an explicit close
-            control. Use a modal when the task requires focus to stay inside the
-            dialog.
-          </p>
-          <CodeExample code={nonModalDialogExample} />
-        </div>
-      </section>
+            <section class="docs-section stack" id="dialog">
+              <h2>Dialog</h2>
+              <StandaloneImport path="dialog" />
+              <p>
+                A native <code>dialog</code> opens modally with{" "}
+                <code>showModal()</code> or non-modally with <code>show()</code>
+                . The standalone dialog import includes button styles; import{" "}
+                <code>/input</code> separately for form controls. JavaScript
+                only connects your trigger to the native method; no component
+                runtime is required. Do not set <code>open</code> directly to
+                create a modal.
+              </p>
+              <p>
+                Identify the dialog with <code>aria-labelledby</code> and add{" "}
+                <code>aria-describedby</code> for a short description. Direct{" "}
+                <code>header</code>, <code>section</code>, and{" "}
+                <code>footer</code> children provide the title, scrollable
+                content, and actions. Provide a visible close control. A{" "}
+                <code>form method="dialog"</code> closes without submitting
+                data; handle saving in your application and close only after it
+                succeeds. Choose initial focus with <code>autofocus</code> when
+                needed.
+              </p>
+              <CodeExample code={dialogExample} />
+              <div class="docs-subsection stack">
+                <h3>Optional backdrop dismissal</h3>
+                <p>
+                  Modal dialogs close with Escape by default, but a backdrop
+                  click does not dismiss them. Add <code>closedby="any"</code>{" "}
+                  only when discarding the dialog is safe. Keep a visible close
+                  control for browsers that do not support <code>closedby</code>
+                  .
+                </p>
+                <CodeExample code={lightDismissDialogExample} />
+              </div>
+              <div class="docs-subsection stack">
+                <h3>Long content</h3>
+                <p>
+                  The content region scrolls while the header and actions stay
+                  visible. On short viewports, the whole dialog scrolls so the
+                  body remains readable. The same layout works in dark mode and
+                  at narrow widths.
+                </p>
+                <CodeExample code={longDialogExample} />
+              </div>
+              <div class="docs-subsection stack">
+                <h3>Non-modal</h3>
+                <p>
+                  <code>show()</code> leaves the page interactive and has no
+                  backdrop or automatic Escape dismissal. Always include an
+                  explicit close control. Use a modal when the task requires
+                  focus to stay inside the dialog.
+                </p>
+                <CodeExample code={nonModalDialogExample} />
+              </div>
+            </section>
 
-      <section class="docs-section stack" id="description-list">
-        <h2>Description list</h2>
-        <StandaloneImport path="description-list" />
-        <p>
-          Use a description list for name-value groups, terms and definitions,
-          or metadata. Multiple terms may share a description and one term may
-          have multiple descriptions. Add <code>class="card"</code> and import
-          the card module for the bordered treatment.
-        </p>
-        <CodeExample code={descriptionListExample} />
-      </section>
+            <section class="docs-section stack" id="description-list">
+              <h2>Description list</h2>
+              <StandaloneImport path="description-list" />
+              <p>
+                Use a description list for name-value groups, terms and
+                definitions, or metadata. Multiple terms may share a description
+                and one term may have multiple descriptions. Add{" "}
+                <code>class="card"</code> and import the card module for the
+                bordered treatment.
+              </p>
+              <CodeExample code={descriptionListExample} />
+            </section>
 
-      <section class="docs-section stack" id="table">
-        <h2>Table</h2>
-        <StandaloneImport path="table" />
-        <p>
-          Use tables for two-dimensional data. Add a caption when the
-          surrounding context does not already identify the table, and use
-          <code>scope</code> on row and column headers. Wrap the table in{" "}
-          <code>data-slot="table-container"</code> so wide content scrolls
-          horizontally instead of overflowing the page. Body cells wrap before
-          the table scrolls, the caption stays in view, and a fade marks the
-          edge with more columns. Give the container{" "}
-          <code>role="region"</code>, <code>tabindex="0"</code>, and{" "}
-          <code>aria-labelledby</code> pointing at the caption so keyboard
-          users can scroll it. Add{" "}
-          <code>class="card"</code> to the container and import the card module
-          for the bordered treatment.
-        </p>
-        <CodeExample code={tableExample} />
-      </section>
+            <section class="docs-section stack" id="table">
+              <h2>Table</h2>
+              <StandaloneImport path="table" />
+              <p>
+                Use tables for two-dimensional data. Add a caption when the
+                surrounding context does not already identify the table, and use
+                <code>scope</code> on row and column headers. Wrap the table in{" "}
+                <code>data-slot="table-container"</code> so wide content scrolls
+                horizontally instead of overflowing the page. Body cells wrap
+                before the table scrolls, the caption stays in view, and a fade
+                marks the edge with more columns. Give the container{" "}
+                <code>role="region"</code>, <code>tabindex="0"</code>, and{" "}
+                <code>aria-labelledby</code> pointing at the caption so keyboard
+                users can scroll it. Add <code>class="card"</code> to the
+                container and import the card module for the bordered treatment.
+              </p>
+              <CodeExample code={tableExample} />
+            </section>
 
-      <section class="docs-section stack" id="card">
-        <h2>Card</h2>
-        <StandaloneImport path="card" />
-        <p>
-          Add <code>class="card"</code> to a semantic container. Direct{" "}
-          <code>header</code>, <code>section</code>, and <code>footer</code>{" "}
-          children define its regions. Add <code>data-slot="card-action"</code>{" "}
-          to a header action. Cards adapt their layout through container
-          queries.
-        </p>
-        <CodeExample code={cardExample} />
-      </section>
+            <section class="docs-section stack" id="card">
+              <h2>Card</h2>
+              <StandaloneImport path="card" />
+              <p>
+                Add <code>class="card"</code> to a semantic container. Direct{" "}
+                <code>header</code>, <code>section</code>, and{" "}
+                <code>footer</code> children define its regions. Add{" "}
+                <code>data-slot="card-action"</code> to a header action. Cards
+                adapt their layout through container queries.
+              </p>
+              <CodeExample code={cardExample} />
+            </section>
 
-      <section class="docs-section stack" id="badges">
-        <h2>Badge</h2>
-        <StandaloneImport path="badge" />
-        <p>
-          Add <code>class="badge"</code> to short status or category text.
-          Supported variants are primary, secondary, outline, and destructive.
-          Use a link only when the badge navigates somewhere.{" "}
-          <code>aria-invalid="true"</code> provides the invalid state.
-        </p>
-        <CodeExample code={badgeExample} />
-      </section>
+            <section class="docs-section stack" id="badges">
+              <h2>Badge</h2>
+              <StandaloneImport path="badge" />
+              <p>
+                Add <code>class="badge"</code> to short status or category text.
+                Supported variants are primary, secondary, outline, and
+                destructive. Use a link only when the badge navigates somewhere.{" "}
+                <code>aria-invalid="true"</code> provides the invalid state.
+              </p>
+              <CodeExample code={badgeExample} />
+            </section>
 
-      <section class="docs-section stack" id="item">
-        <h2>Item</h2>
-        <StandaloneImport path="item" />
-        <p>
-          An item is a compact content row with an optional icon or action. Use{" "}
-          <code>a.item</code> when the entire row navigates. Do not put another
-          interactive control inside a linked item.
-        </p>
-        <CodeExample code={itemExample} />
-      </section>
+            <section class="docs-section stack" id="item">
+              <h2>Item</h2>
+              <StandaloneImport path="item" />
+              <p>
+                An item is a compact content row with an optional icon or
+                action. Use <code>a.item</code> when the entire row navigates.
+                Do not put another interactive control inside a linked item.
+              </p>
+              <CodeExample code={itemExample} />
+            </section>
 
-      <section class="docs-section stack" id="spinner">
-        <h2>Loading spinner</h2>
-        <StandaloneImport path="spinner" />
-        <p>
-          Add <code>aria-busy="true"</code> while an element is updating. Add{" "}
-          <code>data-variant="overlay"</code> to dim existing children. Keep
-          visible loading text or an accessible name so the state is
-          understandable without relying on motion.
-        </p>
-        <CodeExample code={spinnerExample} />
-      </section>
+            <section class="docs-section stack" id="spinner">
+              <h2>Loading spinner</h2>
+              <StandaloneImport path="spinner" />
+              <p>
+                Add <code>aria-busy="true"</code> while an element is updating.
+                Add <code>data-variant="overlay"</code> to dim existing
+                children. Keep visible loading text or an accessible name so the
+                state is understandable without relying on motion.
+              </p>
+              <CodeExample code={spinnerExample} />
+            </section>
 
-      <section class="docs-section stack" id="progress">
-        <h2>Progress</h2>
-        <StandaloneImport path="progress" />
-        <p>
-          Use the native <code>progress</code> element without a class. Set{" "}
-          <code>value</code> and <code>max</code> when you know how much work
-          is done. Leave out the <code>value</code> attribute entirely for
-          indeterminate work, and a segment moves along the track; browsers
-          disagree about an empty <code>value=""</code>. With reduced motion, indeterminate
-          progress shows still stripes instead.
-        </p>
-        <p>
-          Give each bar a visible <code>label</code>. When people need the
-          number, show it as text inside the label with{" "}
-          <code>aria-hidden="true"</code>; screen readers already announce the
-          bar’s value.
-          Change the color with <code>--primary</code>, and pick one dark
-          enough to stand out from its lighter track. The bar is a block, so
-          put it after text rather than inside a sentence. In a row with other
-          content, the bar shrinks to make room but keeps at least 4rem. Use{" "}
-          <code>aria-busy="true"</code> on the region that is updating, not on
-          the progress bar.
-        </p>
-        <CodeExample code={progressExample} />
-      </section>
+            <section class="docs-section stack" id="progress">
+              <h2>Progress</h2>
+              <StandaloneImport path="progress" />
+              <p>
+                Use the native <code>progress</code> element without a class.
+                Set <code>value</code> and <code>max</code> when you know how
+                much work is done. Leave out the <code>value</code> attribute
+                entirely for indeterminate work, and a segment moves along the
+                track; browsers disagree about an empty <code>value=""</code>.
+                With reduced motion, indeterminate progress shows still stripes
+                instead.
+              </p>
+              <p>
+                Give each bar a visible <code>label</code>. When people need the
+                number, show it as text inside the label with{" "}
+                <code>aria-hidden="true"</code>; screen readers already announce
+                the bar’s value. Change the color with <code>--primary</code>,
+                and pick one dark enough to stand out from its lighter track.
+                The bar is a block, so put it after text rather than inside a
+                sentence. In a row with other content, the bar shrinks to make
+                room but keeps at least 4rem. Use <code>aria-busy="true"</code>{" "}
+                on the region that is updating, not on the progress bar.
+              </p>
+              <CodeExample code={progressExample} />
+            </section>
 
-      <section class="docs-section stack" id="button-group">
-        <h2>Button group</h2>
-        <StandaloneImport path="button-group" />
-        <p>
-          Wrap related controls in <code>&lt;sensible-button-group&gt;</code>{" "}
-          to join their borders and corners. It works without JavaScript. Put
-          native buttons, <code>a.button</code> links, inputs, selects, or text
-          in a <code>span</code> directly inside it. Add{" "}
-          <code>orientation="vertical"</code> to stack the controls. Use an{" "}
-          <code>hr</code> to separate buttons that have no border, and nest
-          groups to put space between them.
-        </p>
-        <p>
-          A row that is too long for its container wraps onto more rows, and
-          text inputs keep at least 8rem. Wrapped rows lose the joined look:
-          corners at each break stay square, and a row that starts mid-group
-          has no border on its start edge. When a set may not fit your
-          narrowest screen, split it into nested groups, which wrap as whole
-          groups, or use <code>orientation="vertical"</code>. Corners follow the nearest <code>dir</code>{" "}
-          attribute, up to three nested levels, so set{" "}
-          <code>dir="rtl"</code> on the page or the group rather than relying on{" "}
-          <code>dir="auto"</code> or the CSS <code>direction</code> property. A <code>&lt;sensible-tooltip&gt;</code>{" "}
-          around a control joins like the control itself. Other wrappers break
-          the join, so put a checkbox inside a <code>label</code>, and point a
-          button at a form with its <code>form</code> attribute instead of
-          wrapping it in the <code>form</code>. Use one button size per group.
-        </p>
-        <p>
-          The element only changes how controls look. When the controls act on
-          the same thing, add <code>role="group"</code> and an{" "}
-          <code>aria-label</code> so screen readers announce the group. Every
-          control stays in the tab order. Mark toggles with{" "}
-          <code>aria-pressed</code>, and give icon-only buttons an{" "}
-          <code>aria-label</code>. Do not use <code>role="toolbar"</code>{" "}
-          unless you also add arrow-key navigation; this element does not.
-          Inputs still need an accessible name, because text such as{" "}
-          <code>https://</code> beside an input is not its label.
-        </p>
-        <CodeExample code={buttonGroupExample} />
-      </section>
+            <section class="docs-section stack" id="button-group">
+              <h2>Button group</h2>
+              <StandaloneImport path="button-group" />
+              <p>
+                Wrap related controls in{" "}
+                <code>&lt;sensible-button-group&gt;</code> to join their borders
+                and corners. It works without JavaScript. Put native buttons,{" "}
+                <code>a.button</code> links, inputs, selects, or text in a{" "}
+                <code>span</code> directly inside it. Add{" "}
+                <code>orientation="vertical"</code> to stack the controls. Use
+                an <code>hr</code> to separate buttons that have no border, and
+                nest groups to put space between them.
+              </p>
+              <p>
+                A row that is too long for its container wraps onto more rows,
+                and text inputs keep at least 8rem. Wrapped rows lose the joined
+                look: corners at each break stay square, and a row that starts
+                mid-group has no border on its start edge. When a set may not
+                fit your narrowest screen, split it into nested groups, which
+                wrap as whole groups, or use <code>orientation="vertical"</code>
+                . Corners follow the nearest <code>dir</code> attribute, up to
+                three nested levels, so set <code>dir="rtl"</code> on the page
+                or the group rather than relying on <code>dir="auto"</code> or
+                the CSS <code>direction</code> property. A{" "}
+                <code>&lt;sensible-tooltip&gt;</code> around a control joins
+                like the control itself. Other wrappers break the join, so put a
+                checkbox inside a <code>label</code>, and point a button at a
+                form with its <code>form</code> attribute instead of wrapping it
+                in the <code>form</code>. Use one button size per group.
+              </p>
+              <p>
+                The element only changes how controls look. When the controls
+                act on the same thing, add <code>role="group"</code> and an{" "}
+                <code>aria-label</code> so screen readers announce the group.
+                Every control stays in the tab order. Mark toggles with{" "}
+                <code>aria-pressed</code>, and give icon-only buttons an{" "}
+                <code>aria-label</code>. Do not use <code>role="toolbar"</code>{" "}
+                unless you also add arrow-key navigation; this element does not.
+                Inputs still need an accessible name, because text such as{" "}
+                <code>https://</code> beside an input is not its label.
+              </p>
+              <CodeExample code={buttonGroupExample} />
+            </section>
 
-      <section class="docs-section stack" id="input-group">
-        <h2>Input group</h2>
-        <StandaloneImport path="input-group" />
-        <p>
-          Wrap a text <code>input</code> or <code>textarea</code> in{" "}
-          <code>&lt;sensible-input-group&gt;</code> to put icons, text, and
-          buttons inside the same border. The group shows one focus ring when
-          the field has keyboard focus, and it takes the field’s{" "}
-          <code>aria-invalid</code> and <code>disabled</code> states. Put
-          icons, <code>span</code> text, and native buttons directly inside it.
-          With a text area, put rows of text or actions in a <code>div</code>{" "}
-          after it. The text area grows with its content up to 16rem, then
-          scrolls.
-        </p>
-        <p>
-          When space runs out, text after the field shortens with an ellipsis
-          before the field gets narrower than 4rem, and button labels wrap.
-          Prefixes such as a currency, and counts in an <code>output</code>,
-          stay whole until they reach half the group. The group stays on one
-          line, so keep its addons to what fits on your narrowest screen; move
-          a count to help text and secondary actions beside or below the field
-          when they do not fit. Put a long fixed domain in help
-          text below the field instead of a suffix. A <code>select</code>{" "}
-          inside the group is not supported; use a button group for a select
-          beside a field.
-        </p>
-        <p>
-          The examples use inline SVG icons from{" "}
-          <a href="https://lucide.dev">Lucide</a>; any inline SVG works. Hide
-          decorative icons with <code>aria-hidden="true"</code>. An icon or
-          prefix is not a label, so give the field a <code>label</code> or an{" "}
-          <code>aria-label</code>, and give icon-only buttons an{" "}
-          <code>aria-label</code>. Buttons stay separate tab stops after the
-          field.
-        </p>
-        <p>
-          Styles work without JavaScript. The optional script makes a click on
-          an icon, text, or empty space focus the field, as it would on a plain
-          input:
-        </p>
-        <CodeExample
-          code={`<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/sensible-input-group.js"></script>`}
-          showPreview={false}
-        />
-        <p>
-          With a bundler, import <code>@faith-tools/sensible-ui/input-group/js</code>{" "}
-          in your browser JavaScript.
-        </p>
-        <CodeExample code={inputGroupExample} />
-      </section>
+            <section class="docs-section stack" id="input-group">
+              <h2>Input group</h2>
+              <StandaloneImport path="input-group" />
+              <p>
+                Wrap a text <code>input</code> or <code>textarea</code> in{" "}
+                <code>&lt;sensible-input-group&gt;</code> to put icons, text,
+                and buttons inside the same border. The group shows one focus
+                ring when the field has keyboard focus, and it takes the field’s{" "}
+                <code>aria-invalid</code> and <code>disabled</code> states. Put
+                icons, <code>span</code> text, and native buttons directly
+                inside it. With a text area, put rows of text or actions in a{" "}
+                <code>div</code> after it. The text area grows with its content
+                up to 16rem, then scrolls.
+              </p>
+              <p>
+                When space runs out, text after the field shortens with an
+                ellipsis before the field gets narrower than 4rem, and button
+                labels wrap. Prefixes such as a currency, and counts in an{" "}
+                <code>output</code>, stay whole until they reach half the group.
+                The group stays on one line, so keep its addons to what fits on
+                your narrowest screen; move a count to help text and secondary
+                actions beside or below the field when they do not fit. Put a
+                long fixed domain in help text below the field instead of a
+                suffix. A <code>select</code> inside the group is not supported;
+                use a button group for a select beside a field.
+              </p>
+              <p>
+                The examples use inline SVG icons from{" "}
+                <a href="https://lucide.dev">Lucide</a>; any inline SVG works.
+                Hide decorative icons with <code>aria-hidden="true"</code>. An
+                icon or prefix is not a label, so give the field a{" "}
+                <code>label</code> or an <code>aria-label</code>, and give
+                icon-only buttons an <code>aria-label</code>. Buttons stay
+                separate tab stops after the field.
+              </p>
+              <p>
+                Styles work without JavaScript. The optional script makes a
+                click on an icon, text, or empty space focus the field, as it
+                would on a plain input:
+              </p>
+              <CodeExample
+                code={`<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/sensible-input-group.js"></script>`}
+                showPreview={false}
+              />
+              <p>
+                With a bundler, import{" "}
+                <code>@faith-tools/sensible-ui/input-group/js</code> in your
+                browser JavaScript.
+              </p>
+              <CodeExample code={inputGroupExample} />
+            </section>
 
-      <section class="docs-section stack" id="tooltip">
-        <h2>Tooltip</h2>
-        <StandaloneImport path="tooltip" />
-        <p>
-          A tooltip shows a short description when people hover over, focus,
-          or press and hold a control. Wrap the control and a{" "}
-          <code>role="tooltip"</code> element in{" "}
-          <code>&lt;sensible-tooltip&gt;</code>, with the control first. Set{" "}
-          <code>side</code> to <code>top</code> (the default),{" "}
-          <code>bottom</code>, <code>left</code>, or <code>right</code>; other
-          values show it on top. The tooltip flips to the other side when it
-          would leave the screen, and a left or right tooltip moves above or
-          below its control when neither side has room. The wrapper adds no
-          box, so a wrapped field keeps its width and its <code>label</code>{" "}
-          spacing.
-        </p>
-        <p>
-          Showing the tooltip needs the optional script. Load it as a module,
-          or import <code>@faith-tools/sensible-ui/tooltip/js</code> with a
-          bundler:
-        </p>
-        <CodeExample
-          code={`<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/sensible-tooltip.js"></script>`}
-          showPreview={false}
-        />
-        <p>
-          The script links the tooltip to the control with{" "}
-          <code>aria-describedby</code>, so screen readers announce it as a
-          description. In browsers that support interest invokers, it adds{" "}
-          <code>interestfor</code> and lets the browser handle hover, focus,
-          long press, and <kbd>Esc</kbd>. Elsewhere, it shows the tooltip after
-          a short hover delay, on keyboard focus, and after a half-second touch
-          hold. People can move the pointer onto the tooltip, and{" "}
-          <kbd>Esc</kbd> closes it. It also closes once its control scrolls
-          out of view, so it never floats away from it. Touch behavior is
-          tested with emulated touch input, not yet on real phones or tablets.
-          If the browser’s anchor positioning leaves a tooltip away from its control,
-          as Firefox does in a right-to-left part of a left-to-right page, the
-          script places it beside the control. Only one tooltip shows at a
-          time. <kbd>Esc</kbd> that closes a tooltip has{" "}
-          <code>defaultPrevented</code> set, so check it before your own{" "}
-          <kbd>Esc</kbd> shortcuts act. In both cases, once a tooltip shows, the
-          next tooltip shows without the delay while people move between
-          controls. The delay returns 300ms after the last tooltip closes, or
-          right after <kbd>Esc</kbd>. Without the script, the text stays hidden
-          on screen but remains next to the control for assistive technology.
-        </p>
-        <p>
-          Keep tooltips short and never put links or buttons in them. Do not
-          put essential information only in a tooltip, because many touch users
-          will not find it. The control needs its own accessible name. When the
-          tooltip is the name of an icon button, give the tooltip an{" "}
-          <code>id</code> and point <code>aria-labelledby</code> at it instead.
-          Disabled buttons cannot receive focus or hover, so a tooltip on one
-          never shows; explain why a control is unavailable in visible text.
-        </p>
-        <CodeExample code={tooltipExample} />
-      </section>
+            <section class="docs-section stack" id="tooltip">
+              <h2>Tooltip</h2>
+              <StandaloneImport path="tooltip" />
+              <p>
+                A tooltip shows a short description when people hover over,
+                focus, or press and hold a control. Wrap the control and a{" "}
+                <code>role="tooltip"</code> element in{" "}
+                <code>&lt;sensible-tooltip&gt;</code>, with the control first.
+                Set <code>side</code> to <code>top</code> (the default),{" "}
+                <code>bottom</code>, <code>left</code>, or <code>right</code>;
+                other values show it on top. The tooltip flips to the other side
+                when it would leave the screen, and a left or right tooltip
+                moves above or below its control when neither side has room. The
+                wrapper adds no box, so a wrapped field keeps its width and its{" "}
+                <code>label</code> spacing.
+              </p>
+              <p>
+                Showing the tooltip needs the optional script. Load it as a
+                module, or import{" "}
+                <code>@faith-tools/sensible-ui/tooltip/js</code> with a bundler:
+              </p>
+              <CodeExample
+                code={`<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/sensible-tooltip.js"></script>`}
+                showPreview={false}
+              />
+              <p>
+                The script links the tooltip to the control with{" "}
+                <code>aria-describedby</code>, so screen readers announce it as
+                a description. In browsers that support interest invokers, it
+                adds <code>interestfor</code> and lets the browser handle hover,
+                focus, long press, and <kbd>Esc</kbd>. Elsewhere, it shows the
+                tooltip after a short hover delay, on keyboard focus, and after
+                a half-second touch hold. People can move the pointer onto the
+                tooltip, and <kbd>Esc</kbd> closes it. It also closes once its
+                control scrolls out of view, so it never floats away from it.
+                Touch behavior is tested with emulated touch input, not yet on
+                real phones or tablets. If the browser’s anchor positioning
+                leaves a tooltip away from its control, as Firefox does in a
+                right-to-left part of a left-to-right page, the script places it
+                beside the control. Only one tooltip shows at a time.{" "}
+                <kbd>Esc</kbd> that closes a tooltip has{" "}
+                <code>defaultPrevented</code> set, so check it before your own{" "}
+                <kbd>Esc</kbd> shortcuts act. In both cases, once a tooltip
+                shows, the next tooltip shows without the delay while people
+                move between controls. The delay returns 300ms after the last
+                tooltip closes, or right after <kbd>Esc</kbd>. Without the
+                script, the text stays hidden on screen but remains next to the
+                control for assistive technology.
+              </p>
+              <p>
+                Keep tooltips short and never put links or buttons in them. Do
+                not put essential information only in a tooltip, because many
+                touch users will not find it. The control needs its own
+                accessible name. When the tooltip is the name of an icon button,
+                give the tooltip an <code>id</code> and point{" "}
+                <code>aria-labelledby</code> at it instead. Disabled buttons
+                cannot receive focus or hover, so a tooltip on one never shows;
+                explain why a control is unavailable in visible text.
+              </p>
+              <CodeExample code={tooltipExample} />
+            </section>
 
-      <section class="docs-section stack" id="navigation">
-        <h2>Navigation</h2>
-        <StandaloneImport path="navigation" />
-        <p>
-          Three elements arrange navigation without JavaScript. They do not
-          add landmarks, so keep native <code>header</code>,{" "}
-          <code>footer</code>, <code>aside</code>, and <code>nav</code>{" "}
-          elements around or inside them. Put links in a <code>ul</code> inside
-          the <code>nav</code>, mark the current page with{" "}
-          <code>aria-current="page"</code>, and give each <code>nav</code> an{" "}
-          <code>aria-label</code> when a page has more than one.
-        </p>
-        <h3>Header and footer</h3>
-        <p>
-          <code>&lt;sensible-navbar&gt;</code> spreads its children across one
-          row and lays links out horizontally. On narrow screens its children
-          and links wrap onto more rows. A link placed directly inside it, such
-          as a logo beside a name, shows as the brand without an underline.
-        </p>
-        <CodeExample code={headerExample} />
-        <CodeExample code={footerExample} />
-        <h3>Sidebar</h3>
-        <p>
-          <code>&lt;sensible-sidebar&gt;</code> draws a panel with stacked
-          links. Use headings to name groups and a native{" "}
-          <code>details</code> element for a group that opens and closes.{" "}
-          <code>&lt;sensible-sidebar-layout&gt;</code> puts its first child
-          beside its last child at <code>--sidebar-width</code> (
-          <code>16rem</code> by default), and stacks them when the content
-          would get narrower than 60% of the layout. Add{" "}
-          <code>side="end"</code> and put the sidebar last to place it after
-          the content. Use <code>main</code> for the content on a real page.
-          The sidebar does not collapse into a menu on small screens.
-        </p>
-        <p>
-          Set <code>--sidebar-width</code> to a length or percentage, such as{" "}
-          <code>20rem</code>; other values stack the layout. The layout expects
-          two children, and any others take full rows. Put a link label in one{" "}
-          <code>span</code> when it sits beside an icon or badge or mixes text
-          with other inline elements, so the label wraps as one block. When a long sidebar stacks above the content on
-          small screens, add a skip link to the content before it. A closed
-          group that holds the current page highlights its summary.
-        </p>
-        <CodeExample code={sidebarExample} />
-      </section>
+            <section class="docs-section stack" id="navigation">
+              <h2>Navigation</h2>
+              <StandaloneImport path="navigation" />
+              <p>
+                Three elements arrange navigation without JavaScript. They do
+                not add landmarks, so keep native <code>header</code>,{" "}
+                <code>footer</code>, <code>aside</code>, and <code>nav</code>{" "}
+                elements around or inside them. Put links in a <code>ul</code>{" "}
+                inside the <code>nav</code>, mark the current page with{" "}
+                <code>aria-current="page"</code>, and give each <code>nav</code>{" "}
+                an <code>aria-label</code> when a page has more than one.
+              </p>
+              <h3>Header and footer</h3>
+              <p>
+                <code>&lt;sensible-navbar&gt;</code> spreads its children across
+                one row and lays links out horizontally. On narrow screens its
+                children and links wrap onto more rows. A link placed directly
+                inside it, such as a logo beside a name, shows as the brand
+                without an underline.
+              </p>
+              <CodeExample code={headerExample} />
+              <CodeExample code={footerExample} />
+              <h3>Sidebar</h3>
+              <p>
+                <code>&lt;sensible-sidebar&gt;</code> draws a panel with stacked
+                links. Use headings to name groups and a native{" "}
+                <code>details</code> element for a group that opens and closes.{" "}
+                <code>&lt;sensible-sidebar-layout&gt;</code> puts its first
+                child beside its last child at <code>--sidebar-width</code> (
+                <code>16rem</code> by default), and stacks them when the content
+                would get narrower than 60% of the layout. Add{" "}
+                <code>side="end"</code> and put the sidebar last to place it
+                after the content. Use <code>main</code> for the content on a
+                real page. The sidebar does not collapse into a menu on small
+                screens.
+              </p>
+              <p>
+                Set <code>--sidebar-width</code> to a length or percentage, such
+                as <code>20rem</code>; other values stack the layout. The layout
+                expects two children, and any others take full rows. Put a link
+                label in one <code>span</code> when it sits beside an icon or
+                badge or mixes text with other inline elements, so the label
+                wraps as one block. When a long sidebar stacks above the content
+                on small screens, add a skip link to the content before it. A
+                closed group that holds the current page highlights its summary.
+              </p>
+              <CodeExample code={sidebarExample} />
+            </section>
 
-      <section class="docs-section stack" id="container">
-        <h2>Container</h2>
-        <StandaloneImport path="utils" />
-        <p>
-          Add <code>class="container"</code> to center content and limit its
-          width. It fills the available width up to <code>640px</code> by default,
-          with <code>1rem</code> of padding on all sides. At viewport widths of{" "}
-          <code>40rem</code> and above, the padding becomes <code>1.5rem</code>.
-          The core bundle includes this class; no companion stylesheet is needed.
-        </p>
-        <p>
-          Set <code>--container-width</code> on the container to choose a different
-          maximum width. The example uses <code>32rem</code>. The class works on{" "}
-          <code>main</code>, <code>section</code>, or <code>div</code>; a plain{" "}
-          <code>main</code> does not get container styles automatically.{" "}
-          <code>.page</code> is an alias for <code>.container</code>.
-        </p>
-        <CodeExample
-          code={`<div class="container" style="--container-width: 32rem">
+            <section class="docs-section stack" id="container">
+              <h2>Container</h2>
+              <StandaloneImport path="utils" />
+              <p>
+                Add <code>class="container"</code> to center content and limit
+                its width. It fills the available width up to <code>640px</code>{" "}
+                by default, with <code>1rem</code> of padding on all sides. At
+                viewport widths of <code>40rem</code> and above, the padding
+                becomes <code>1.5rem</code>. The core bundle includes this
+                class; no companion stylesheet is needed.
+              </p>
+              <p>
+                Set <code>--container-width</code> on the container to choose a
+                different maximum width. The example uses <code>32rem</code>.
+                The class works on <code>main</code>, <code>section</code>, or{" "}
+                <code>div</code>; a plain <code>main</code> does not get
+                container styles automatically. <code>.page</code> is an alias
+                for <code>.container</code>.
+              </p>
+              <CodeExample
+                code={`<div class="container" style="--container-width: 32rem">
   <h3>Centered content</h3>
   <p>Keep content readable without stretching across the whole page.</p>
 </div>`}
-        />
-      </section>
+              />
+            </section>
 
-      <section class="docs-section stack" id="layouts">
-        <h2>Named layouts</h2>
-        <StandaloneImport path="utils" />
-        <p>
-          The core bundle includes <code>.stack</code> for vertical flow,{" "}
-          <code>.cluster</code> for wrapping inline groups, <code>.split</code>{" "}
-          for separated content, and <code>.auto-grid</code> for intrinsic
-          grids. <code>.y-stack</code> aliases stack and <code>.x-stack</code>{" "}
-          is a non-wrapping inline stack. Set <code>--layout-gap</code> to
-          adjust spacing and <code>--min-item-size</code> to control grid
-          wrapping.
-        </p>
-        <CodeExample code={layoutsExample} />
-      </section>
+            <section class="docs-section stack" id="layouts">
+              <h2>Named layouts</h2>
+              <StandaloneImport path="utils" />
+              <p>
+                The core bundle includes <code>.stack</code> for vertical flow,{" "}
+                <code>.cluster</code> for wrapping inline groups,{" "}
+                <code>.split</code> for separated content, and{" "}
+                <code>.auto-grid</code> for intrinsic grids.{" "}
+                <code>.y-stack</code> aliases stack and <code>.x-stack</code> is
+                a non-wrapping inline stack. Set <code>--layout-gap</code> to
+                adjust spacing and <code>--min-item-size</code> to control grid
+                wrapping.
+              </p>
+              <CodeExample code={layoutsExample} />
+            </section>
 
-      <section class="docs-section stack" id="utilities">
-        <h2>Optional atomic utilities</h2>
-        <p class="docs-import">
-          Optional import:{" "}
-          <code>@import '@faith-tools/sensible-ui/utilities';</code>
-        </p>
-        <p>
-          The companion stylesheet provides token-backed display, flex, grid,
-          alignment, sizing, spacing, positioning, overflow, text, aspect-ratio,
-          and accessibility helpers. It is plain generated CSS and requires no
-          template scanning or consumer-side tooling. Override the{" "}
-          <code>--space-*</code> custom properties to change its spacing scale.
-          Prefer named helpers such as <code>.stack</code>,{" "}
-          <code>.y-stack</code>, and <code>.x-stack</code> for common
-          composition, then use atomic helpers for exceptions.
-          Breakpoint-prefixed variants are intentionally not generated; use
-          intrinsic layouts or consumer-owned media queries instead.
-        </p>
-        <CodeExample code={utilitiesExample} />
-      </section>
+            <section class="docs-section stack" id="utilities">
+              <h2>Optional atomic utilities</h2>
+              <p class="docs-import">
+                Optional import:{" "}
+                <code>@import '@faith-tools/sensible-ui/utilities';</code>
+              </p>
+              <p>
+                The companion stylesheet provides token-backed display, flex,
+                grid, alignment, sizing, spacing, positioning, overflow, text,
+                aspect-ratio, and accessibility helpers. It is plain generated
+                CSS and requires no template scanning or consumer-side tooling.
+                Override the <code>--space-*</code> custom properties to change
+                its spacing scale. Prefer named helpers such as{" "}
+                <code>.stack</code>, <code>.y-stack</code>, and{" "}
+                <code>.x-stack</code> for common composition, then use atomic
+                helpers for exceptions. Breakpoint-prefixed variants are
+                intentionally not generated; use intrinsic layouts or
+                consumer-owned media queries instead.
+              </p>
+              <CodeExample code={utilitiesExample} />
+            </section>
 
-      <section class="docs-section stack" id="code">
-        <h2>Add highlighted code</h2>
-        <p>
-          Add the optional stylesheet and browser module to pages that need
-          syntax highlighting. The component works without the main Sensible UI
-          stylesheet. Serve the page over HTTP so the browser can load the
-          module.
-        </p>
-        <ol>
-          <li>
-            <p>Add the component styles to your HTML:</p>
-            <CodeExample
-              code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/src/css/code.css">`}
-              showPreview={false}
-            />
-          </li>
-          <li>
-            <p>Load the component as a browser module:</p>
-            <CodeExample
-              code={`<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/sensible-code.js"></script>`}
-              showPreview={false}
-            />
-          </li>
-          <li>
-            <p>
-              Add <code>sensible-code</code> with a read-only{" "}
-              <code>textarea</code> containing the source:
-            </p>
-            <CodeExample
-              code={`<sensible-code language="html" data-wrap="true">
+            <section class="docs-section stack" id="code">
+              <h2>Add highlighted code</h2>
+              <p>
+                Add the optional stylesheet and browser module to pages that
+                need syntax highlighting. The component works without the main
+                Sensible UI stylesheet. Serve the page over HTTP so the browser
+                can load the module.
+              </p>
+              <ol>
+                <li>
+                  <p>Add the component styles to your HTML:</p>
+                  <CodeExample
+                    code={`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/src/css/code.css">`}
+                    showPreview={false}
+                  />
+                </li>
+                <li>
+                  <p>Load the component as a browser module:</p>
+                  <CodeExample
+                    code={`<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/sensible-code.js"></script>`}
+                    showPreview={false}
+                  />
+                </li>
+                <li>
+                  <p>
+                    Add <code>sensible-code</code> with a read-only{" "}
+                    <code>textarea</code> containing the source:
+                  </p>
+                  <CodeExample
+                    code={`<sensible-code language="html" data-wrap="true">
   <textarea readonly><button>Save</button></textarea>
 </sensible-code>`}
-              showPreview={false}
-            />
-          </li>
-        </ol>
-        <p>
-          If you use a bundler, install <code>@faith-tools/sensible-ui</code>.
-          Import the styles in your CSS and the component in your browser
-          JavaScript instead of using the CDN tags:
-        </p>
-        <CodeExample
-          code="@import '@faith-tools/sensible-ui/code/css';"
-          language="css"
-          showPreview={false}
-        />
-        <CodeExample
-          code="import '@faith-tools/sensible-ui/code';"
-          language="javascript"
-          showPreview={false}
-        />
-        <p>
-          The code below shows syntax colors, a Wrap lines toggle, and a Copy
-          button. Code scrolls horizontally by default at every screen width.
-          Set <code>data-wrap="true"</code> to start a block wrapped. Readers
-          can switch either block between wrapping and scrolling. Without
-          JavaScript, the read-only text area remains readable. The component
-          creates <code>pre</code> and <code>code</code> when it loads. In HTML
-          source, escape <code>&amp;</code> before entity names. If the example
-          contains <code>&lt;/textarea&gt;</code>, write its opening angle
-          bracket as <code>&amp;lt;</code>. Set <code>language</code> to a
-          supported language name, such as <code>html</code>, <code>css</code>,
-          or <code>python</code>.
-        </p>
-        <sensible-code language="html">
-          <textarea readonly>
-            {'<button type="button">Save</button>\n<p>Ready & waiting</p>'}
-          </textarea>
-        </sensible-code>
-        <sensible-code language="html" data-wrap="true">
-          <textarea readonly>
-            {`<a href="/${"a/long/example/path/".repeat(10)}">Read the example</a>`}
-          </textarea>
-        </sensible-code>
-      </section>
-
+                    showPreview={false}
+                  />
+                </li>
+              </ol>
+              <p>
+                If you use a bundler, install{" "}
+                <code>@faith-tools/sensible-ui</code>. Import the styles in your
+                CSS and the component in your browser JavaScript instead of
+                using the CDN tags:
+              </p>
+              <CodeExample
+                code="@import '@faith-tools/sensible-ui/code/css';"
+                language="css"
+                showPreview={false}
+              />
+              <CodeExample
+                code="import '@faith-tools/sensible-ui/code';"
+                language="javascript"
+                showPreview={false}
+              />
+              <p>
+                The code below shows syntax colors, a Wrap lines toggle, and a
+                Copy button. Code scrolls horizontally by default at every
+                screen width. Set <code>data-wrap="true"</code> to start a block
+                wrapped. Readers can switch either block between wrapping and
+                scrolling. Without JavaScript, the read-only text area remains
+                readable. The component creates <code>pre</code> and{" "}
+                <code>code</code> when it loads. In HTML source, escape{" "}
+                <code>&amp;</code> before entity names. If the example contains{" "}
+                <code>&lt;/textarea&gt;</code>, write its opening angle bracket
+                as <code>&amp;lt;</code>. Set <code>language</code> to a
+                supported language name, such as <code>html</code>,{" "}
+                <code>css</code>, or <code>python</code>.
+              </p>
+              <sensible-code language="html">
+                <textarea readonly>
+                  {
+                    '<button type="button">Save</button>\n<p>Ready & waiting</p>'
+                  }
+                </textarea>
+              </sensible-code>
+              <sensible-code language="html" data-wrap="true">
+                <textarea readonly>
+                  {`<a href="/${"a/long/example/path/".repeat(10)}">Read the example</a>`}
+                </textarea>
+              </sensible-code>
+            </section>
           </div>
         </sensible-sidebar-layout>
       </main>

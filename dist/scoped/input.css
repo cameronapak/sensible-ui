@@ -806,7 +806,7 @@
         textarea,
         select
       ):is(.dark *) {
-        background: color-mix(in oklab, var(--input) 30%, transparent);
+        background-color: color-mix(in oklab, var(--input) 30%, transparent);
       }
 
       :is(

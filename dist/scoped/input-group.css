@@ -806,7 +806,7 @@
         textarea,
         select
       ):is(.dark *) {
-        background: color-mix(in oklab, var(--input) 30%, transparent);
+        background-color: color-mix(in oklab, var(--input) 30%, transparent);
       }
 
       :is(
@@ -3223,6 +3223,88 @@
             form[method="dialog"]:not(dialog form) > *
           )[data-variant="destructive"]:is(.dark *):hover:not(:disabled) {
           background: color-mix(in oklab, var(--destructive) 50%, transparent);
+        }
+      }
+    }
+
+    @layer utilities {
+      .segmented {
+        display: flex;
+        border-radius: var(--radius);
+        background: var(--muted);
+        gap: 2px;
+        inline-size: -moz-fit-content;
+        inline-size: fit-content;
+        max-inline-size: 100%;
+        padding: 3px;
+      }
+
+      .segmented > button {
+        border-radius: calc(var(--radius) - 2px);
+        font: 500 0.875rem var(--font-sans);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        color: var(--muted-foreground);
+        box-shadow: none;
+        cursor: pointer;
+        background: none;
+        border: none;
+        flex-shrink: 1;
+        min-block-size: 44px;
+        min-inline-size: 44px;
+        padding: 6px 14px;
+        scale: none;
+      }
+
+      @media (hover: hover) {
+        .segmented > button:hover:not(:disabled) {
+          color: var(--foreground);
+        }
+      }
+
+      .segmented > button:focus-visible {
+        outline: 2px solid;
+        outline-offset: -3px;
+      }
+
+      .segmented > button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      .segmented > button[aria-pressed="true"] {
+        color: var(--foreground);
+        background: var(--card);
+        box-shadow: 0 1px 3px #00000021;
+        box-shadow: 0 1px 3px color(display-p3 0 0 0 / 0.13);
+        box-shadow: 0 1px 3px lab(0% 0 0 / 0.13);
+      }
+
+      .segmented > button[aria-pressed="true"]:after {
+        content: none;
+      }
+
+      @media (forced-colors: active) {
+        .segmented > button[aria-pressed="true"] {
+          text-decoration: underline;
+        }
+      }
+
+      .segmented > button[aria-selected="true"] {
+        color: var(--foreground);
+        background: var(--card);
+        box-shadow: 0 1px 3px #00000021;
+        box-shadow: 0 1px 3px color(display-p3 0 0 0 / 0.13);
+        box-shadow: 0 1px 3px lab(0% 0 0 / 0.13);
+      }
+
+      .segmented > button[aria-selected="true"]:after {
+        content: none;
+      }
+
+      @media (forced-colors: active) {
+        .segmented > button[aria-selected="true"] {
+          text-decoration: underline;
         }
       }
     }

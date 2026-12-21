@@ -67,10 +67,7 @@ test.describe("tap control gestures", () => {
   }
 });
 
-const radii = (
-  page: import("@playwright/test").Page,
-  selector: string,
-) =>
+const radii = (page: import("@playwright/test").Page, selector: string) =>
   page.locator(selector).evaluate((node) => {
     const style = getComputedStyle(node);
     return {
@@ -84,6 +81,20 @@ const radii = (
   });
 
 for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
+  test(`${bundle}: native selects keep their chevron in both themes`, async ({
+    page,
+  }) => {
+    await page.setContent(`<section class="sensible-ui">
+      <select><option>One</option></select>
+    </section>`);
+    await page.addStyleTag({ content: await readFile(bundle, "utf8") });
+
+    const select = page.getByRole("combobox");
+    await expect(select).toHaveCSS("background-image", /data:image\/svg/);
+    await page.evaluate(() => document.documentElement.classList.add("dark"));
+    await expect(select).toHaveCSS("background-image", /data:image\/svg/);
+  });
+
   test(`${bundle}: button groups join children without JavaScript`, async ({
     page,
   }) => {
@@ -148,9 +159,9 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
 
     // Nested groups keep their own outer corners and sit apart.
     await expect(page.locator("#nested")).toHaveCSS("column-gap", "8px");
-    expect(await radii(page, "#nested > :last-child > :first-child")).toMatchObject(
-      { startStart: "8px", inlineStart: "1px" },
-    );
+    expect(
+      await radii(page, "#nested > :last-child > :first-child"),
+    ).toMatchObject({ startStart: "8px", inlineStart: "1px" });
 
     const input = (await page.locator("#search > input").boundingBox())!;
     const action = (await page.locator("#search > button").boundingBox())!;
@@ -161,8 +172,14 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Shift+Tab");
     await expect(page.locator("#row > :nth-child(2)")).toBeFocused();
-    await expect(page.locator("#row > :nth-child(2)")).toHaveCSS("z-index", "1");
-    await expect(page.locator("#row > :first-child")).toHaveCSS("z-index", "auto");
+    await expect(page.locator("#row > :nth-child(2)")).toHaveCSS(
+      "z-index",
+      "1",
+    );
+    await expect(page.locator("#row > :first-child")).toHaveCSS(
+      "z-index",
+      "auto",
+    );
   });
 }
 
@@ -222,7 +239,8 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     // A row longer than its container wraps, and nothing leaves the main
     // element. The group does not clip, so positioned badges and menus show.
     const outside = await page.evaluate(() => {
-      const edge = document.querySelector("main")!.getBoundingClientRect().right - 16;
+      const edge =
+        document.querySelector("main")!.getBoundingClientRect().right - 16;
       return Array.from(document.querySelectorAll("sensible-button-group *"))
         .filter((node) => node.getBoundingClientRect().right > edge + 0.5)
         .map((node) => node.textContent);
@@ -230,12 +248,16 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     expect(outside).toEqual([]);
     await expect(page.locator("#long")).toHaveCSS("overflow-x", "visible");
 
-    expect((await page.locator("#prefix > input").boundingBox())!.width).toBeGreaterThanOrEqual(128);
+    expect(
+      (await page.locator("#prefix > input").boundingBox())!.width,
+    ).toBeGreaterThanOrEqual(128);
     // A field and its action share one row when the field can keep 8rem.
     const field = (await page.locator("#search > input").boundingBox())!;
     const action = (await page.locator("#search > button").boundingBox())!;
     expect(action.y).toBe(field.y);
-    expect((await page.locator("#check > input").boundingBox())!.width).toBeLessThan(20);
+    expect(
+      (await page.locator("#check > input").boundingBox())!.width,
+    ).toBeLessThan(20);
 
     expect(await radii(page, "#hidden > :nth-child(2)")).toMatchObject({
       startStart: "8px",
@@ -244,7 +266,9 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     expect(await radii(page, "#hidden > :nth-child(3)")).toMatchObject({
       endEnd: "8px",
     });
-    expect((await page.locator("#hidden").boundingBox())!.width).toBeLessThan(200);
+    expect((await page.locator("#hidden").boundingBox())!.width).toBeLessThan(
+      200,
+    );
 
     expect(await radii(page, "#tips > :first-child > button")).toMatchObject({
       startStart: "8px",
@@ -270,18 +294,33 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     });
 
     const up = (await page.locator("#vertical > :first-child").boundingBox())!;
-    const text = (await page.locator("#vertical > button:last-of-type").boundingBox())!;
+    const text = (await page
+      .locator("#vertical > button:last-of-type")
+      .boundingBox())!;
     expect(up.width).toBe(text.width);
     // A column of icons keeps their square, and a wrapped first child keeps
     // its outer corners.
     for (const icon of ["Zoom in", "Zoom out"]) {
-      expect((await page.getByRole("button", { name: icon }).boundingBox())!.width).toBe(36);
+      expect(
+        (await page.getByRole("button", { name: icon }).boundingBox())!.width,
+      ).toBe(36);
     }
-    await expect(page.getByRole("button", { name: "Zoom in" })).toHaveCSS("border-top-left-radius", "8px");
-    await expect(page.getByRole("button", { name: "Zoom in" })).toHaveCSS("border-bottom-left-radius", "0px");
+    await expect(page.getByRole("button", { name: "Zoom in" })).toHaveCSS(
+      "border-top-left-radius",
+      "8px",
+    );
+    await expect(page.getByRole("button", { name: "Zoom in" })).toHaveCSS(
+      "border-bottom-left-radius",
+      "0px",
+    );
     // A field in a column keeps its own height.
-    expect((await page.locator("#vertical > input").boundingBox())!.height).toBe(36);
-    expect((await page.locator("#vertical button[aria-label=Add]").boundingBox())!.width).toBe(up.width);
+    expect(
+      (await page.locator("#vertical > input").boundingBox())!.height,
+    ).toBe(36);
+    expect(
+      (await page.locator("#vertical button[aria-label=Add]").boundingBox())!
+        .width,
+    ).toBe(up.width);
 
     // In a right-to-left part of a left-to-right part of a right-to-left page,
     // with no lang, the first child rounds its right corners.
@@ -317,7 +356,9 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     await expect(input).toHaveCSS("border-top-width", "0px");
     await expect(input).toHaveCSS("box-shadow", "none");
     const field = (await group.boundingBox())!;
-    const clear = (await page.getByRole("button", { name: "Clear" }).boundingBox())!;
+    const clear = (await page
+      .getByRole("button", { name: "Clear" })
+      .boundingBox())!;
     expect(clear.height).toBe(24);
     expect(clear.x + clear.width).toBeLessThan(field.x + field.width);
 
@@ -391,19 +432,25 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     await page.addStyleTag({ content: await readFile(bundle, "utf8") });
 
     const overflowing = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("sensible-input-group")).flatMap((group) => {
-        const edge = group.getBoundingClientRect().right;
-        return Array.from(group.querySelectorAll("*"))
-          .filter((node) => node.getBoundingClientRect().right > edge + 0.5)
-          .map((node) => `${group.id} ${node.tagName.toLowerCase()}`);
-      }),
+      Array.from(document.querySelectorAll("sensible-input-group")).flatMap(
+        (group) => {
+          const edge = group.getBoundingClientRect().right;
+          return Array.from(group.querySelectorAll("*"))
+            .filter((node) => node.getBoundingClientRect().right > edge + 0.5)
+            .map((node) => `${group.id} ${node.tagName.toLowerCase()}`);
+        },
+      ),
     );
     expect(overflowing).toEqual([]);
-    expect((await page.locator("#domain > input").boundingBox())!.width).toBe(64);
+    expect((await page.locator("#domain > input").boundingBox())!.width).toBe(
+      64,
+    );
     // Prefixes stay whole; text after the field gives way first.
     for (const prefix of ["#prefix > span", "#money > span:first-child"]) {
       expect(
-        await page.locator(prefix).evaluate((node) => node.scrollWidth <= node.clientWidth),
+        await page
+          .locator(prefix)
+          .evaluate((node) => node.scrollWidth <= node.clientWidth),
       ).toBe(true);
     }
     expect(
@@ -412,16 +459,22 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
         .evaluate((node) => getComputedStyle(node, "::placeholder").color),
     ).toBe("oklch(0.556 0 0)");
     const footer = (await page.locator("#message span").boundingBox())!;
-    const send = (await page.getByRole("button", { name: "Send" }).boundingBox())!;
+    const send = (await page
+      .getByRole("button", { name: "Send" })
+      .boundingBox())!;
     expect(send.x).toBeGreaterThan(footer.x + footer.width);
     // Counts stay whole, even beside a long prefix, and icon buttons keep
     // their square.
     for (const count of ["#count > output", "#prefix-count > output"]) {
       expect(
-        await page.locator(count).evaluate((node) => node.scrollWidth <= node.clientWidth),
+        await page
+          .locator(count)
+          .evaluate((node) => node.scrollWidth <= node.clientWidth),
       ).toBe(true);
     }
-    expect((await page.getByRole("button", { name: "Clear" }).boundingBox())!.width).toBe(24);
+    expect(
+      (await page.getByRole("button", { name: "Clear" }).boundingBox())!.width,
+    ).toBe(24);
 
     await page.getByRole("textbox", { name: "User" }).focus();
     await expect(page.locator("#invalid")).toHaveCSS(
@@ -429,8 +482,14 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
       // WebKit serializes the hue as 27.325001.
       /oklch\(0\.577 0\.245 27\.325/,
     );
-    await expect(page.getByRole("textbox", { name: "Off" })).toHaveCSS("opacity", "1");
-    expect((await page.getByRole("button", { name: "Search all" }).boundingBox())!.height).toBe(24);
+    await expect(page.getByRole("textbox", { name: "Off" })).toHaveCSS(
+      "opacity",
+      "1",
+    );
+    expect(
+      (await page.getByRole("button", { name: "Search all" }).boundingBox())!
+        .height,
+    ).toBe(24);
     await page.getByRole("button", { name: "Search all" }).focus();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Copy" })).toHaveCSS(
@@ -463,7 +522,10 @@ test("the optional input group script focuses the field from icons and text", as
   const script = await readFile("dist/sensible-input-group.js", "utf8");
   await page.addScriptTag({ content: script, type: "module" });
   await page.addScriptTag({ content: script, type: "module" });
-  await expect(page.locator("sensible-input-group")).toHaveCSS("cursor", "text");
+  await expect(page.locator("sensible-input-group")).toHaveCSS(
+    "cursor",
+    "text",
+  );
 
   await results.click();
   await expect(input).toBeFocused();
@@ -553,7 +615,9 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     const stackedContent = await box(page.locator("#layout > main"));
     expect(stackedContent.x).toBe(stackedAside.x);
     expect(stackedContent.width).toBe(stackedAside.width);
-    expect(stackedContent.y).toBeGreaterThan(stackedAside.y + stackedAside.height);
+    expect(stackedContent.y).toBeGreaterThan(
+      stackedAside.y + stackedAside.height,
+    );
   });
 }
 
@@ -598,16 +662,26 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
 
     const outside = await page.evaluate(() =>
       ["#bar", "#side"].flatMap((selector) => {
-        const container = document.querySelector(selector)!.getBoundingClientRect();
+        const container = document
+          .querySelector(selector)!
+          .getBoundingClientRect();
         return Array.from(document.querySelectorAll(`${selector} *`))
-          .filter((node) => node.getBoundingClientRect().right > container.right + 0.5)
+          .filter(
+            (node) =>
+              node.getBoundingClientRect().right > container.right + 0.5,
+          )
           .map((node) => `${selector} ${node.tagName.toLowerCase()}`);
       }),
     );
     expect(outside).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
 
-    await expect(page.locator("#brand")).toHaveCSS("text-decoration-line", "none");
+    await expect(page.locator("#brand")).toHaveCSS(
+      "text-decoration-line",
+      "none",
+    );
     await expect(page.locator('a[href="#a"]')).toHaveCSS("font-weight", "600");
     // A summary with an icon keeps its chevron on the same row.
     expect((await page.locator("#forms").boundingBox())!.height).toBe(32);
@@ -616,13 +690,19 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     await expect(page.locator("#auth > span")).toHaveCSS("font-size", "14px");
     // Headings in a summary read as the toggle, not as a group heading.
     expect(
-      await page.locator("#billing").evaluate(
-        (node) => getComputedStyle(node.firstElementChild!).color === getComputedStyle(node).color,
-      ),
+      await page
+        .locator("#billing")
+        .evaluate(
+          (node) =>
+            getComputedStyle(node.firstElementChild!).color ===
+            getComputedStyle(node).color,
+        ),
     ).toBe(true);
     // A shortcut hint keeps its size beside a wrapping label.
     expect(
-      await page.locator('a[href="#o"] > kbd').evaluate((node) => node.scrollHeight <= node.clientHeight),
+      await page
+        .locator('a[href="#o"] > kbd')
+        .evaluate((node) => node.scrollHeight <= node.clientHeight),
     ).toBe(true);
     // A leading inline element flows with the label, so it keeps its word.
     expect(
@@ -652,6 +732,9 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     // Forced colors drop shadows, so focus also needs an outline.
     await page.emulateMedia({ forcedColors: "active" });
     await page.locator('a[href="#b"]').focus();
-    await expect(page.locator('a[href="#b"]')).toHaveCSS("outline-style", "solid");
+    await expect(page.locator('a[href="#b"]')).toHaveCSS(
+      "outline-style",
+      "solid",
+    );
   });
 }
