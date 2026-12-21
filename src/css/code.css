@@ -84,6 +84,31 @@
     padding-block: 0.5rem;
   }
 
+  sensible-code[language="sh"][data-toolbar="copy"] {
+    display: flex;
+    align-items: center;
+    background: var(--code-surface);
+
+    /* Keep the same wrapping width before and after Copy appears. */
+    &::before,
+    & > .sensible-code-toolbar {
+      order: 1;
+      box-sizing: content-box;
+      flex: 0 0 min(7rem, 40%);
+      padding: 0.25rem 0.5rem;
+    }
+
+    & > .sensible-code-toolbar > span {
+      display: none;
+    }
+
+    & > :is(pre, textarea) {
+      flex: 1;
+      min-width: 0;
+      padding-block: 0.75rem;
+    }
+  }
+
   sensible-code .sensible-code-actions {
     display: flex;
     flex-wrap: wrap;
