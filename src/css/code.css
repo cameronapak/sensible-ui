@@ -2,6 +2,7 @@
 
 @layer components {
   sensible-code {
+    --code-action-size: 44px;
     --code-surface: var(--secondary, oklch(0.9701 0 0));
     --code-background: var(--background, oklch(1 0 0));
     --code-foreground: var(--foreground, oklch(0.2099 0.0341 263.5));
@@ -40,14 +41,26 @@
     --sh-property: oklch(0.7835 0.1103 258.7);
   }
 
+  /* Reserve one row of actions until the toolbar replaces the fallback. */
+  sensible-code:has(> textarea[readonly]:not(:empty))::before {
+    content: "";
+    display: block;
+    box-sizing: content-box;
+    block-size: var(--code-action-size);
+  }
+
+  sensible-code::before,
+  sensible-code .sensible-code-toolbar {
+    padding: 0.5rem 0.75rem;
+    background: var(--code-surface);
+  }
+
   sensible-code .sensible-code-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    background: var(--code-surface);
     color: var(--code-muted);
     font-size: 0.75rem;
     font-weight: 600;
@@ -62,11 +75,12 @@
     clip-path: inset(50%);
   }
 
+  sensible-code[data-toolbar="copy"]::before,
   sensible-code[data-toolbar="copy"] .sensible-code-toolbar {
     padding-block: 0.25rem;
   }
 
-  sensible-code[data-toolbar="copy"] > pre {
+  sensible-code[data-toolbar="copy"] > :is(pre, textarea) {
     padding-block: 0.5rem;
   }
 
@@ -87,6 +101,8 @@
     color: var(--code-foreground);
     padding: 1rem;
     font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
     white-space: pre;
     overscroll-behavior-x: contain;
   }
@@ -100,17 +116,14 @@
     display: block;
     box-sizing: border-box;
     width: 100%;
-    min-height: 4rem;
+    min-height: 0;
     border: 0;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
     resize: none;
     field-sizing: content;
   }
 
   sensible-code > pre > code {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
+    font: inherit;
     user-select: text;
   }
 }
@@ -156,8 +169,8 @@
 
 @layer utilities {
   sensible-code .sensible-code-actions button {
-    min-block-size: 44px;
-    min-inline-size: 44px;
+    min-block-size: var(--code-action-size);
+    min-inline-size: var(--code-action-size);
     max-inline-size: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
