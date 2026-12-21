@@ -1,5 +1,53 @@
 import { expect, test } from "@playwright/test";
 
+for (const highlighted of [false, true]) {
+  test(`enhances ${highlighted ? "highlighted" : "escaped"} static code in place`, async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.setViewportSize({ width: 390, height: 800 });
+    const keyword = highlighted ? '<span class="token">const</span>' : "const";
+    const source = '\n  const html = "<button>Save &amp; close</button>";\n';
+    await page.route("**/static-code", (route) =>
+      route.fulfill({
+        contentType: "text/html",
+        body: `<!doctype html><link rel="stylesheet" href="/code.css">
+        <sensible-code language="js" data-wrap="true"><pre><code>\n  ${keyword} html = "&lt;button&gt;Save &amp;amp; close&lt;/button&gt;";\n</code></pre></sensible-code>`,
+      }),
+    );
+    await page.goto("/static-code");
+    const block = page.locator("sensible-code");
+    const pre = block.locator("pre");
+    const code = pre.locator("code");
+    expect(await code.textContent()).toBe(source);
+    await expect(pre).toHaveCSS("white-space", "pre-wrap");
+    const height = (await block.boundingBox())!.height;
+    const kept = await block.evaluate(async (el) => {
+      const nodes = Array.from(el.querySelectorAll("pre, code, .token"));
+      await import(new URL("/code.js", document.baseURI).href);
+      document.body.append(el);
+      return nodes.every((node) => el.contains(node));
+    });
+    expect(kept).toBe(true);
+    expect((await block.boundingBox())!.height).toBe(height);
+    expect(await code.textContent()).toBe(source);
+    await expect(code.locator("button")).toHaveCount(0);
+    await expect(code.locator(".sh__token--keyword")).toHaveCount(
+      highlighted ? 0 : 1,
+    );
+    const wrap = block.getByRole("button", { name: "Wrap lines" });
+    await expect(wrap).toHaveAttribute("aria-pressed", "true");
+    await wrap.click();
+    await expect(pre).toHaveCSS("white-space", "pre");
+    await block.getByRole("button", { name: "Copy code" }).click();
+    await expect(block.getByRole("status")).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      source,
+    );
+  });
+}
+
 const examples = [
   {
     name: "compact shell command",

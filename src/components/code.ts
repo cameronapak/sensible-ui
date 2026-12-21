@@ -81,21 +81,29 @@ class SensibleCode extends HTMLElement {
   }
 
   #enhance() {
-    const textarea = this.querySelector(":scope > textarea");
-    if (!textarea || !textarea.textContent) return;
+    if (this.#source !== undefined) return;
+    const input = this.querySelector(":scope > pre > code, :scope > textarea");
+    if (!input?.textContent) return;
 
-    this.#source ??= textarea.textContent;
+    this.#source = input.textContent;
     this.#observer?.disconnect();
     const language =
       lang(this.getAttribute("language") ?? "plaintext") ?? "plaintext";
-    const pre = document.createElement("pre");
-    const code = document.createElement("code");
-    code.innerHTML = highlight(this.#source, { lang: language }).replaceAll(
-      "\r",
-      "&#13;",
-    );
-    pre.append(code);
-    textarea.replaceWith(pre);
+    const code =
+      input instanceof HTMLTextAreaElement
+        ? document.createElement("code")
+        : input;
+    if (!code.firstElementChild) {
+      code.innerHTML = highlight(this.#source, { lang: language }).replaceAll(
+        "\r",
+        "&#13;",
+      );
+    }
+    if (code !== input) {
+      const pre = document.createElement("pre");
+      pre.append(code);
+      input.replaceWith(pre);
+    }
 
     if (this.querySelector(":scope > .sensible-code-toolbar")) return;
 

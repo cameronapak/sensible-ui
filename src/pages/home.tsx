@@ -2281,14 +2281,18 @@ export function Home() {
                 </li>
               </ol>
               <p>
+                You can also wrap an existing{" "}
+                <code>&lt;pre&gt;&lt;code&gt;</code> block in{" "}
+                <code>sensible-code</code>. Escape source as HTML text. The
+                component highlights plain text and keeps existing token spans.
                 For a short command, use <code>data-toolbar="copy"</code> with{" "}
                 <code>data-wrap="true"</code> so it still fits narrow screens.
               </p>
               <div class="docs-example docs-code-only">
                 <sensible-code data-toolbar="copy" data-wrap="true">
-                  <textarea readonly aria-label="Install command">
-                    npm install @faith-tools/sensible-ui
-                  </textarea>
+                  <pre aria-label="Install command">
+                    <code>npm install @faith-tools/sensible-ui</code>
+                  </pre>
                 </sensible-code>
               </div>
               <p>

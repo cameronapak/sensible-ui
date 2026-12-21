@@ -149,7 +149,17 @@ The `sensible-code` web component adds syntax highlighting, line wrapping, and a
 ></script>
 ```
 
-Put the source in a read-only text area. The component creates `<pre><code>` when its JavaScript loads:
+For static HTML, put escaped source directly inside `<pre><code>`. The example remains readable and wrapped without JavaScript. Enhancing this markup requires the new component build; the pinned 1.7.0 CDN script above supports only the textarea form.
+
+```html
+<sensible-code language="js" data-wrap="true">
+  <pre><code>const ready = count &lt; limit &amp;&amp; active;</code></pre>
+</sensible-code>
+```
+
+Escape `&` and `<` once, or let your HTML renderer escape the text. The component keeps both elements and highlights plain text in place. If `<code>` contains child elements, it preserves that markup as already highlighted. Use trusted markup with real line breaks: Copy reads the original `code.textContent`.
+
+Alternatively, put the source in a read-only text area. The component creates `<pre><code>` when its JavaScript loads:
 
 ```html
 <sensible-code language="html">

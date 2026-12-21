@@ -42,7 +42,10 @@
   }
 
   /* Reserve one row of actions until the toolbar replaces the fallback. */
-  sensible-code:has(> textarea[readonly]:not(:empty))::before {
+  sensible-code:has(> textarea[readonly]:not(:empty))::before,
+  sensible-code:has(> pre > code:not(:empty)):not(
+      :has(> .sensible-code-toolbar)
+    )::before {
     content: "";
     display: block;
     box-sizing: content-box;
