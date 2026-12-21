@@ -1,5 +1,20 @@
 # Sensible UI
 
+## 1.9.0
+
+### Minor Changes
+
+- b06ca9c: Add `<form data-variant="inline">` for a search field and submit button on one line with 44px targets. Forms still stack by default.
+- 028592b: Add opt-in `.segmented` styling for tabs and pressed buttons in the core and button stylesheets. The host controls selection and keyboard navigation.
+- b06ca9c: Keep code toolbar controls in place during copy feedback, announce success or failure, and give both controls 44px targets. Wrap lines now uses a ghost button with `aria-pressed` instead of switching variants. Set `data-toolbar="copy"` for compact commands or supply translated labels. Update the optional code CSS and JavaScript together.
+- b06ca9c: Opt simple tables into labeled records below 32rem with `data-variant="records"` and visual label spans. Scrollable tables gain stronger overflow cues and optional `data-sticky="row"` for first-column row headers.
+
+### Patch Changes
+
+- b06ca9c: Keep closed disclosure controls out of keyboard navigation and skip panel motion for fragment targets. Give wrapping summaries more line spacing and let ordinary CSS override summary line height and panel padding, including nested sidebar lists.
+- 028592b: Keep the chevron visible on native selects in dark mode.
+- b06ca9c: Distinguish pressed outline and ghost buttons from hover with a persistent bar, including in forced colors. Keyboard focus now uses an outer outline on these variants.
+
 ## 1.8.2
 
 ### Patch Changes
