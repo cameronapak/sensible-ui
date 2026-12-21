@@ -5,6 +5,15 @@ document
     event.currentTarget.setAttribute("aria-pressed", String(dark));
   });
 
+const segments = document.querySelectorAll("#buttons .segmented > button");
+for (const segment of segments) {
+  segment.addEventListener("click", () => {
+    for (const button of segments) {
+      button.setAttribute("aria-pressed", String(button === segment));
+    }
+  });
+}
+
 // Show the docs navigation as an open sidebar while it sits beside the
 // content. When sensible-sidebar-layout stacks it above the content, collapse
 // it behind its summary and close it after a jump.

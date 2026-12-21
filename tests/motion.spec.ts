@@ -2,6 +2,56 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 
 for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
+  test(`${bundle}: segmented selection preserves targets and keyboard focus`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setContent(`<main class="sensible-ui">
+      <div class="segmented" role="tablist" aria-label="View">
+        <button role="tab" aria-selected="true">Example JSON</button>
+        <button role="tab" aria-selected="false">A</button>
+      </div>
+      <div class="segmented" role="group" aria-label="SDK interface">
+        <button aria-pressed="true">Promise</button>
+        <button aria-pressed="false" data-variant="ghost">Effect</button>
+      </div>
+    </main>`);
+    await page.addStyleTag({ path: bundle });
+    const buttons = page.locator("button");
+    const bounds = () =>
+      buttons.evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().toJSON()),
+      );
+    const before = await bounds();
+    for (const box of before) {
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    for (const dark of [false, true]) {
+      await page
+        .locator("main")
+        .evaluate((el, on) => el.classList.toggle("dark", on), dark);
+      for (const button of await buttons.all()) {
+        await page.keyboard.press("Tab");
+        await expect(button).toBeFocused();
+        await expect(button).toHaveCSS("outline", /2px solid|solid 2px/);
+        const selected = await button.evaluate((el) => {
+          const state = el.hasAttribute("aria-selected")
+            ? "aria-selected"
+            : "aria-pressed";
+          const next = el.getAttribute(state) !== "true";
+          el.setAttribute(state, String(next));
+          return next;
+        });
+        if (selected) await expect(button).not.toHaveCSS("box-shadow", "none");
+        else await expect(button).toHaveCSS("box-shadow", "none");
+        await expect(button).toHaveCSS("outline-width", "2px");
+        expect(await bounds()).toEqual(before);
+      }
+      await page.keyboard.press("Tab");
+    }
+  });
+
   test(`${bundle}: press feedback respects disabled and reduced-motion states`, async ({
     page,
   }) => {

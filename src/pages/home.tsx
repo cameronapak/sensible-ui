@@ -294,6 +294,10 @@ const buttonExample = `
   <button type="button" aria-pressed="true">Pressed</button>
   <button type="button" disabled>Disabled</button>
   <a class="button" href="#buttons">Link as button</a>
+  <div class="segmented" role="group" aria-label="SDK interface">
+    <button type="button" aria-pressed="true">Promise</button>
+    <button type="button" aria-pressed="false">Effect</button>
+  </div>
 </div>`;
 
 const textInputExample = `
@@ -1382,6 +1386,12 @@ export function Home() {
           default applies to links with <code>href</code>, button-like inputs,
           checkboxes, radios, selects, and disclosure summaries. Text fields and
           page containers keep their default touch behavior.
+        </p>
+        <p>
+          Add <code>class="segmented"</code> to a group of buttons or a tablist.
+          Direct child buttons show selection through <code>aria-pressed</code>
+          {" "}or, for tabs, <code>aria-selected</code>. Your app manages selection,
+          keyboard navigation, focus, and tab panels.
         </p>
         <CodeExample code={buttonExample} />
       </section>

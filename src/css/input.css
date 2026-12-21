@@ -48,7 +48,7 @@
     }
 
     &:is(.dark *) {
-      background: color-mix(in oklab, var(--input) 30%, transparent);
+      background-color: color-mix(in oklab, var(--input) 30%, transparent);
     }
     &:is(.dark *)[aria-invalid="true"] {
       box-shadow: 0 0 0 3px

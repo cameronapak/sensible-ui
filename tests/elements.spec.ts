@@ -84,6 +84,20 @@ const radii = (
   });
 
 for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
+  test(`${bundle}: native selects keep their chevron in both themes`, async ({
+    page,
+  }) => {
+    await page.setContent(`<section class="sensible-ui">
+      <select><option>One</option></select>
+    </section>`);
+    await page.addStyleTag({ content: await readFile(bundle, "utf8") });
+
+    const select = page.getByRole("combobox");
+    await expect(select).toHaveCSS("background-image", /data:image\/svg/);
+    await page.evaluate(() => document.documentElement.classList.add("dark"));
+    await expect(select).toHaveCSS("background-image", /data:image\/svg/);
+  });
+
   test(`${bundle}: button groups join children without JavaScript`, async ({
     page,
   }) => {

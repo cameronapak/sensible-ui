@@ -531,7 +531,6 @@
         border: 1px solid var(--border);
         border-radius: calc(var(--radius) - 2px);
         outline: none;
-        transition: translate 0.15s var(--ease-out);
         font-size: 0.875rem;
         line-height: 1.25rem;
       }
@@ -548,8 +547,16 @@
         box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
       }
 
-      details:active:not(:disabled) {
-        translate: 0 0.125rem;
+      details a[href]:not(:-webkit-any(.button, .item)):active {
+        translate: none;
+      }
+
+      details a[href]:not(:-moz-any(.button, .item)):active {
+        translate: none;
+      }
+
+      details a[href]:not(:is(.button, .item)):active {
+        translate: none;
       }
 
       details > summary {
@@ -642,7 +649,7 @@
         height: 0;
       }
 
-      details[open] summary:after {
+      details[open] > summary:after {
         transform: rotate(-180deg);
       }
 
@@ -653,7 +660,6 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        details,
         details > summary:after {
           transition-duration: 0s;
         }
