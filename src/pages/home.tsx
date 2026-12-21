@@ -1787,8 +1787,8 @@ export function Home() {
                 attribute sets the initial state. Give related details elements
                 the same <code>name</code> when only one should remain open.{" "}
                 Link directly to{" "}
-                <a href="/manual/#attribution">a nested paragraph</a>
-                to reveal its enclosing panels without a height transition.
+                <a href="/manual/#attribution">a nested paragraph</a> to reveal
+                its enclosing panels without a height transition.
               </p>
               <CodeExample code={accordionExample} />
             </section>
@@ -1886,8 +1886,8 @@ export function Home() {
                 below 32rem of container width. Keep the column headers and
                 repeat their text in <code>aria-hidden</code> spans with{" "}
                 <code>data-slot="table-label"</code>. For comparisons, keep the
-                grid and use <code>data-sticky="row"</code>
-                to pin short row headers.
+                grid and use <code>data-sticky="row"</code> to pin short row
+                headers.
               </p>
               <CodeExample code={tableExample} />
             </section>
