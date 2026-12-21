@@ -1,6 +1,33 @@
 import { highlight } from "sugar-high";
 import { lang } from "sugar-high/lang";
 
+async function copySource(source: string) {
+  try {
+    await navigator.clipboard.writeText(source);
+    return true;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "NotAllowedError") {
+      return false;
+    }
+  }
+
+  const focused = document.activeElement;
+  const textarea = document.createElement("textarea");
+  textarea.value = source;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.append(textarea);
+  try {
+    textarea.select();
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    textarea.remove();
+    if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
+  }
+}
+
 class SensibleCode extends HTMLElement {
   static observedAttributes = ["data-wrap"];
 
@@ -16,10 +43,7 @@ class SensibleCode extends HTMLElement {
     const button = this.querySelector<HTMLButtonElement>(
       ":scope > .sensible-code-toolbar .sensible-code-wrap",
     );
-    if (button) {
-      button.setAttribute("aria-pressed", String(newValue === "true"));
-      button.dataset.variant = newValue === "true" ? "primary" : "outline";
-    }
+    button?.setAttribute("aria-pressed", String(newValue === "true"));
     const pre = this.querySelector(":scope > pre");
     if (pre) {
       pre.scrollLeft = 0;
@@ -84,10 +108,9 @@ class SensibleCode extends HTMLElement {
     const wrapButton = document.createElement("button");
     wrapButton.type = "button";
     wrapButton.dataset.size = "sm";
-    wrapButton.dataset.variant =
-      this.dataset.wrap === "true" ? "primary" : "outline";
+    wrapButton.dataset.variant = "ghost";
     wrapButton.className = "sensible-code-wrap";
-    wrapButton.textContent = "Wrap lines";
+    wrapButton.textContent = this.dataset.wrapLabel ?? "Wrap lines";
     wrapButton.setAttribute(
       "aria-pressed",
       String(this.dataset.wrap === "true"),
@@ -103,31 +126,40 @@ class SensibleCode extends HTMLElement {
     button.type = "button";
     button.dataset.size = "sm";
     button.dataset.variant = "outline";
-    button.textContent = "Copy";
-    button.setAttribute("aria-label", "Copy code");
-    button.setAttribute("aria-live", "polite");
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(this.#source ?? "");
-        button.textContent = "Copied";
-      } catch {
-        const textarea = document.createElement("textarea");
-        textarea.value = this.#source ?? "";
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.append(textarea);
-        textarea.select();
-        button.textContent = document.execCommand("copy")
-          ? "Copied"
-          : "Copy failed";
-        textarea.remove();
+    button.className = "sensible-code-copy";
+    button.setAttribute("aria-label", this.dataset.copyLabel ?? "Copy code");
+    const [idle, copied, failed] = [
+      this.dataset.copyLabel ?? "Copy",
+      this.dataset.copiedLabel ?? "Copied",
+      this.dataset.failedLabel ?? "Copy failed",
+    ].map((text) => {
+      const label = document.createElement("span");
+      label.textContent = text;
+      button.append(label);
+      return label;
+    });
+    const status = document.createElement("div");
+    status.setAttribute("role", "status");
+    const show = (current: HTMLElement) => {
+      for (const label of [idle, copied, failed]) {
+        label.setAttribute("aria-hidden", String(label !== current));
       }
-      setTimeout(() => {
-        button.textContent = "Copy";
-      }, 1500);
+      status.textContent = current === idle ? "" : current.textContent;
+    };
+    show(idle);
+    let reset: number;
+    let pending = false;
+    button.addEventListener("click", async () => {
+      if (pending) return;
+      pending = true;
+      window.clearTimeout(reset);
+      show(idle);
+      show((await copySource(this.#source)) ? copied : failed);
+      pending = false;
+      reset = window.setTimeout(() => show(idle), 1500);
     });
     actions.append(wrapButton, button);
-    toolbar.append(label, actions);
+    toolbar.append(label, actions, status);
     this.prepend(toolbar);
   }
 }

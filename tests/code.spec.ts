@@ -2,6 +2,122 @@ import { expect, test } from "@playwright/test";
 
 const source = '<button type="button">Save</button>\n<p>Ready & waiting</p>';
 
+test("keeps adjacent controls still and announces only completed writes", async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
+  await page.route("**/copy", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><link rel="stylesheet" href="/index.css">
+      <link rel="stylesheet" href="/code.css"><script type="module" src="/code.js"></script>
+      <sensible-code><textarea readonly>${source}</textarea></sensible-code>`,
+    }),
+  );
+  await page.goto("/copy");
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () =>
+      new Promise<void>((resolve) => {
+        window.addEventListener("finish-copy", () => resolve(), { once: true });
+      });
+  });
+  const block = page.locator("sensible-code");
+  const wrap = block.getByRole("button", { name: "Wrap lines" });
+  const copy = block.getByRole("button", { name: "Copy code" });
+  const status = block.getByRole("status");
+  await page.keyboard.press("Tab");
+  await expect(wrap).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(copy).toBeFocused();
+  const boxes = () => Promise.all([wrap.boundingBox(), copy.boundingBox()]);
+  const before = await boxes();
+  for (let i = 0; i < 2; i++) {
+    await page.keyboard.press("Enter");
+    await expect(status).toBeEmpty();
+    await expect(copy.getByText("Copy", { exact: true })).toBeVisible();
+    await page.evaluate(() => window.dispatchEvent(new Event("finish-copy")));
+    await expect(status).toHaveText("Copied");
+    await expect(copy.getByText("Copied")).toBeVisible();
+    await expect(copy).toBeFocused();
+    expect(await boxes()).toEqual(before);
+    await page.clock.fastForward(1000);
+    await expect(status).toHaveText("Copied");
+  }
+  await page.clock.fastForward(500);
+  await expect(status).toBeEmpty();
+  await expect(copy.getByText("Copy", { exact: true })).toBeVisible();
+  expect(await boxes()).toEqual(before);
+});
+
+test("fits translated actions and copy-only commands on mobile at 200% zoom", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  const url = `https://example.org/${"segment".repeat(20)}`;
+  const command = "npm install @youversion/platform-core";
+  await page.route("**/toolbar", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html><link rel="stylesheet" href="/index.css">
+      <link rel="stylesheet" href="/code.css"><script type="module" src="/code.js"></script>
+      <sensible-code language="js" data-wrap-label="Lange Zeilen umbrechen"
+        data-copy-label="Kopieren" data-copied-label="In die Zwischenablage kopiert"
+        data-failed-label="Kopiervorgang fehlgeschlagen"><textarea readonly>${url}</textarea></sensible-code>
+      <sensible-code data-toolbar="copy" data-wrap="true"><textarea readonly>${command}</textarea></sensible-code>`,
+    }),
+  );
+  await page.goto("/toolbar");
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (value) => {
+      document.title = value;
+    };
+  });
+  const block = page.locator("sensible-code").first();
+  const compact = page.locator("sensible-code").last();
+  await expect(compact.getByRole("button")).toHaveCount(1);
+  await compact.getByRole("button").click();
+  await expect(page).toHaveTitle(command);
+  const wrap = block.getByRole("button", { name: "Lange Zeilen umbrechen" });
+  const copy = block.getByRole("button", { name: "Kopieren" });
+  await wrap.click();
+  await expect(wrap).toHaveAttribute("aria-pressed", "true");
+  for (const zoom of [1, 2]) {
+    await page.evaluate((scale) => {
+      document.documentElement.classList.toggle("dark", scale === 2);
+      document.body.style.zoom = String(scale);
+    }, zoom);
+    const boxes = () =>
+      page
+        .locator("button:visible")
+        .evaluateAll((buttons) =>
+          buttons.map((button) => button.getBoundingClientRect().toJSON()),
+        );
+    const before = await boxes();
+    for (const rect of before) {
+      expect(rect.left).toBeGreaterThanOrEqual(0);
+      expect(rect.right).toBeLessThanOrEqual(375);
+      expect(rect.height).toBeGreaterThanOrEqual(44 * zoom);
+      expect(rect.width).toBeGreaterThanOrEqual(44 * zoom);
+    }
+    await copy.click();
+    await expect(page).toHaveTitle(url);
+    await expect(block.getByRole("status")).toHaveText(
+      "In die Zwischenablage kopiert",
+    );
+    expect(await boxes()).toEqual(before);
+    expect(
+      await page
+        .locator("pre, button")
+        .evaluateAll((nodes) =>
+          nodes.every((node) => node.scrollWidth <= node.clientWidth),
+        ),
+    ).toBe(true);
+    await expect(block.getByRole("status")).toBeEmpty();
+    expect(await boxes()).toEqual(before);
+  }
+});
+
 test("highlights and copies the original source", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
@@ -16,7 +132,7 @@ test("highlights and copies the original source", async ({ page, context }) => {
   const code = element.locator("pre code");
   await expect(code).toHaveText(source, { useInnerText: false });
   await expect(code.locator(".sh__token--entity").first()).toHaveText("button");
-  await expect(element.locator(".sensible-code-toolbar span")).toHaveText(
+  await expect(element.locator(".sensible-code-toolbar > span")).toHaveText(
     "HTML",
   );
   const copyButton = element.getByRole("button", { name: "Copy code" });
@@ -24,9 +140,9 @@ test("highlights and copies the original source", async ({ page, context }) => {
   await expect(copyButton).toHaveAttribute("data-size", "sm");
   await expect(wrapButton).toHaveAttribute("data-size", "sm");
   await expect(copyButton).toHaveAttribute("data-variant", "outline");
-  await expect(wrapButton).toHaveAttribute("data-variant", "outline");
-  await expect(copyButton).toHaveCSS("height", "32px");
-  await expect(wrapButton).toHaveCSS("height", "32px");
+  await expect(wrapButton).toHaveAttribute("data-variant", "ghost");
+  await expect(copyButton).toHaveCSS("height", "44px");
+  await expect(wrapButton).toHaveCSS("height", "44px");
   await expect(copyButton).toHaveCSS("padding-left", "12px");
   await expect(copyButton).toHaveCSS("font-size", "14px");
   await expect(copyButton).toHaveCSS("border-radius", "8px");
@@ -46,9 +162,8 @@ test("highlights and copies the original source", async ({ page, context }) => {
     };
   });
   await element.getByRole("button", { name: "Copy code" }).click();
-  await expect(element.getByRole("button", { name: "Copy code" })).toHaveText(
-    "Copied",
-  );
+  await expect(element.getByRole("status")).toHaveText("Copied");
+  await expect(copyButton).toBeFocused();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     source,
   );
@@ -90,8 +205,8 @@ test("switches each block between scrolling and wrapping at narrow widths", asyn
 
   await expect(scrollButton).toHaveAttribute("aria-pressed", "false");
   await expect(wrapButton).toHaveAttribute("aria-pressed", "true");
-  await expect(scrollButton).toHaveAttribute("data-variant", "outline");
-  await expect(wrapButton).toHaveAttribute("data-variant", "primary");
+  await expect(scrollButton).toHaveCSS("text-decoration-line", "none");
+  await expect(wrapButton).toHaveCSS("text-decoration-line", "underline");
   const before = await scrollPre.evaluate(dimensions);
   expect(before.scrollWidth).toBeGreaterThan(before.clientWidth);
   const wrappedBefore = await wrapPre.evaluate(dimensions);
@@ -103,7 +218,7 @@ test("switches each block between scrolling and wrapping at narrow widths", asyn
   await scrollButton.click();
   await expect(scrolling).toHaveAttribute("data-wrap", "true");
   await expect(scrollButton).toHaveAttribute("aria-pressed", "true");
-  await expect(scrollButton).toHaveAttribute("data-variant", "primary");
+  await expect(scrollButton).toHaveCSS("text-decoration-line", "underline");
   const after = await scrollPre.evaluate(dimensions);
   expect(after.scrollWidth).toBeLessThanOrEqual(after.clientWidth);
   expect(after.height).toBeGreaterThan(before.height);
@@ -112,11 +227,7 @@ test("switches each block between scrolling and wrapping at narrow widths", asyn
   await wrapButton.click();
   await expect(wrapped).not.toHaveAttribute("data-wrap", "true");
   await expect(wrapButton).toHaveAttribute("aria-pressed", "false");
-  await expect(wrapButton).toHaveAttribute("data-variant", "outline");
-  const toolbarColor = await wrapped
-    .locator(".sensible-code-toolbar")
-    .evaluate((node) => getComputedStyle(node).backgroundColor);
-  await expect(wrapButton).toHaveCSS("background-color", toolbarColor);
+  await expect(wrapButton).toHaveCSS("text-decoration-line", "none");
   expect((await wrapPre.evaluate(dimensions)).scrollWidth).toBeGreaterThan(
     wrappedBefore.clientWidth,
   );
@@ -201,9 +312,20 @@ test("keeps toolbar controls visible in a narrow code block", async ({
     });
   expect(await buttonsFit()).toBe(true);
 
-  await copyButton.evaluate((node) => {
-    node.textContent = "Copy failed";
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => {
+      throw new DOMException("Denied", "NotAllowedError");
+    };
   });
+  await copyButton.scrollIntoViewIfNeeded();
+  const before = await block.locator(".sensible-code-wrap").boundingBox();
+  await copyButton.click();
+  await expect(block.getByRole("status")).toHaveText("Copy failed");
+  await expect(copyButton.getByText("Copy failed")).toBeVisible();
+  await expect(copyButton).toBeFocused();
+  expect(await block.locator(".sensible-code-wrap").boundingBox()).toEqual(
+    before,
+  );
   expect(await buttonsFit()).toBe(true);
 });
 
@@ -357,7 +479,7 @@ test("escapes untrusted code and accepts language aliases", async ({
 
   const element = page.locator("#code sensible-code").last();
   await expect(element.locator("pre code")).toHaveText(source);
-  await expect(element.locator(".sensible-code-toolbar span")).toHaveText(
+  await expect(element.locator(".sensible-code-toolbar > span")).toHaveText(
     "PYTHON",
   );
   await expect(element.locator("img")).toHaveCount(0);
@@ -389,14 +511,14 @@ test("works with only the optional CSS and JavaScript entries", async ({
   await expect(copyButton).toHaveAttribute("data-size", "sm");
   await expect(wrapButton).toHaveAttribute("data-size", "sm");
   await expect(copyButton).toHaveAttribute("data-variant", "outline");
-  await expect(wrapButton).toHaveAttribute("data-variant", "outline");
-  await expect(copyButton).toHaveCSS("height", "32px");
-  await expect(wrapButton).toHaveCSS("height", "32px");
+  await expect(wrapButton).toHaveAttribute("data-variant", "ghost");
+  await expect(copyButton).toHaveCSS("height", "44px");
+  await expect(wrapButton).toHaveCSS("height", "44px");
   await expect(copyButton).toHaveCSS("padding-left", "12px");
   await expect(copyButton).toHaveCSS("font-size", "14px");
   await expect(copyButton).toHaveCSS("border-radius", "8px");
   await wrapButton.click();
-  await expect(wrapButton).toHaveAttribute("data-variant", "primary");
+  await expect(wrapButton).toHaveCSS("text-decoration-line", "underline");
   await expect(wrapButton).toHaveAttribute("aria-pressed", "true");
   expect(
     await wrapButton.evaluate((node) => getComputedStyle(node).backgroundColor),
@@ -432,7 +554,7 @@ test("keeps the Copy button styling when optional CSS loads before core CSS", as
   const button = page.getByRole("button", { name: "Copy code" });
   await expect(button).toHaveAttribute("data-size", "sm");
   await expect(button).toHaveAttribute("data-variant", "outline");
-  await expect(button).toHaveCSS("height", "32px");
+  await expect(button).toHaveCSS("height", "44px");
   await expect(button).toHaveCSS("padding-left", "12px");
   await expect(button).toHaveCSS("font-size", "14px");
   await expect(button).toHaveCSS("background-color", "oklch(1 0 0)");

@@ -51,6 +51,23 @@
     color: var(--code-muted);
     font-size: 0.75rem;
     font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  sensible-code .sensible-code-toolbar [role="status"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  sensible-code[data-toolbar="copy"] .sensible-code-toolbar {
+    padding-block: 0.25rem;
+  }
+
+  sensible-code[data-toolbar="copy"] > pre {
+    padding-block: 0.5rem;
   }
 
   sensible-code .sensible-code-actions {
@@ -100,45 +117,23 @@
 
 @layer button {
   /* Standalone code/css fallback; shared button rules take precedence. */
-  :where(
-    sensible-code
-      .sensible-code-toolbar
-      button[data-size="sm"]:is(
-        [data-variant="outline"],
-        [data-variant="primary"]
-      )
-  ) {
+  :where(sensible-code .sensible-code-toolbar button) {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    height: 2rem;
     padding-inline: 0.75rem;
     border: 0 solid var(--code-border);
     border-radius: calc(var(--radius, 0.625rem) - 2px);
     background: var(--code-background);
     color: var(--code-foreground);
     font: 500 0.875rem/1.25rem var(--font-sans, system-ui, sans-serif);
-    white-space: nowrap;
     cursor: pointer;
   }
 
   :where(sensible-code .sensible-code-toolbar button[data-variant="outline"]) {
     border-width: 1px;
-  }
-
-  :where(sensible-code .sensible-code-toolbar button[data-variant="primary"]) {
-    background: var(--primary, var(--code-foreground));
-    color: var(--primary-foreground, var(--code-background));
-  }
-
-  :where(
-    sensible-code
-      .sensible-code-toolbar
-      button[data-variant="outline"][aria-pressed="true"]
-  ) {
-    background: var(--code-surface);
   }
 
   @media (hover: hover) {
@@ -151,17 +146,65 @@
     }
   }
 
-  :where(
-    sensible-code
-      .sensible-code-toolbar
-      button:is(
-        [data-variant="outline"],
-        [data-variant="primary"]
-      ):focus-visible
-  ) {
-    outline: none;
+  :where(sensible-code .sensible-code-toolbar button:focus-visible) {
+    outline: 2px solid transparent;
     border-color: var(--ring, var(--code-border));
     box-shadow: 0 0 0 3px
       color-mix(in oklab, var(--ring, var(--code-border)) 50%, transparent);
+  }
+}
+
+@layer utilities {
+  sensible-code .sensible-code-actions button {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* All three labels size the same cell, including translated feedback. */
+  sensible-code .sensible-code-copy {
+    display: inline-grid;
+    gap: 0;
+  }
+
+  sensible-code .sensible-code-copy > span {
+    grid-area: 1 / 1;
+  }
+
+  sensible-code .sensible-code-copy > [aria-hidden="true"] {
+    visibility: hidden;
+  }
+
+  sensible-code .sensible-code-wrap {
+    background: transparent;
+    color: color-mix(in oklab, var(--code-foreground) 70%, var(--code-muted));
+  }
+
+  @media (hover: hover) {
+    sensible-code .sensible-code-wrap:hover {
+      background: color-mix(in oklab, var(--code-foreground) 8%, transparent);
+    }
+  }
+
+  sensible-code .sensible-code-wrap[aria-pressed="true"] {
+    background: color-mix(
+      in oklab,
+      var(--code-foreground) 16%,
+      var(--code-surface)
+    );
+    color: var(--code-foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* The text underline replaces the core ghost button's pressed bar. */
+  sensible-code .sensible-code-wrap::after {
+    content: none;
+  }
+
+  sensible-code[data-toolbar="copy"] .sensible-code-wrap {
+    display: none;
   }
 }
