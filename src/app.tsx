@@ -1,20 +1,21 @@
-import { Hono } from 'hono'
-import { html } from 'hono/html'
-import { jsxRenderer } from 'hono/jsx-renderer'
-import { Home } from './pages/home.tsx'
-import { ScopedDemo } from './pages/scoped.tsx'
-import { CodeBreak } from './pages/code-break.tsx'
-import { TableBreak } from './pages/table-break.tsx'
-import { agentDocuments } from './agent-docs.ts'
+import { Hono } from "hono";
+import { html } from "hono/html";
+import { jsxRenderer } from "hono/jsx-renderer";
+import { Home } from "./pages/home.tsx";
+import { Manual } from "./pages/manual.tsx";
+import { ScopedDemo } from "./pages/scoped.tsx";
+import { CodeBreak } from "./pages/code-break.tsx";
+import { TableBreak } from "./pages/table-break.tsx";
+import { agentDocuments } from "./agent-docs.ts";
 
-const siteUrl = 'https://sensibleui.com/'
-const title = 'Sensible UI: Bring the beauty of shadcn/ui to plain HTML'
+const siteUrl = "https://sensibleui.com/";
+const title = "Sensible UI: Bring the beauty of shadcn/ui to plain HTML";
 const description =
-  'Sensible UI styles native HTML with readable CSS and theme variables. Use the whole stylesheet, import one component, or limit it to one section of an existing app.'
+  "Sensible UI styles native HTML with readable CSS and theme variables. Use the whole stylesheet, import one component, or limit it to one section of an existing app.";
 const imageAlt =
-  'Bring the beauty of shadcn/ui to plain HTML. Sign-up, notification, and question cards styled by Sensible UI.'
+  "Bring the beauty of shadcn/ui to plain HTML. Sign-up, notification, and question cards styled by Sensible UI.";
 
-const app = new Hono()
+const app = new Hono();
 
 for (const [url, path] of Object.entries(agentDocuments)) {
   app.get(
@@ -22,11 +23,11 @@ for (const [url, path] of Object.entries(agentDocuments)) {
     () =>
       new Response(Bun.file(path), {
         headers: {
-          'Content-Type': `${url.endsWith('.txt') ? 'text/plain' : 'text/markdown'}; charset=utf-8`,
+          "Content-Type": `${url.endsWith(".txt") ? "text/plain" : "text/markdown"}; charset=utf-8`,
           Link: '</llms.txt>; rel="describedby"',
         },
       }),
-  )
+  );
 }
 
 app.use(
@@ -56,7 +57,11 @@ app.use(
         <meta name="twitter:image" content={`${siteUrl}og-image.png`} />
         <meta name="twitter:image:alt" content={imageAlt} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin="anonymous"
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
@@ -73,17 +78,23 @@ app.use(
       <body>{children}</body>
     </html>
   )),
-)
+);
 
-app.get('/', (context) => context.render(<Home />))
-app.get('/code-break', (context) => context.render(<CodeBreak />))
-app.get('/table-break', (context) =>
+app.get("/", (context) => context.render(<Home />));
+app.get("/code-break", (context) => context.render(<CodeBreak />));
+app.get("/table-break", (context) =>
   context.render(
-    <TableBreak data={context.req.query('data')} width={context.req.query('width')} />,
+    <TableBreak
+      data={context.req.query("data")}
+      width={context.req.query("width")}
+    />,
   ),
-)
-app.get('/scoped/', (context) =>
-  context.html(html`<!DOCTYPE html>${<ScopedDemo />}`),
-)
+);
+app.get("/scoped/", (context) =>
+  context.html(html`<!DOCTYPE html>${(<ScopedDemo />)}`),
+);
+app.get("/manual/", (context) =>
+  context.html(html`<!DOCTYPE html>${(<Manual />)}`),
+);
 
-export default app
+export default app;

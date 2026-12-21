@@ -493,8 +493,8 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     await page.getByRole("button", { name: "Search all" }).focus();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Copy" })).toHaveCSS(
-      "box-shadow",
-      /0px 0px 0px 3px/,
+      "outline",
+      /solid 2px/,
     );
   });
 }

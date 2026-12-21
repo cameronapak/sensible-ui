@@ -513,6 +513,11 @@
         gap: 1rem;
       }
 
+      form[data-variant="inline"] {
+        flex-flow: wrap;
+        align-items: end;
+      }
+
       input:not(
         :-webkit-any(
           [type="checkbox"],
@@ -1104,6 +1109,63 @@
         )
       ) {
         padding: 0.25rem 0.75rem;
+      }
+
+      form[data-variant="inline"]
+        > :is(
+          input:not(
+            :-webkit-any(
+              [type="checkbox"],
+              [type="radio"],
+              [type="range"],
+              [type="hidden"],
+              [type="file"],
+              [type="color"],
+              [role]
+            )
+          )
+        ):not(:-webkit-any([type="submit"], [type="button"], [type="reset"])) {
+        flex: 1;
+        min-width: min(8rem, 100%);
+        min-height: 44px;
+      }
+
+      form[data-variant="inline"]
+        > :is(
+          input:not(
+            :-moz-any(
+              [type="checkbox"],
+              [type="radio"],
+              [type="range"],
+              [type="hidden"],
+              [type="file"],
+              [type="color"],
+              [role]
+            )
+          )
+        ):not(:-moz-any([type="submit"], [type="button"], [type="reset"])) {
+        flex: 1;
+        min-width: min(8rem, 100%);
+        min-height: 44px;
+      }
+
+      form[data-variant="inline"]
+        > :is(
+          input:not(
+            :is(
+              [type="checkbox"],
+              [type="radio"],
+              [type="range"],
+              [type="hidden"],
+              [type="file"],
+              [type="color"],
+              [role]
+            )
+          )
+        ):not(:is([type="submit"], [type="button"], [type="reset"])) {
+        flex: 1;
+        min-width: min(8rem, 100%);
+        min-height: 44px;
       }
 
       input[type="file"]:active:not(:disabled) {

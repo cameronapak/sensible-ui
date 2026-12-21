@@ -64,6 +64,10 @@ test("offers a copyable agent prompt before the showcase and preserves a no-scri
     });
     await expect(textarea).toHaveValue(source!);
     await expect(textarea).toBeEditable({ editable: false });
+    await expect(fallback.locator("[data-passage-controls]")).toBeHidden();
+    await expect(
+      fallback.getByRole("textbox", { name: "Passage HTML" }),
+    ).toHaveValue(/Yahweh is my shepherd/);
   } finally {
     await noScript.close();
   }
@@ -100,6 +104,7 @@ test("puts native HTML before class-based components and optional extras", async
     "layouts",
     "utilities",
     "code",
+    "passage",
   ];
   expect(
     await page
@@ -110,12 +115,74 @@ test("puts native HTML before class-based components and optional extras", async
     await page
       .locator(".docs-nav a")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
-  ).toEqual(order.map((id) => `#${id}`));
+  ).toEqual([...order.map((id) => `#${id}`), "/manual/"]);
 
   await page.getByRole("link", { name: "Container", exact: true }).click();
   await expect(page.locator("#container > h2")).toBeInViewport();
   await page.getByRole("link", { name: "Code web component" }).click();
   await expect(page.locator("#code > h2")).toBeInViewport();
+});
+
+test("the passage stays ahead of its toggles and matches the copied HTML", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const result = page.locator("[data-passage-result]");
+  const buttons = page.locator("[data-part]");
+  const code = page.locator("#passage sensible-code");
+  await expect(buttons).toHaveText([
+    "Heading",
+    "Next verse",
+    "Reference",
+    "Translation",
+    "Ezekiel 34:12",
+    "John 10:11",
+    "Chapter link",
+  ]);
+  for (const width of [1280, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const [preview, a, b, c, d, e, f, g, source] = await page
+      .locator("[data-passage-result], [data-part], #passage sensible-code")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().toJSON()),
+      );
+    expect(preview.bottom).toBeLessThan(a.y);
+    expect([a.y, c.y, e.y]).toEqual([b.y, d.y, f.y]);
+    expect([c.x, d.x, g.x, g.right]).toEqual([a.x, b.x, e.x, f.right]);
+    expect(c.y).toBeGreaterThanOrEqual(a.bottom);
+    expect(g.y).toBeGreaterThanOrEqual(e.bottom);
+    if (width === 1280) expect(source.x).toBeGreaterThan(b.right);
+    else expect(source.y).toBeGreaterThan(g.bottom);
+    expect(
+      await page
+        .locator("#passage, #passage *")
+        .evaluateAll((nodes) =>
+          nodes
+            .filter(
+              (node) =>
+                node.clientWidth && node.scrollWidth > node.clientWidth + 1,
+            )
+            .map((node) => node.tagName),
+        ),
+    ).toEqual([]);
+  }
+  await buttons.first().focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(result).toContainText("still waters");
+  for (let i = 1; i < 7; i++) {
+    await expect(buttons.nth(i)).toBeFocused();
+    await page.keyboard.press("Tab");
+  }
+  await expect(code.getByRole("button", { name: "Wrap lines" })).toBeFocused();
+  await code.getByRole("button", { name: "Copy code" }).click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain("still waters");
+  expect(copied).not.toContain("Ezekiel");
+  expect(copied).toBe(await code.locator("pre").textContent());
 });
 
 test("collapses the docs navigation on narrow screens and closes it after a jump", async ({
@@ -390,11 +457,12 @@ test("documents CDN setup before optional bundler imports", async ({
   );
   await expect(
     section.locator(":scope > .docs-code-only .sensible-code-toolbar > span"),
-  ).toHaveText(["CSS", "JAVASCRIPT"]);
+  ).toHaveText(["PLAINTEXT", "CSS", "JAVASCRIPT"]);
   await expect(
     section.locator(":scope > .docs-code-only sensible-code > pre > code"),
   ).toHaveText(
     [
+      "npm install @faith-tools/sensible-ui",
       "@import '@faith-tools/sensible-ui/code/css';",
       "import '@faith-tools/sensible-ui/code';",
     ],

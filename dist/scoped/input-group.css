@@ -513,6 +513,11 @@
         gap: 1rem;
       }
 
+      form[data-variant="inline"] {
+        flex-flow: wrap;
+        align-items: end;
+      }
+
       input:not(
         :-webkit-any(
           [type="checkbox"],
@@ -1104,6 +1109,63 @@
         )
       ) {
         padding: 0.25rem 0.75rem;
+      }
+
+      form[data-variant="inline"]
+        > :is(
+          input:not(
+            :-webkit-any(
+              [type="checkbox"],
+              [type="radio"],
+              [type="range"],
+              [type="hidden"],
+              [type="file"],
+              [type="color"],
+              [role]
+            )
+          )
+        ):not(:-webkit-any([type="submit"], [type="button"], [type="reset"])) {
+        flex: 1;
+        min-width: min(8rem, 100%);
+        min-height: 44px;
+      }
+
+      form[data-variant="inline"]
+        > :is(
+          input:not(
+            :-moz-any(
+              [type="checkbox"],
+              [type="radio"],
+              [type="range"],
+              [type="hidden"],
+              [type="file"],
+              [type="color"],
+              [role]
+            )
+          )
+        ):not(:-moz-any([type="submit"], [type="button"], [type="reset"])) {
+        flex: 1;
+        min-width: min(8rem, 100%);
+        min-height: 44px;
+      }
+
+      form[data-variant="inline"]
+        > :is(
+          input:not(
+            :is(
+              [type="checkbox"],
+              [type="radio"],
+              [type="range"],
+              [type="hidden"],
+              [type="file"],
+              [type="color"],
+              [role]
+            )
+          )
+        ):not(:is([type="submit"], [type="button"], [type="reset"])) {
+        flex: 1;
+        min-width: min(8rem, 100%);
+        min-height: 44px;
       }
 
       input[type="file"]:active:not(:disabled) {
@@ -1719,6 +1781,18 @@
         padding: 0.375rem 1rem;
       }
 
+      form[data-variant="inline"]
+        > :-webkit-any(
+          button:not([role]),
+          input:-webkit-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(form[method="dialog"]:not(dialog form) > *):not([data-size]) {
+        min-height: 44px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        max-inline-size: 100%;
+      }
+
       :-webkit-any(
           button:not([role]),
           input:-webkit-any([type="submit"], [type="reset"], [type="button"]),
@@ -1933,7 +2007,18 @@
           form[method="dialog"]:not(dialog form) > *
         )[data-variant="outline"]:focus-visible {
         border-color: var(--ring);
-        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+      }
+
+      :-webkit-any(
+          button:not([role]),
+          input:-webkit-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="outline"]:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+        box-shadow: none;
       }
 
       :-webkit-any(
@@ -1943,8 +2028,29 @@
         ):not(
           form[method="dialog"]:not(dialog form) > *
         )[data-variant="outline"][aria-pressed="true"] {
-        background: var(--accent);
+        position: relative;
+        background: color-mix(
+          in oklab,
+          var(--accent) 82%,
+          var(--accent-foreground)
+        );
         color: var(--accent-foreground);
+      }
+
+      :-webkit-any(
+          button:not([role]),
+          input:-webkit-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="outline"][aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 25%;
+        right: 25%;
+        border-bottom: 3px solid;
+        border-radius: 2px;
+        bottom: 2px;
       }
 
       @media (hover: hover) {
@@ -1955,8 +2061,29 @@
           ):not(
             form[method="dialog"]:not(dialog form) > *
           )[data-variant="outline"]:hover:not(:disabled) {
-          background: var(--accent);
+          background: color-mix(
+            in oklab,
+            var(--accent) 92%,
+            var(--accent-foreground)
+          );
           color: var(--accent-foreground);
+        }
+
+        @media (forced-colors: active) {
+          :-webkit-any(
+              button:not([role]),
+              input:-webkit-any(
+                [type="submit"],
+                [type="reset"],
+                [type="button"]
+              ),
+              a.button
+            ):not(
+              form[method="dialog"]:not(dialog form) > *
+            )[data-variant="outline"]:hover:not(:disabled):not(:focus-visible) {
+            outline: 1px dashed buttontext;
+            outline-offset: -2px;
+          }
         }
       }
 
@@ -1966,9 +2093,42 @@
           a.button
         ):not(
           form[method="dialog"]:not(dialog form) > *
+        )[data-variant="ghost"]:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+
+      :-webkit-any(
+          button:not([role]),
+          input:-webkit-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
         )[data-variant="ghost"][aria-pressed="true"] {
-        background: var(--accent);
+        position: relative;
+        background: color-mix(
+          in oklab,
+          var(--accent) 82%,
+          var(--accent-foreground)
+        );
         color: var(--accent-foreground);
+      }
+
+      :-webkit-any(
+          button:not([role]),
+          input:-webkit-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="ghost"][aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 25%;
+        right: 25%;
+        border-bottom: 3px solid;
+        border-radius: 2px;
+        bottom: 2px;
       }
 
       @media (hover: hover) {
@@ -1979,8 +2139,29 @@
           ):not(
             form[method="dialog"]:not(dialog form) > *
           )[data-variant="ghost"]:hover:not(:disabled) {
-          background: var(--accent);
+          background: color-mix(
+            in oklab,
+            var(--accent) 92%,
+            var(--accent-foreground)
+          );
           color: var(--accent-foreground);
+        }
+
+        @media (forced-colors: active) {
+          :-webkit-any(
+              button:not([role]),
+              input:-webkit-any(
+                [type="submit"],
+                [type="reset"],
+                [type="button"]
+              ),
+              a.button
+            ):not(
+              form[method="dialog"]:not(dialog form) > *
+            )[data-variant="ghost"]:hover:not(:disabled):not(:focus-visible) {
+            outline: 1px dashed buttontext;
+            outline-offset: -2px;
+          }
         }
       }
 
@@ -2187,6 +2368,18 @@
         padding: 0.375rem 1rem;
       }
 
+      form[data-variant="inline"]
+        > :-moz-any(
+          button:not([role]),
+          input:-moz-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(form[method="dialog"]:not(dialog form) > *):not([data-size]) {
+        min-height: 44px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        max-inline-size: 100%;
+      }
+
       :-moz-any(
           button:not([role]),
           input:-moz-any([type="submit"], [type="reset"], [type="button"]),
@@ -2401,7 +2594,18 @@
           form[method="dialog"]:not(dialog form) > *
         )[data-variant="outline"]:focus-visible {
         border-color: var(--ring);
-        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+      }
+
+      :-moz-any(
+          button:not([role]),
+          input:-moz-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="outline"]:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+        box-shadow: none;
       }
 
       :-moz-any(
@@ -2411,8 +2615,29 @@
         ):not(
           form[method="dialog"]:not(dialog form) > *
         )[data-variant="outline"][aria-pressed="true"] {
-        background: var(--accent);
+        position: relative;
+        background: color-mix(
+          in oklab,
+          var(--accent) 82%,
+          var(--accent-foreground)
+        );
         color: var(--accent-foreground);
+      }
+
+      :-moz-any(
+          button:not([role]),
+          input:-moz-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="outline"][aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 25%;
+        right: 25%;
+        border-bottom: 3px solid;
+        border-radius: 2px;
+        bottom: 2px;
       }
 
       @media (hover: hover) {
@@ -2423,8 +2648,25 @@
           ):not(
             form[method="dialog"]:not(dialog form) > *
           )[data-variant="outline"]:hover:not(:disabled) {
-          background: var(--accent);
+          background: color-mix(
+            in oklab,
+            var(--accent) 92%,
+            var(--accent-foreground)
+          );
           color: var(--accent-foreground);
+        }
+
+        @media (forced-colors: active) {
+          :-moz-any(
+              button:not([role]),
+              input:-moz-any([type="submit"], [type="reset"], [type="button"]),
+              a.button
+            ):not(
+              form[method="dialog"]:not(dialog form) > *
+            )[data-variant="outline"]:hover:not(:disabled):not(:focus-visible) {
+            outline: 1px dashed buttontext;
+            outline-offset: -2px;
+          }
         }
       }
 
@@ -2434,9 +2676,42 @@
           a.button
         ):not(
           form[method="dialog"]:not(dialog form) > *
+        )[data-variant="ghost"]:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+        box-shadow: none;
+      }
+
+      :-moz-any(
+          button:not([role]),
+          input:-moz-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
         )[data-variant="ghost"][aria-pressed="true"] {
-        background: var(--accent);
+        position: relative;
+        background: color-mix(
+          in oklab,
+          var(--accent) 82%,
+          var(--accent-foreground)
+        );
         color: var(--accent-foreground);
+      }
+
+      :-moz-any(
+          button:not([role]),
+          input:-moz-any([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="ghost"][aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 25%;
+        right: 25%;
+        border-bottom: 3px solid;
+        border-radius: 2px;
+        bottom: 2px;
       }
 
       @media (hover: hover) {
@@ -2447,8 +2722,25 @@
           ):not(
             form[method="dialog"]:not(dialog form) > *
           )[data-variant="ghost"]:hover:not(:disabled) {
-          background: var(--accent);
+          background: color-mix(
+            in oklab,
+            var(--accent) 92%,
+            var(--accent-foreground)
+          );
           color: var(--accent-foreground);
+        }
+
+        @media (forced-colors: active) {
+          :-moz-any(
+              button:not([role]),
+              input:-moz-any([type="submit"], [type="reset"], [type="button"]),
+              a.button
+            ):not(
+              form[method="dialog"]:not(dialog form) > *
+            )[data-variant="ghost"]:hover:not(:disabled):not(:focus-visible) {
+            outline: 1px dashed buttontext;
+            outline-offset: -2px;
+          }
         }
       }
 
@@ -2699,6 +2991,18 @@
         gap: 0.5rem;
         min-height: 2.25rem;
         padding: 0.375rem 1rem;
+      }
+
+      form[data-variant="inline"]
+        > :is(
+          button:not([role]),
+          input:is([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(form[method="dialog"]:not(dialog form) > *):not([data-size]) {
+        min-height: 44px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        max-inline-size: 100%;
       }
 
       :is(
@@ -3016,7 +3320,18 @@
           form[method="dialog"]:not(dialog form) > *
         )[data-variant="outline"]:focus-visible {
         border-color: var(--ring);
-        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+      }
+
+      :is(
+          button:not([role]),
+          input:is([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="outline"]:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+        box-shadow: none;
       }
 
       :is(
@@ -3026,7 +3341,12 @@
         ):not(
           form[method="dialog"]:not(dialog form) > *
         )[data-variant="outline"][aria-pressed="true"] {
-        background: var(--accent);
+        position: relative;
+        background: color-mix(
+          in oklab,
+          var(--accent) 82%,
+          var(--accent-foreground)
+        );
         color: var(--accent-foreground);
       }
 
@@ -3036,8 +3356,14 @@
           a.button
         ):not(
           form[method="dialog"]:not(dialog form) > *
-        )[data-variant="outline"]:is(.dark *)[aria-pressed="true"] {
-        background: color-mix(in oklab, var(--accent) 50%, transparent);
+        )[data-variant="outline"][aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 25%;
+        right: 25%;
+        border-bottom: 3px solid;
+        border-radius: 2px;
+        bottom: 2px;
       }
 
       @media (hover: hover) {
@@ -3048,19 +3374,38 @@
           ):not(
             form[method="dialog"]:not(dialog form) > *
           )[data-variant="outline"]:hover:not(:disabled) {
-          background: var(--accent);
+          background: color-mix(
+            in oklab,
+            var(--accent) 92%,
+            var(--accent-foreground)
+          );
           color: var(--accent-foreground);
         }
 
-        :is(
-            button:not([role]),
-            input:is([type="submit"], [type="reset"], [type="button"]),
-            a.button
-          ):not(
-            form[method="dialog"]:not(dialog form) > *
-          )[data-variant="outline"]:is(.dark *):hover:not(:disabled) {
-          background: color-mix(in oklab, var(--accent) 50%, transparent);
+        @media (forced-colors: active) {
+          :is(
+              button:not([role]),
+              input:is([type="submit"], [type="reset"], [type="button"]),
+              a.button
+            ):not(
+              form[method="dialog"]:not(dialog form) > *
+            )[data-variant="outline"]:hover:not(:disabled):not(:focus-visible) {
+            outline: 1px dashed buttontext;
+            outline-offset: -2px;
+          }
         }
+      }
+
+      :is(
+          button:not([role]),
+          input:is([type="submit"], [type="reset"], [type="button"]),
+          a.button
+        ):not(
+          form[method="dialog"]:not(dialog form) > *
+        )[data-variant="ghost"]:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+        box-shadow: none;
       }
 
       :is(
@@ -3070,7 +3415,12 @@
         ):not(
           form[method="dialog"]:not(dialog form) > *
         )[data-variant="ghost"][aria-pressed="true"] {
-        background: var(--accent);
+        position: relative;
+        background: color-mix(
+          in oklab,
+          var(--accent) 82%,
+          var(--accent-foreground)
+        );
         color: var(--accent-foreground);
       }
 
@@ -3080,8 +3430,14 @@
           a.button
         ):not(
           form[method="dialog"]:not(dialog form) > *
-        )[data-variant="ghost"]:is(.dark *)[aria-pressed="true"] {
-        background: color-mix(in oklab, var(--accent) 50%, transparent);
+        )[data-variant="ghost"][aria-pressed="true"]:after {
+        content: "";
+        position: absolute;
+        left: 25%;
+        right: 25%;
+        border-bottom: 3px solid;
+        border-radius: 2px;
+        bottom: 2px;
       }
 
       @media (hover: hover) {
@@ -3092,18 +3448,25 @@
           ):not(
             form[method="dialog"]:not(dialog form) > *
           )[data-variant="ghost"]:hover:not(:disabled) {
-          background: var(--accent);
+          background: color-mix(
+            in oklab,
+            var(--accent) 92%,
+            var(--accent-foreground)
+          );
           color: var(--accent-foreground);
         }
 
-        :is(
-            button:not([role]),
-            input:is([type="submit"], [type="reset"], [type="button"]),
-            a.button
-          ):not(
-            form[method="dialog"]:not(dialog form) > *
-          )[data-variant="ghost"]:is(.dark *):hover:not(:disabled) {
-          background: color-mix(in oklab, var(--accent) 50%, transparent);
+        @media (forced-colors: active) {
+          :is(
+              button:not([role]),
+              input:is([type="submit"], [type="reset"], [type="button"]),
+              a.button
+            ):not(
+              form[method="dialog"]:not(dialog form) > *
+            )[data-variant="ghost"]:hover:not(:disabled):not(:focus-visible) {
+            outline: 1px dashed buttontext;
+            outline-offset: -2px;
+          }
         }
       }
 

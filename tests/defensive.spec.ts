@@ -4,6 +4,57 @@ import { expect, test } from "@playwright/test";
 const word = "Supercalifragilisticexpialidocious".repeat(3);
 
 for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
+  test(`${bundle}: only inline forms put the action beside the field`, async ({
+    page,
+  }) => {
+    await page.setContent(`<main class="sensible-ui">
+      <style>
+        .query { display: flex; align-items: end; gap: 10px }
+        .query input { flex: 1 }
+      </style>
+      <form><input><button>Save</button></form>
+      <form class="query" data-variant="inline">
+        <input type="search" value="${word}"><button>Read</button>
+      </form>
+    </main>`);
+    await page.addStyleTag({ content: await readFile(bundle, "utf8") });
+    const stacked = page.locator("form").first();
+    await expect(stacked).toHaveCSS("display", "flex");
+    await expect(stacked).toHaveCSS("flex-direction", "column");
+
+    for (const width of [390, 1148]) {
+      await page.setViewportSize({ width, height: 800 });
+      const [form, field, button] = await page
+        .locator(".query, .query > *")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => {
+            const { top, height, left, right } = node.getBoundingClientRect();
+            return { top, height, left, right };
+          }),
+        );
+      expect(field.top).toBe(button.top);
+      expect(field.height).toBe(44);
+      expect(button.height).toBe(44);
+      expect(field.left).toBe(form.left);
+      expect(field.right + 10).toBe(button.left);
+      expect(button.right).toBe(form.right);
+      expect(form.right).toBeLessThanOrEqual(width);
+    }
+
+    const inline = page.locator('form[data-variant="inline"]');
+    await inline.evaluate((form) => form.removeAttribute("class"));
+    await page.setViewportSize({ width: 320, height: 800 });
+    await inline.locator("button").evaluate((button) => {
+      button.textContent = "Alle verfügbaren Übersetzungen durchsuchen";
+    });
+    expect(
+      (await inline.locator("input").boundingBox())!.width,
+    ).toBeGreaterThanOrEqual(128);
+    expect(
+      await inline.evaluate((form) => form.scrollWidth - form.clientWidth),
+    ).toBe(0);
+  });
+
   test(`${bundle}: unbreakable content stays inside a narrow container`, async ({
     page,
   }) => {
@@ -62,7 +113,8 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
 
     const [mouseHover, mousePressed, mouseResting] = await colors(false);
     expect(mousePressed).not.toBe(mouseResting);
-    expect(mouseHover).toBe(mousePressed);
+    expect(mouseHover).not.toBe(mouseResting);
+    expect(mouseHover).not.toBe(mousePressed);
 
     const [touchHover, touchPressed, touchResting] = await colors(true);
     expect(touchHover).toBe(touchResting);
@@ -79,11 +131,15 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     </main>`);
     await page.addStyleTag({ content: await readFile(bundle, "utf8") });
 
-    expect((await page.locator("#around").boundingBox())!.height).toBeLessThan(60);
+    expect((await page.locator("#around").boundingBox())!.height).toBeLessThan(
+      60,
+    );
     expect(
       (await page.locator("#around progress").boundingBox())!.width,
     ).toBeGreaterThanOrEqual(64);
-    expect((await page.locator("#row").boundingBox())!.width).toBeGreaterThanOrEqual(64);
+    expect(
+      (await page.locator("#row").boundingBox())!.width,
+    ).toBeGreaterThanOrEqual(64);
     expect(
       (await page.getByRole("button", { name: "Cancel" }).boundingBox())!.x,
     ).toBeLessThan(304);
@@ -107,7 +163,12 @@ for (const bundle of ["dist/sensible-ui.css", "dist/scoped/sensible-ui.css"]) {
     for (const button of await page.getByRole("button").all()) {
       await page.keyboard.press("Tab");
       await expect(button).toBeFocused();
-      await expect(button).toHaveCSS("box-shadow", /0px 0px 0px 3px/);
+      const variant = await button.getAttribute("data-variant");
+      if (variant === "outline" || variant === "ghost") {
+        await expect(button).toHaveCSS("outline", /solid 2px/);
+      } else {
+        await expect(button).toHaveCSS("box-shadow", /0px 0px 0px 3px/);
+      }
     }
   });
 

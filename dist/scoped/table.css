@@ -540,6 +540,20 @@
         border-color: var(--ring);
       }
 
+      @supports not (animation-timeline: scroll()) {
+        [data-slot="table-container"] {
+          background:
+            linear-gradient(var(--table-fade-color) 0 0) left / 1rem 100% local,
+            linear-gradient(var(--table-fade-color) 0 0) right / 1rem 100% local,
+            linear-gradient(to right, var(--border), transparent) left / 1rem
+              100%,
+            linear-gradient(to left, var(--border), transparent) right / 1rem
+              100%,
+            var(--table-fade-color);
+          background-repeat: no-repeat;
+        }
+      }
+
       @supports (animation-timeline: scroll()) {
         [data-slot="table-container"]:before {
           content: "";
@@ -551,6 +565,8 @@
           animation: linear both;
           animation-timeline: scroll(nearest inline);
           inline-size: 2rem;
+          left: 0;
+          right: 0;
         }
 
         [data-slot="table-container"]:after {
@@ -563,9 +579,12 @@
           animation: linear both;
           animation-timeline: scroll(nearest inline);
           inline-size: 2rem;
+          left: 0;
+          right: 0;
         }
 
         [data-slot="table-container"]:before {
+          border-left: 2px solid var(--muted-foreground);
           background: linear-gradient(
             to right,
             var(--table-fade-color),
@@ -575,157 +594,12 @@
           justify-self: start;
         }
 
-        [data-slot="table-container"]:not(
-            :-webkit-any(
-              :lang(ae),
-              :lang(ar),
-              :lang(arc),
-              :lang(bcc),
-              :lang(bqi),
-              :lang(ckb),
-              :lang(dv),
-              :lang(fa),
-              :lang(glk),
-              :lang(he),
-              :lang(ku),
-              :lang(mzn),
-              :lang(nqo),
-              :lang(pnb),
-              :lang(ps),
-              :lang(sd),
-              :lang(ug),
-              :lang(ur),
-              :lang(yi)
-            )
-          ):before {
-          left: 0;
-        }
-
-        [data-slot="table-container"]:not(
-            :-moz-any(
-              :lang(ae),
-              :lang(ar),
-              :lang(arc),
-              :lang(bcc),
-              :lang(bqi),
-              :lang(ckb),
-              :lang(dv),
-              :lang(fa),
-              :lang(glk),
-              :lang(he),
-              :lang(ku),
-              :lang(mzn),
-              :lang(nqo),
-              :lang(pnb),
-              :lang(ps),
-              :lang(sd),
-              :lang(ug),
-              :lang(ur),
-              :lang(yi)
-            )
-          ):before {
-          left: 0;
-        }
-
-        [data-slot="table-container"]:not(
-            :is(
-              :lang(ae),
-              :lang(ar),
-              :lang(arc),
-              :lang(bcc),
-              :lang(bqi),
-              :lang(ckb),
-              :lang(dv),
-              :lang(fa),
-              :lang(glk),
-              :lang(he),
-              :lang(ku),
-              :lang(mzn),
-              :lang(nqo),
-              :lang(pnb),
-              :lang(ps),
-              :lang(sd),
-              :lang(ug),
-              :lang(ur),
-              :lang(yi)
-            )
-          ):before {
-          left: 0;
-        }
-
-        [data-slot="table-container"]:-webkit-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):before {
-          right: 0;
-        }
-
-        [data-slot="table-container"]:-moz-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):before {
-          right: 0;
-        }
-
-        [data-slot="table-container"]:is(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):before {
-          right: 0;
+        [data-slot="table-container"]:has(> table[data-sticky="row"]):before {
+          inline-size: 0.5rem;
         }
 
         [data-slot="table-container"]:after {
+          border-right: 2px solid var(--muted-foreground);
           background: linear-gradient(
             to left,
             var(--table-fade-color),
@@ -735,322 +609,18 @@
           justify-self: end;
         }
 
-        [data-slot="table-container"]:not(
-            :-webkit-any(
-              :lang(ae),
-              :lang(ar),
-              :lang(arc),
-              :lang(bcc),
-              :lang(bqi),
-              :lang(ckb),
-              :lang(dv),
-              :lang(fa),
-              :lang(glk),
-              :lang(he),
-              :lang(ku),
-              :lang(mzn),
-              :lang(nqo),
-              :lang(pnb),
-              :lang(ps),
-              :lang(sd),
-              :lang(ug),
-              :lang(ur),
-              :lang(yi)
-            )
-          ):after {
-          right: 0;
-        }
-
-        [data-slot="table-container"]:not(
-            :-moz-any(
-              :lang(ae),
-              :lang(ar),
-              :lang(arc),
-              :lang(bcc),
-              :lang(bqi),
-              :lang(ckb),
-              :lang(dv),
-              :lang(fa),
-              :lang(glk),
-              :lang(he),
-              :lang(ku),
-              :lang(mzn),
-              :lang(nqo),
-              :lang(pnb),
-              :lang(ps),
-              :lang(sd),
-              :lang(ug),
-              :lang(ur),
-              :lang(yi)
-            )
-          ):after {
-          right: 0;
-        }
-
-        [data-slot="table-container"]:not(
-            :is(
-              :lang(ae),
-              :lang(ar),
-              :lang(arc),
-              :lang(bcc),
-              :lang(bqi),
-              :lang(ckb),
-              :lang(dv),
-              :lang(fa),
-              :lang(glk),
-              :lang(he),
-              :lang(ku),
-              :lang(mzn),
-              :lang(nqo),
-              :lang(pnb),
-              :lang(ps),
-              :lang(sd),
-              :lang(ug),
-              :lang(ur),
-              :lang(yi)
-            )
-          ):after {
-          right: 0;
-        }
-
-        [data-slot="table-container"]:-webkit-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):after {
-          left: 0;
-        }
-
-        [data-slot="table-container"]:-moz-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):after {
-          left: 0;
+        [data-slot="table-container"]:is(
+            [dir="rtl"],
+            [dir="rtl"] :not([dir="ltr"])
+          ):before {
+          transform: scaleX(-1);
         }
 
         [data-slot="table-container"]:is(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
+            [dir="rtl"],
+            [dir="rtl"] :not([dir="ltr"])
           ):after {
-          left: 0;
-        }
-
-        [data-slot="table-container"]:-webkit-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):before {
-          background: linear-gradient(
-            to left,
-            var(--table-fade-color),
-            transparent
-          );
-        }
-
-        [data-slot="table-container"]:-moz-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):before {
-          background: linear-gradient(
-            to left,
-            var(--table-fade-color),
-            transparent
-          );
-        }
-
-        [data-slot="table-container"]:is(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):before {
-          background: linear-gradient(
-            to left,
-            var(--table-fade-color),
-            transparent
-          );
-        }
-
-        [data-slot="table-container"]:-webkit-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):after {
-          background: linear-gradient(
-            to right,
-            var(--table-fade-color),
-            transparent
-          );
-        }
-
-        [data-slot="table-container"]:-moz-any(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):after {
-          background: linear-gradient(
-            to right,
-            var(--table-fade-color),
-            transparent
-          );
-        }
-
-        [data-slot="table-container"]:is(
-            :lang(ae),
-            :lang(ar),
-            :lang(arc),
-            :lang(bcc),
-            :lang(bqi),
-            :lang(ckb),
-            :lang(dv),
-            :lang(fa),
-            :lang(glk),
-            :lang(he),
-            :lang(ku),
-            :lang(mzn),
-            :lang(nqo),
-            :lang(pnb),
-            :lang(ps),
-            :lang(sd),
-            :lang(ug),
-            :lang(ur),
-            :lang(yi)
-          ):after {
-          background: linear-gradient(
-            to right,
-            var(--table-fade-color),
-            transparent
-          );
+          transform: scaleX(-1);
         }
       }
 
@@ -1078,6 +648,165 @@
 
       :is(table.card, [data-slot="table-container"].card > table) > caption {
         padding-block-end: 1rem;
+      }
+
+      [data-slot="table-container"]
+        > table[data-sticky="row"]
+        > thead
+        > tr
+        > th[scope="col"]:first-child {
+        position: sticky;
+        background-color: var(--table-fade-color);
+        white-space: normal;
+        overflow-wrap: break-word;
+        max-inline-size: 35cqi;
+        left: 0;
+        right: 0;
+      }
+
+      [data-slot="table-container"]
+        > table[data-sticky="row"]
+        > tbody
+        > tr
+        > th[scope="row"]:first-child {
+        position: sticky;
+        background-color: var(--table-fade-color);
+        white-space: normal;
+        overflow-wrap: break-word;
+        max-inline-size: 35cqi;
+        left: 0;
+        right: 0;
+      }
+
+      table[data-variant="records"]
+        > tbody
+        > tr
+        > td
+        > [data-slot="table-label"] {
+        display: none;
+      }
+
+      @container (width < 32rem) {
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          ) {
+          display: flex;
+          overflow-wrap: anywhere;
+          flex-direction: column;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > caption {
+          text-align: center;
+          order: 1;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > thead {
+          position: absolute;
+          overflow: hidden;
+          clip-path: inset(50%);
+          block-size: 1px;
+          inline-size: 1px;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody {
+          display: block;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr {
+          display: block;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr
+          > :-webkit-any(th, td) {
+          display: block;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr
+          > :-moz-any(th, td) {
+          display: block;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr
+          > :is(th, td) {
+          display: block;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr {
+          padding: 0.75rem 1rem;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr
+          > th {
+          padding: 0 0 0.25rem;
+          font-size: 1rem;
+          font-weight: 600;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr
+          > td {
+          padding: 0.25rem 0;
+        }
+
+        [data-slot="table-container"]
+          > table[data-variant="records"]:not(
+            :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+          )
+          > tbody
+          > tr
+          > td
+          > [data-slot="table-label"] {
+          display: block;
+          color: var(--muted-foreground);
+          font-weight: 500;
+        }
       }
 
       table {

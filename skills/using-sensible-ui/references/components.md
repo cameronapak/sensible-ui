@@ -53,6 +53,12 @@ CSS import: `@faith-tools/sensible-ui/input`.
 Keep labels connected by for/id, group radio controls by name, and associate error descriptions with aria-describedby. A switch is a native checkbox with role=switch, not a separate component. Validation and state transitions remain application-owned.
 
 ```html
+<form data-variant="inline">
+  <input type="search" name="passage" aria-label="Passage" placeholder="John 3:16">
+  <button type="submit">Read</button>
+</form>
+
+
 <div class="stack">
   <div>
     <label for="profile-email">Email</label>

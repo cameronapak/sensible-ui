@@ -302,6 +302,12 @@ const buttonExample = `
   </div>
 </div>`;
 
+const inlineFormExample = `
+<form data-variant="inline">
+  <input type="search" name="passage" aria-label="Passage" placeholder="John 3:16">
+  <button type="submit">Read</button>
+</form>`;
+
 const textInputExample = `
 <div class="stack">
   <div>
@@ -835,6 +841,7 @@ export const agentExamples = [
     "Form controls",
     "input",
     [
+      inlineFormExample,
       textInputExample,
       textareaExample,
       selectExample,
@@ -1000,7 +1007,106 @@ const navGroups = [
     title: "Optional JavaScript",
     links: [["code", "Code web component"]],
   },
+  {
+    title: "Examples",
+    links: [
+      ["passage", "Passage builder"],
+      ["/manual/", "Reader manual"],
+    ],
+  },
 ];
+
+const passageParts = [
+  ["Heading", "<h3>A psalm of David</h3>", true],
+  ["", "<p>Yahweh is my shepherd; I shall lack nothing.</p>", true],
+  [
+    "Next verse",
+    "<p>He makes me lie down in green pastures. He leads me beside still waters.</p>",
+    false,
+  ],
+  ["Reference", "<strong>Psalm 23</strong>", true],
+  ["Translation", "<small>World English Bible</small>", true],
+  [
+    "Ezekiel 34:12",
+    '<a href="https://www.bible.com/bible/206/EZK.34.12.WEB">Ezekiel 34:12</a>',
+    false,
+  ],
+  [
+    "John 10:11",
+    '<a href="https://www.bible.com/bible/206/JHN.10.11.WEB">John 10:11</a>',
+    false,
+  ],
+  [
+    "Chapter link",
+    '<a href="https://www.bible.com/bible/206/PSA.23.WEB">Read Psalm 23</a>',
+    true,
+  ],
+] as const;
+
+function PassageBuilder() {
+  const source = passageParts
+    .filter(([, , shown]) => shown)
+    .map(([, html]) => html)
+    .join("\n");
+  const controls = passageParts.filter(([name]) => name);
+
+  return (
+    <section class="docs-section stack" id="passage">
+      <h2>Passage builder</h2>
+      <div class="stack gap-2" aria-live="polite" data-passage-result>
+        {passageParts.map(([, html, shown]) => (
+          <div
+            class="stack"
+            hidden={!shown}
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        ))}
+      </div>
+      <div class="auto-grid items-start p-4 passage-panel">
+        <div class="stack" data-passage-controls hidden>
+          {["Display", "Further reading"].map((label, index) => (
+            <div class="stack gap-2">
+              <strong id={`passage-${index}`}>{label}</strong>
+              <div
+                class="grid grid-cols-2 gap-2"
+                role="group"
+                aria-labelledby={`passage-${index}`}
+              >
+                {(index ? controls.slice(4) : controls.slice(0, 4)).map(
+                  (part, position) => (
+                    <button
+                      type="button"
+                      data-size="sm"
+                      data-variant={index ? "ghost" : "outline"}
+                      class={
+                        index && position === 2 ? "col-span-full" : undefined
+                      }
+                      aria-pressed={String(part[2])}
+                      data-part={passageParts.indexOf(part)}
+                    >
+                      {part[0]}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        <sensible-code language="html" data-wrap="true">
+          <textarea readonly aria-label="Passage HTML">
+            {source}
+          </textarea>
+        </sensible-code>
+      </div>
+      <p>
+        Each <a href="#buttons">toggle button</a> changes one part of the
+        passage. The <a href="#utilities">grid utilities</a> keep the choices in
+        reading order. Copy the result with the{" "}
+        <a href="#code">code component</a>.
+      </p>
+    </section>
+  );
+}
 
 const reasons = [
   [
@@ -1208,7 +1314,9 @@ export function Home() {
                       <ul>
                         {group.links.map(([id, label]) => (
                           <li>
-                            <a href={`#${id}`}>{label}</a>
+                            <a href={id.startsWith("/") ? id : `#${id}`}>
+                              {label}
+                            </a>
                           </li>
                         ))}
                       </ul>
@@ -1258,7 +1366,8 @@ export function Home() {
                 HTML can’t name use a class, such as <code>class="card"</code>.
                 Choose a style with an attribute, such as{" "}
                 <code>data-variant="outline"</code>. To change colors and
-                corners, see <a href="#theming">Theming</a>.
+                corners, see <a href="#theming">Theming</a>. Try the{" "}
+                <a href="#passage">passage builder</a> to see the HTML change.
               </p>
               <h3>Style part of an existing app</h3>
               <p>
@@ -1432,7 +1541,11 @@ export function Home() {
                 Add <code>class="dark"</code> to an ancestor to select the
                 bundled dark theme. Components use the same markup in both
                 themes. System preference behavior is not enabled by the core
-                bundle.
+                bundle. Use the{" "}
+                <a href="https://github.com/cameronapak/sensible-ui/blob/main/docs/effective-theme.md">
+                  theme guide
+                </a>{" "}
+                to keep custom elements and overlays in sync.
               </p>
               <CodeExample code={darkExample} dark />
             </section>
@@ -1525,7 +1638,9 @@ export function Home() {
                 Use a button for actions and a link for navigation. Give
                 icon-only buttons an accessible name. Enabled buttons scale down
                 slightly while pressed; reduced-motion preferences disable this
-                movement.
+                movement. See how the <a href="#passage">passage builder</a>{" "}
+                uses stable labels and <code>aria-pressed</code> for independent
+                toggles.
               </p>
               <p>
                 Buttons use <code>touch-action: manipulation</code> to prevent
@@ -1556,6 +1671,17 @@ export function Home() {
                 <code>aria-describedby</code> when an error or hint needs to be
                 announced.
               </p>
+
+              <section class="docs-subsection stack" id="inline-form">
+                <h3>Inline form</h3>
+                <p>
+                  Forms stack controls by default. Add{" "}
+                  <code>data-variant="inline"</code> to put a submit button
+                  beside a search field. The button wraps below when space is
+                  tight. Import the button module too if you use standalone CSS.
+                </p>
+                <CodeExample code={inlineFormExample} />
+              </section>
 
               <section class="docs-subsection stack" id="text-input">
                 <h3>Text-like inputs and states</h3>
@@ -1659,7 +1785,10 @@ export function Home() {
                 Native <code>details</code> and <code>summary</code> provide
                 disclosure behavior without JavaScript. The <code>open</code>{" "}
                 attribute sets the initial state. Give related details elements
-                the same <code>name</code> when only one should remain open.
+                the same <code>name</code> when only one should remain open.{" "}
+                Link directly to{" "}
+                <a href="/manual/#attribution">a nested paragraph</a> to reveal
+                its enclosing panels without a height transition.
               </p>
               <CodeExample code={accordionExample} />
             </section>
@@ -1749,6 +1878,16 @@ export function Home() {
                 <code>aria-labelledby</code> pointing at the caption so keyboard
                 users can scroll it. Add <code>class="card"</code> to the
                 container and import the card module for the bordered treatment.
+              </p>
+              <p>
+                For simple records, the{" "}
+                <a href="/manual/#providers">provider table</a> uses{" "}
+                <code>data-variant="records"</code> to stack labeled values
+                below 32rem of container width. Keep the column headers and
+                repeat their text in <code>aria-hidden</code> spans with{" "}
+                <code>data-slot="table-label"</code>. For comparisons, keep the
+                grid and use <code>data-sticky="row"</code> to pin short row
+                headers.
               </p>
               <CodeExample code={tableExample} />
             </section>
@@ -2031,6 +2170,12 @@ export function Home() {
                 on small screens, add a skip link to the content before it. A
                 closed group that holds the current page highlights its summary.
               </p>
+              <p>
+                The <a href="/manual/">reader manual</a> adds a sticky Contents
+                menu and tracks the section in view with{" "}
+                <code>aria-current="location"</code>. Its script runs only on
+                that page.
+              </p>
               <CodeExample code={sidebarExample} />
             </section>
 
@@ -2136,10 +2281,20 @@ export function Home() {
                 </li>
               </ol>
               <p>
-                If you use a bundler, install{" "}
-                <code>@faith-tools/sensible-ui</code>. Import the styles in your
-                CSS and the component in your browser JavaScript instead of
-                using the CDN tags:
+                For a short command, use <code>data-toolbar="copy"</code> with{" "}
+                <code>data-wrap="true"</code> so it still fits narrow screens.
+              </p>
+              <div class="docs-example docs-code-only">
+                <sensible-code data-toolbar="copy" data-wrap="true">
+                  <textarea readonly aria-label="Install command">
+                    npm install @faith-tools/sensible-ui
+                  </textarea>
+                </sensible-code>
+              </div>
+              <p>
+                If you use a bundler, import the styles in your CSS and the
+                component in your browser JavaScript instead of using the CDN
+                tags:
               </p>
               <CodeExample
                 code="@import '@faith-tools/sensible-ui/code/css';"
@@ -2178,6 +2333,8 @@ export function Home() {
                 </textarea>
               </sensible-code>
             </section>
+
+            <PassageBuilder />
           </div>
         </sensible-sidebar-layout>
       </main>

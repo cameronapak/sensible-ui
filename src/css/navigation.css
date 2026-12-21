@@ -223,7 +223,7 @@
     > summary {
       cursor: pointer;
       font-size: inherit !important;
-      line-height: inherit !important;
+      line-height: inherit;
       font-weight: 500 !important;
 
       /* The accordion sizes text in its summary; the sidebar matches links.
@@ -232,12 +232,11 @@
       > :is(h2, h3, h4, h5, h6, p, span) {
         color: inherit !important;
         font-size: inherit !important;
-        line-height: inherit !important;
+        line-height: inherit;
         font-weight: inherit !important;
       }
 
       &::after {
-        margin-block: 0.1875rem;
         margin-inline-start: auto;
       }
     }
@@ -250,25 +249,13 @@
     }
 
     > :not(summary) {
-      padding: 0 !important;
-    }
-
-    /* The accordion keeps closed content rendered so it can animate, which
-       leaves its links in the tab order. Hiding it removes them. Visibility
-       changes at once, so links leave the tab order as soon as the group
-       closes. */
-    &::details-content {
-      transition-property: opacity, height;
-    }
-
-    &:not([open])::details-content {
-      visibility: hidden;
+      padding: 0;
     }
 
     > ul {
       margin-block-start: 0.125rem;
       margin-inline-start: 0.875rem;
-      padding-inline-start: 0.625rem !important;
+      padding-inline-start: 0.625rem;
       border-inline-start: 1px solid var(--sidebar-border);
     }
   }

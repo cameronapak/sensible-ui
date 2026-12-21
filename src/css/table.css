@@ -32,12 +32,23 @@
       }
     }
 
-    /* Fade the edge that hides more columns. Without scroll-driven animations, the edge clips. */
+    /* Local covers scroll away to reveal the fixed edge shadows. */
+    @supports not (animation-timeline: scroll()) {
+      background:
+        linear-gradient(var(--table-fade-color) 0 0) left / 1rem 100% local,
+        linear-gradient(var(--table-fade-color) 0 0) right / 1rem 100% local,
+        linear-gradient(to right, var(--border), transparent) left / 1rem 100%,
+        linear-gradient(to left, var(--border), transparent) right / 1rem 100%,
+        var(--table-fade-color);
+      background-repeat: no-repeat;
+    }
+
     @supports (animation-timeline: scroll()) {
       &::before,
       &::after {
         content: "";
         position: sticky;
+        inset-inline: 0;
         z-index: 1;
         grid-area: 1 / 1;
         inline-size: 2rem;
@@ -48,25 +59,38 @@
       }
 
       &::before {
-        inset-inline-start: 0;
         justify-self: start;
-        background: linear-gradient(to right, var(--table-fade-color), transparent);
+        border-left: 2px solid var(--muted-foreground);
+        background: linear-gradient(
+          to right,
+          var(--table-fade-color),
+          transparent
+        );
         animation-name: sensible-table-fade-start;
       }
 
+      /* Keep the cue inside the pinned header's padding. */
+      &:has(> table[data-sticky="row"])::before {
+        inline-size: 0.5rem;
+      }
+
       &::after {
-        inset-inline-end: 0;
         justify-self: end;
-        background: linear-gradient(to left, var(--table-fade-color), transparent);
+        border-right: 2px solid var(--muted-foreground);
+        background: linear-gradient(
+          to left,
+          var(--table-fade-color),
+          transparent
+        );
         animation-name: sensible-table-fade-end;
       }
 
-      &:dir(rtl)::before {
-        background: linear-gradient(to left, var(--table-fade-color), transparent);
-      }
-
-      &:dir(rtl)::after {
-        background: linear-gradient(to right, var(--table-fade-color), transparent);
+      /* Bun lowers :dir() to a language check, which misses explicit dir. */
+      &:is([dir="rtl"], [dir="rtl"] *:not([dir="ltr"])) {
+        &::before,
+        &::after {
+          transform: scaleX(-1);
+        }
       }
     }
   }
@@ -93,6 +117,73 @@
 
   :is(table.card, [data-slot="table-container"].card > table) > caption {
     padding-block-end: 1rem;
+  }
+
+  [data-slot="table-container"] > table[data-sticky="row"] {
+    > thead > tr > th[scope="col"]:first-child,
+    > tbody > tr > th[scope="row"]:first-child {
+      position: sticky;
+      inset-inline: 0;
+      background-color: var(--table-fade-color);
+      max-inline-size: 35cqi;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+  }
+
+  table[data-variant="records"] > tbody > tr > td > [data-slot="table-label"] {
+    display: none;
+  }
+
+  @container (width < 32rem) {
+    [data-slot="table-container"]
+      > table[data-variant="records"]:not(
+        :has(tfoot, [colspan], [rowspan], table, thead > tr + tr)
+      ) {
+      display: flex;
+      flex-direction: column;
+      overflow-wrap: anywhere;
+
+      > caption {
+        order: 1;
+        text-align: center;
+      }
+
+      /* Keep column headers in the accessibility tree. */
+      > thead {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      > tbody,
+      > tbody > tr,
+      > tbody > tr > :is(th, td) {
+        display: block;
+      }
+
+      > tbody > tr {
+        padding: 0.75rem 1rem;
+
+        > th {
+          padding: 0 0 0.25rem;
+          font-size: 1rem;
+          font-weight: 600;
+        }
+
+        > td {
+          padding: 0.25rem 0;
+
+          > [data-slot="table-label"] {
+            display: block;
+            color: var(--muted-foreground);
+            font-weight: 500;
+          }
+        }
+      }
+    }
   }
 
   table {
