@@ -1,5 +1,11 @@
 # Sensible UI
 
+## 1.10.0
+
+### Minor Changes
+
+- 6690cca: Enhance existing `<pre><code>` blocks inside `<sensible-code>` with Copy and Wrap controls. Plain text gets syntax highlighting and existing token markup stays intact.
+
 ## 1.9.0
 
 ### Minor Changes
