@@ -149,7 +149,7 @@ The `sensible-code` web component adds syntax highlighting, line wrapping, and a
 ></script>
 ```
 
-For static HTML, put escaped source directly inside `<pre><code>`. The example remains readable and wrapped without JavaScript. Enhancing this markup requires the new component build; the pinned 1.7.0 CDN script above supports only the textarea form.
+Prefer `<pre><code>` for code examples. The browser displays the code with its indentation and line breaks even without JavaScript. For Copy and Wrap controls on versions through 1.9.0, including the pinned CDN script above, use the textarea alternative below.
 
 ```html
 <sensible-code language="js" data-wrap="true">
@@ -159,13 +159,15 @@ For static HTML, put escaped source directly inside `<pre><code>`. The example r
 
 Escape `&` and `<` once, or let your HTML renderer escape the text. The component keeps both elements and highlights plain text in place. If `<code>` contains child elements, it preserves that markup as already highlighted. Use trusted markup with real line breaks: Copy reads the original `code.textContent`.
 
-Alternatively, put the source in a read-only text area. The component creates `<pre><code>` when its JavaScript loads:
+When writing HTML examples by hand, you can use a read-only text area to avoid escaping every tag. The component replaces it with `<pre><code>` when JavaScript loads:
 
 ```html
 <sensible-code language="html">
   <textarea readonly><button>Save</button></textarea>
 </sensible-code>
 ```
+
+Inside the text area, escape `&` before entity names and write a literal `</textarea>` as `&lt;/textarea>` so the browser doesn't close the field early.
 
 If you use a bundler, install `@faith-tools/sensible-ui`, then import the styles in your CSS and the component in your browser JavaScript:
 
@@ -177,19 +179,19 @@ If you use a bundler, install `@faith-tools/sensible-ui`, then import the styles
 import "@faith-tools/sensible-ui/code";
 ```
 
-Code scrolls horizontally by default, including on narrow screens. Add `data-wrap="true"` to `<sensible-code>` to start with wrapped lines instead. When JavaScript loads, readers can use **Wrap lines** to switch either way for that block. The attribute also wraps the read-only text area when JavaScript is unavailable.
+Code scrolls horizontally by default. Add `data-wrap="true"` to `<sensible-code>` to wrap either format, even without JavaScript. When JavaScript loads, readers can use **Wrap lines** to switch either way for that block.
 
 Even a single URL can overflow, so the toolbar keeps **Wrap lines** on single lines. For a compact install command, choose `data-toolbar="copy"` and set the wrapping policy yourself:
 
 ```html
 <sensible-code data-toolbar="copy" data-wrap="true">
-  <textarea readonly>npm install @faith-tools/sensible-ui</textarea>
+  <pre><code>npm install @faith-tools/sensible-ui</code></pre>
 </sensible-code>
 ```
 
 Copy uses the original text, including indentation and line breaks. The toolbar reserves space for **Copy**, **Copied**, and **Copy failed** so feedback never moves the adjacent control. It announces the result without moving focus. To translate the controls, set `data-wrap-label`, `data-copy-label`, `data-copied-label`, and `data-failed-label` on `<sensible-code>` before it loads.
 
-Without JavaScript, the read-only text area remains visible. In HTML source, escape `&` before entity names. If the example contains `</textarea>`, write its opening angle bracket as `&lt;` to prevent the HTML parser from closing the text area. The component accepts Sugar High language names and common aliases such as `js` and `py`; an unknown or missing language displays as plain text. A `content` attribute would require quote escaping and would not provide readable source without JavaScript.
+The component accepts Sugar High language names and common aliases such as `js` and `py`. An unknown or missing language displays plain text.
 
 ## Page view transitions
 

@@ -451,13 +451,13 @@ test("documents CDN setup before optional bundler imports", async ({
     [
       `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/src/css/code.css">`,
       `<script type="module" src="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@${version}/dist/sensible-code.js"></script>`,
-      `<sensible-code language="html" data-wrap="true">\n  <textarea readonly><button>Save</button></textarea>\n</sensible-code>`,
+      `<sensible-code language="html" data-wrap="true">\n  <pre><code>&lt;button&gt;Save&lt;/button&gt;</code></pre>\n</sensible-code>`,
     ],
     { useInnerText: false },
   );
   await expect(
     section.locator(":scope > .docs-code-only .sensible-code-toolbar > span"),
-  ).toHaveText(["PLAINTEXT", "CSS", "JAVASCRIPT"]);
+  ).toHaveText(["PLAINTEXT", "CSS", "JAVASCRIPT", "HTML"]);
   await expect(
     section.locator(":scope > .docs-code-only sensible-code > pre > code"),
   ).toHaveText(
@@ -465,6 +465,7 @@ test("documents CDN setup before optional bundler imports", async ({
       "npm install @faith-tools/sensible-ui",
       "@import '@faith-tools/sensible-ui/code/css';",
       "import '@faith-tools/sensible-ui/code';",
+      `<sensible-code language="html">\n  <textarea readonly><button>Save</button></textarea>\n</sensible-code>`,
     ],
     { useInnerText: false },
   );

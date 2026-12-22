@@ -343,18 +343,12 @@ test("keeps source readable before the optional script loads", async ({
   await expect(element.locator("pre code")).toHaveCount(0);
   await expect(element.locator(".sensible-code-toolbar")).toHaveCount(0);
   const wrapped = page.locator("#code > sensible-code[data-wrap='true']");
-  await expect(wrapped.locator("textarea")).toHaveCSS(
-    "white-space",
-    "pre-wrap",
-  );
-  await expect(wrapped.locator("textarea")).toHaveCSS(
-    "overflow-wrap",
-    "anywhere",
-  );
+  await expect(wrapped.locator("pre")).toHaveCSS("white-space", "pre-wrap");
+  await expect(wrapped.locator("pre")).toHaveCSS("overflow-wrap", "anywhere");
   await wrapped.evaluate((node) => {
     node.style.width = "280px";
   });
-  const fallbackSize = await wrapped.locator("textarea").evaluate((node) => ({
+  const fallbackSize = await wrapped.locator("pre").evaluate((node) => ({
     scrollWidth: node.scrollWidth,
     clientWidth: node.clientWidth,
   }));

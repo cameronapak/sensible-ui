@@ -28,11 +28,11 @@ CSS import: \`@faith-tools/sensible-ui/code/css\`. Browser JavaScript import: \`
 
 \`\`\`html
 <sensible-code language="html" data-wrap="true">
-  <textarea readonly><button>Save</button></textarea>
+  <pre><code>&lt;button&gt;Save&lt;/button&gt;</code></pre>
 </sensible-code>
 \`\`\`
 
-Without JavaScript, the textarea stays readable. With it, highlighting, Copy, and Wrap controls are added. Escape ampersands before entity names and the opening angle bracket of any literal closing textarea tag. Code CSS is standalone, not a scoped module.
+Prefer \`<pre><code>\` with source escaped once as HTML text. The module preserves existing token elements, highlights plain text, and adds Copy and Wrap controls. For hand-written HTML examples or versions through 1.9.0, use \`<textarea readonly><button>Save</button></textarea>\` instead of the pre block. Escape ampersands before entity names and the opening angle bracket of any literal closing textarea tag.
 `;
 
 const outputs = {

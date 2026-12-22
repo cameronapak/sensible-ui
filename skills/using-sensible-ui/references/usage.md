@@ -7,7 +7,7 @@ Use this reference with the matching installed package version. Preserve the con
 For a bundler, install `@faith-tools/sensible-ui` with the project's package manager and import CSS from its existing stylesheet:
 
 ```css
-@import '@faith-tools/sensible-ui';
+@import "@faith-tools/sensible-ui";
 ```
 
 The root is CSS, not a JavaScript component library. Do not add React, Tailwind, a provider, or a runtime to use it.
@@ -15,7 +15,7 @@ The root is CSS, not a JavaScript component library. Do not add React, Tailwind,
 For an existing app where global semantic defaults would interfere, use this **instead**:
 
 ```css
-@import '@faith-tools/sensible-ui/scoped';
+@import "@faith-tools/sensible-ui/scoped";
 ```
 
 ```html
@@ -23,7 +23,7 @@ For an existing app where global semantic defaults would interfere, use this **i
   <div class="stack">
     <h2>Account</h2>
     <label for="account-name">Name</label>
-    <input id="account-name" name="name">
+    <input id="account-name" name="name" />
     <button type="button">Save</button>
   </div>
 </section>
@@ -36,8 +36,8 @@ Scoped mode requires browser support for native `@scope`. Unsupported browsers i
 For selected components, standalone CSS subpaths include their own theme and base dependencies:
 
 ```css
-@import '@faith-tools/sensible-ui/button';
-@import '@faith-tools/sensible-ui/card';
+@import "@faith-tools/sensible-ui/button";
+@import "@faith-tools/sensible-ui/card";
 ```
 
 Use `scoped/button` and `scoped/card` for their scoped counterparts. Import each component used in combined markup, such as both `table` and `card` for a table in a card. Standalone global imports still bring global base defaults.
@@ -47,7 +47,10 @@ Use `scoped/button` and `scoped/card` for their scoped counterparts. Import each
 Use version-pinned URLs. Replace `VERSION` below with the project's chosen published version, not the literal word:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@VERSION/dist/sensible-ui.min.css">
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@faith-tools/sensible-ui@VERSION/dist/sensible-ui.min.css"
+/>
 ```
 
 For scoped mode, use `dist/scoped/sensible-ui.min.css` instead. Standalone global CSS lives at `src/css/entries/<component>.css`; scoped modules live at `dist/scoped/<component>.css`. Serve pages over HTTP, especially when using browser modules. Keep CSS, optional scripts, and reference documents on the same package version.
@@ -59,7 +62,7 @@ The core includes `.stack` / `.y-stack`, `.x-stack`, `.cluster`, `.split`, `.aut
 Atomic utilities are a separate opt-in import:
 
 ```css
-@import '@faith-tools/sensible-ui/utilities';
+@import "@faith-tools/sensible-ui/utilities";
 ```
 
 Use `scoped/utilities` for scoped mode. This is a limited set of plain CSS helpers, not Tailwind: no template scanning, configuration, or breakpoint-prefixed variants. The `--space-*` scale is supplied by that companion stylesheet, not the core theme. Do not assume arbitrary Tailwind class names exist.
@@ -68,11 +71,11 @@ Use native `disabled`, `checked`, `open`, and `required` attributes where applic
 
 ## Optional JavaScript
 
-| Pattern | CSS import | Browser JavaScript import | Without JavaScript |
-| --- | --- | --- | --- |
-| Tooltip | `@faith-tools/sensible-ui/tooltip` | `@faith-tools/sensible-ui/tooltip/js` | Tooltip text remains in the DOM and visually hidden; authors should explicitly connect its description. No visual tooltip interaction. |
-| Input group | `@faith-tools/sensible-ui/input-group` | `@faith-tools/sensible-ui/input-group/js` | Native field and buttons still work; clicking surrounding text does not gain field-focusing behavior. |
-| Highlighted code | `@faith-tools/sensible-ui/code/css` | `@faith-tools/sensible-ui/code` | Read-only textarea remains readable; no highlighting, Copy, or Wrap controls. |
+| Pattern          | CSS import                             | Browser JavaScript import                 | Without JavaScript                                                                                                                                   |
+| ---------------- | -------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tooltip          | `@faith-tools/sensible-ui/tooltip`     | `@faith-tools/sensible-ui/tooltip/js`     | Tooltip text remains in the DOM and visually hidden; authors should explicitly connect its description. No visual tooltip interaction.               |
+| Input group      | `@faith-tools/sensible-ui/input-group` | `@faith-tools/sensible-ui/input-group/js` | Native field and buttons still work; clicking surrounding text does not gain field-focusing behavior.                                                |
+| Highlighted code | `@faith-tools/sensible-ui/code/css`    | `@faith-tools/sensible-ui/code`           | `<pre><code>` keeps its text and any existing highlighting. The optional read-only textarea also stays readable. Neither gets Copy or Wrap controls. |
 
 The complete core already includes tooltip and input-group CSS, but not code CSS. For scoped tooltip/input-group CSS use their `scoped/` subpaths; their JavaScript imports stay the same. There is no `scoped/code` or `code/js` export. Code CSS is a separate standalone stylesheet, not a generated scoped module.
 

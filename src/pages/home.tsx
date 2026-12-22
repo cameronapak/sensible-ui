@@ -24,7 +24,9 @@ function CodeExample({
         />
       )}
       <sensible-code language={language}>
-        <textarea readonly>{source}</textarea>
+        <pre>
+          <code>{source}</code>
+        </pre>
       </sensible-code>
     </div>
   );
@@ -2269,22 +2271,26 @@ export function Home() {
                 </li>
                 <li>
                   <p>
-                    Add <code>sensible-code</code> with a read-only{" "}
-                    <code>textarea</code> containing the source:
+                    Wrap <code>&lt;pre&gt;&lt;code&gt;</code> in{" "}
+                    <code>sensible-code</code>. Escape <code>&amp;</code> and{" "}
+                    <code>&lt;</code> once, or let your template escape the
+                    text:
                   </p>
                   <CodeExample
                     code={`<sensible-code language="html" data-wrap="true">
-  <textarea readonly><button>Save</button></textarea>
+  <pre><code>&lt;button&gt;Save&lt;/button&gt;</code></pre>
 </sensible-code>`}
                     showPreview={false}
                   />
                 </li>
               </ol>
               <p>
-                You can also wrap an existing{" "}
-                <code>&lt;pre&gt;&lt;code&gt;</code> block in{" "}
-                <code>sensible-code</code>. Escape source as HTML text. The
-                component highlights plain text and keeps existing token spans.
+                The code stays readable without JavaScript. The module
+                highlights plain text in place and preserves existing
+                highlighting. Versions through 1.9.0 require the text area
+                example below for controls.
+              </p>
+              <p>
                 For a short command, use <code>data-toolbar="copy"</code> with{" "}
                 <code>data-wrap="true"</code> so it still fits narrow screens.
               </p>
@@ -2315,14 +2321,9 @@ export function Home() {
                 Copy button. Code scrolls horizontally by default at every
                 screen width. Set <code>data-wrap="true"</code> to start a block
                 wrapped. Readers can switch either block between wrapping and
-                scrolling. Without JavaScript, the read-only text area remains
-                readable. The component creates <code>pre</code> and{" "}
-                <code>code</code> when it loads. In HTML source, escape{" "}
-                <code>&amp;</code> before entity names. If the example contains{" "}
-                <code>&lt;/textarea&gt;</code>, write its opening angle bracket
-                as <code>&amp;lt;</code>. Set <code>language</code> to a
-                supported language name, such as <code>html</code>,{" "}
-                <code>css</code>, or <code>python</code>.
+                scrolling. Set <code>language</code> to a supported language
+                name, such as <code>html</code>, <code>css</code>, or{" "}
+                <code>python</code>.
               </p>
               <sensible-code language="html">
                 <textarea readonly>
@@ -2332,10 +2333,22 @@ export function Home() {
                 </textarea>
               </sensible-code>
               <sensible-code language="html" data-wrap="true">
-                <textarea readonly>
-                  {`<a href="/${"a/long/example/path/".repeat(10)}">Read the example</a>`}
-                </textarea>
+                <pre>
+                  <code>{`<a href="/${"a/long/example/path/".repeat(10)}">Read the example</a>`}</code>
+                </pre>
               </sensible-code>
+              <p>
+                Writing HTML examples by hand? A read-only text area lets you
+                type tags directly. Escape <code>&amp;</code> before entity
+                names and write a literal closing tag as{" "}
+                <code>&amp;lt;/textarea&gt;</code>.
+              </p>
+              <CodeExample
+                code={`<sensible-code language="html">
+  <textarea readonly><button>Save</button></textarea>
+</sensible-code>`}
+                showPreview={false}
+              />
             </section>
 
             <PassageBuilder />
