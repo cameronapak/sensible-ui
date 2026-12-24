@@ -1,5 +1,11 @@
 # Sensible UI
 
+## 1.11.0
+
+### Minor Changes
+
+- 8e624ba: Add CSS-only `<sensible-alert>` for information, tips, warnings and errors. Use the full stylesheet or import `/alert` or `/scoped/alert`.
+
 ## 1.10.0
 
 ### Minor Changes
