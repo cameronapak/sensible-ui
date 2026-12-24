@@ -348,7 +348,7 @@ Use sensible-alert with a heading and optional SVG, description and footer actio
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
     <h3>New theme available</h3>
     <p>Switch between light and dark colors.</p>
-    <footer><a href="#typography">See typography</a></footer>
+    <footer><a href="#typography">View</a></footer>
   </sensible-alert>
   <sensible-alert variant="tip" role="note">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M9 14.8a7 7 0 1 1 6 0V16H9z"/></svg>

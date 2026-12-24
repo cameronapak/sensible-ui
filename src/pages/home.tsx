@@ -437,7 +437,7 @@ const alertExample = `
     ${lucide("info")}
     <h3>New theme available</h3>
     <p>Switch between light and dark colors.</p>
-    <footer><a href="#typography">See typography</a></footer>
+    <footer><a href="#typography">View</a></footer>
   </sensible-alert>
   <sensible-alert variant="tip" role="note">
     ${lucide("lightbulb")}

@@ -1,70 +1,96 @@
 @layer components {
   sensible-alert {
-    --alert-accent: oklch(0.62 0.16 254);
+    position: relative;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    container: sensible-alert / inline-size;
-    padding: 0.875rem 1rem;
-    border: 1px solid
-      color-mix(in oklab, var(--alert-accent) 32%, var(--border));
+    width: 100%;
+    gap: 0.125rem;
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: color-mix(in oklab, var(--alert-accent) 9%, var(--background));
-    color: var(--foreground);
+    background: var(--card);
+    color: var(--card-foreground);
+    text-align: start;
     font-size: 0.875rem;
-    line-height: 1.5;
+    line-height: calc(20 / 14);
     overflow-wrap: anywhere;
 
-    &[variant="tip"] {
-      --alert-accent: oklch(0.62 0.14 158);
-    }
-
     &[variant="warning"] {
-      --alert-accent: oklch(0.78 0.16 78);
+      border-color: light-dark(oklch(0.924 0.12 95.746), oklch(0.414 0.112 45.904));
+      background: light-dark(oklch(0.987 0.022 95.277), oklch(0.279 0.077 45.635));
+      color: light-dark(oklch(0.414 0.112 45.904), oklch(0.987 0.022 95.277));
     }
 
     &[variant="danger"] {
-      --alert-accent: var(--destructive);
+      color: var(--destructive);
+      --alert-description: color-mix(in oklab, var(--destructive) 90%, transparent);
+    }
+
+    &:has(> svg) {
+      grid-template-columns: auto 1fr;
+      column-gap: 0.5rem;
     }
 
     > svg {
-      grid-column: 1;
-      grid-row: 1;
-      width: 1.125rem;
-      height: 1.125rem;
-      margin-block-start: 0.1rem;
-      margin-inline-end: 0.625rem;
-      color: color-mix(in oklab, var(--alert-accent) 65%, var(--foreground));
+      grid-row: span 2;
+      width: 1rem;
+      height: 1rem;
+      translate: 0 0.125rem;
+      color: currentColor;
     }
 
-    > :is(h1, h2, h3, h4, h5, h6, strong) {
-      grid-column: 2;
+    > :is(h1, h2, h3, h4, h5, h6, strong, [data-title]) {
+      min-height: 1rem;
       margin: 0;
       font: inherit;
-      font-weight: 600;
+      font-weight: 500;
+      letter-spacing: inherit;
+      color: inherit;
     }
 
-    > :is(p, section) {
-      grid-column: 2;
-      margin: 0.25rem 0 0;
-      color: color-mix(in oklab, var(--foreground) 80%, var(--background));
-    }
+    > :is(p, section, div):not([data-title]) {
+      margin: 0;
+      font: inherit;
+      color: var(--alert-description, var(--muted-foreground));
+      text-wrap: balance;
 
-    > footer {
-      grid-column: 3;
-      grid-row: 1 / span 2;
-      margin-inline-start: 1rem;
-      align-self: start;
-
-      @container sensible-alert (width < 25rem) {
-        grid-column: 2;
-        grid-row: auto;
-        margin: 0.625rem 0 0;
+      @media (min-width: 48rem) {
+        text-wrap: pretty;
       }
     }
 
-    & a:not(.button) {
+    > :is(section, div):not([data-title]) {
+      display: grid;
+      justify-items: start;
+      gap: 0.25rem;
+
+      :is(p, ul, ol) {
+        margin: 0;
+        padding: 0;
+        list-style-position: inside;
+
+        &:not(:last-child) {
+          margin-bottom: 1rem;
+        }
+      }
+    }
+
+    &:has(> footer) {
+      padding-inline-end: 4.5rem;
+    }
+
+    > footer {
+      position: absolute;
+      inset-inline-end: 0.5rem;
+      top: 0.5rem;
+    }
+
+    > :not(footer) a[href]:not(.button) {
       text-decoration: underline;
-      text-underline-offset: 0.2em;
+      text-underline-offset: 3px;
+
+      &:hover {
+        color: var(--foreground);
+      }
     }
   }
 }

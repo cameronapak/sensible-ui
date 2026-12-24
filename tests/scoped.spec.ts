@@ -88,9 +88,9 @@ test('keeps alert actions with their message when the container narrows', async 
     element.style.width = '240px'
   })
   const description = (await note.locator('p').boundingBox())!
-  expect((await footer.boundingBox())!.y).toBeGreaterThanOrEqual(
-    description.y + description.height,
-  )
+  const action = (await footer.boundingBox())!
+  expect(action.x).toBeGreaterThanOrEqual(description.x + description.width)
+  expect(action.y).toBe((await note.locator('strong').boundingBox())!.y)
 })
 
 test('keeps generated bundle variants and standalone exports equivalent', async ({
