@@ -7,6 +7,7 @@ export const scopeClass = 'sensible-ui'
 export const scopedEntries = {
   'sensible-ui': './src/css/index.css',
   accordion: './src/css/entries/accordion.css',
+  alert: './src/css/entries/alert.css',
   badge: './src/css/entries/badge.css',
   base: './src/css/entries/base.css',
   button: './src/css/entries/button.css',

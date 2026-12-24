@@ -744,6 +744,106 @@
   }
 }
 
+/* src/css/alert.css */
+@layer components {
+  sensible-alert {
+    --alert-accent: oklch(0.62 0.16 254);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    container: sensible-alert / inline-size;
+    border: 1px solid
+      color-mix(in oklab, var(--alert-accent) 32%, var(--border));
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--alert-accent) 9%, var(--background));
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  sensible-alert[variant="tip"] {
+    --alert-accent: oklch(0.62 0.14 158);
+  }
+
+  sensible-alert[variant="warning"] {
+    --alert-accent: oklch(0.78 0.16 78);
+  }
+
+  sensible-alert[variant="danger"] {
+    --alert-accent: var(--destructive);
+  }
+
+  sensible-alert > svg {
+    grid-column: 1;
+    grid-row: 1;
+    color: color-mix(in oklab, var(--alert-accent) 65%, var(--foreground));
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-block-start: 0.1rem;
+    margin-inline-end: 0.625rem;
+  }
+
+  sensible-alert > :-webkit-any(h1, h2, h3, h4, h5, h6, strong) {
+    grid-column: 2;
+    font: inherit;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  sensible-alert > :-moz-any(h1, h2, h3, h4, h5, h6, strong) {
+    grid-column: 2;
+    font: inherit;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  sensible-alert > :is(h1, h2, h3, h4, h5, h6, strong) {
+    grid-column: 2;
+    font: inherit;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  sensible-alert > :-webkit-any(p, section) {
+    grid-column: 2;
+    color: color-mix(in oklab, var(--foreground) 80%, var(--background));
+    margin: 0.25rem 0 0;
+  }
+
+  sensible-alert > :-moz-any(p, section) {
+    grid-column: 2;
+    color: color-mix(in oklab, var(--foreground) 80%, var(--background));
+    margin: 0.25rem 0 0;
+  }
+
+  sensible-alert > :is(p, section) {
+    grid-column: 2;
+    color: color-mix(in oklab, var(--foreground) 80%, var(--background));
+    margin: 0.25rem 0 0;
+  }
+
+  sensible-alert > footer {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+    margin-inline-start: 1rem;
+  }
+
+  @container sensible-alert (width < 25rem) {
+    sensible-alert > footer {
+      grid-column: 2;
+      grid-row: auto;
+      margin: 0.625rem 0 0;
+    }
+  }
+
+  sensible-alert a:not(.button) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
 /* src/css/badge.css */
 @layer components {
   a > .badge {

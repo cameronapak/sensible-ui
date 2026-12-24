@@ -61,6 +61,10 @@ const lucidePaths = {
   bold: '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/>',
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  lightbulb: '<path d="M9 18h6M10 22h4M9 14.8a7 7 0 1 1 6 0V16H9z"/>',
+  shieldAlert:
+    '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11ZM12 8v4m0 4h.01"/>',
+  circleX: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/>',
   italic:
     '<line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/>',
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>',
@@ -426,6 +430,31 @@ const cardExample = `
     <button type="button" data-variant="outline">Learn more</button>
   </footer>
 </article>`;
+
+const alertExample = `
+<div class="stack">
+  <sensible-alert role="note">
+    ${lucide("info")}
+    <h3>New theme available</h3>
+    <p>Switch between light and dark colors.</p>
+    <footer><a href="#typography">See typography</a></footer>
+  </sensible-alert>
+  <sensible-alert variant="tip" role="note">
+    ${lucide("lightbulb")}
+    <h3>Tip: Preview your changes</h3>
+    <p>Try a narrow window to see how the layout adapts.</p>
+  </sensible-alert>
+  <sensible-alert variant="warning" role="note">
+    ${lucide("shieldAlert")}
+    <h3>Server only</h3>
+    <p>Keep your private API key out of browser code.</p>
+  </sensible-alert>
+  <sensible-alert variant="danger">
+    ${lucide("circleX")}
+    <h3>Upload failed</h3>
+    <p>Choose a file smaller than 10 MB and try again.</p>
+  </sensible-alert>
+</div>`;
 
 const badgeExample = `
 <div class="cluster">
@@ -899,6 +928,12 @@ export const agentExamples = [
     "Use class=card with direct header, section, and footer regions. data-slot=card-action marks a header action. Native controls inside need their own standalone imports when not using the complete bundle.",
   ],
   [
+    "Alert",
+    "alert",
+    alertExample,
+    "Use sensible-alert with a heading and optional SVG, description and footer action. Variants: info (default), tip, warning, danger. Use role=note for static notes. Reserve role=alert for urgent dynamic messages. No JavaScript required.",
+  ],
+  [
     "Badge",
     "badge",
     badgeExample,
@@ -987,6 +1022,7 @@ const navGroups = [
     title: "Components",
     links: [
       ["card", "Card"],
+      ["alert", "Alert"],
       ["badges", "Badge"],
       ["item", "Item"],
       ["spinner", "Spinner"],
@@ -1440,8 +1476,9 @@ export function Home() {
                       </tr>
                       <tr>
                         <th scope="row">
-                          <code>/accordion</code>, <code>/badge</code>,{" "}
-                          <code>/button</code>, <code>/card</code>
+                          <code>/accordion</code>, <code>/alert</code>,{" "}
+                          <code>/badge</code>, <code>/button</code>,{" "}
+                          <code>/card</code>
                         </th>
                         <td>Standalone component modules</td>
                       </tr>
@@ -1905,6 +1942,24 @@ export function Home() {
                 adapt their layout through container queries.
               </p>
               <CodeExample code={cardExample} />
+            </section>
+
+            <section class="docs-section stack" id="alert">
+              <h2>Alert</h2>
+              <StandaloneImport path="alert" />
+              <p>
+                Give <code>sensible-alert</code> a heading or{" "}
+                <code>strong</code> title. Add an optional SVG, description and
+                footer action. Choose <code>info</code> (default),{" "}
+                <code>tip</code>, <code>warning</code> or <code>danger</code>.
+                No JavaScript required.
+              </p>
+              <CodeExample code={alertExample} />
+              <p>
+                Use <code>role="note"</code> for static guidance. Reserve{" "}
+                <code>role="alert"</code> for urgent updates that should
+                interrupt a screen reader. A variant changes appearance only.
+              </p>
             </section>
 
             <section class="docs-section stack" id="badges">

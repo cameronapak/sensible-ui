@@ -2,6 +2,7 @@ import { scopedEntries } from "./build-scoped-css.ts"
 
 const modules = {
   accordion: "::details-content",
+  alert: "sensible-alert {",
   badge: ".badge {",
   base: "scroll-behavior: smooth",
   button: '[data-size="icon"]',

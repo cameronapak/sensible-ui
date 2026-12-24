@@ -1,6 +1,7 @@
 @import "./base.css";
 @import "./theme.css";
 @import "./typography.css";
+@import "./alert.css";
 @import "./badge.css";
 @import "./card.css";
 @import "./dialog.css";
