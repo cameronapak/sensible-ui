@@ -776,12 +776,15 @@
       }
 
       sensible-alert[variant="warning"] {
-        border-color: var(--buncss-light, oklch(0.924 0.12 95.746))
-          var(--buncss-dark, oklch(0.414 0.112 45.904));
-        background: var(--buncss-light, oklch(0.987 0.022 95.277))
-          var(--buncss-dark, oklch(0.279 0.077 45.635));
-        color: var(--buncss-light, oklch(0.414 0.112 45.904))
-          var(--buncss-dark, oklch(0.987 0.022 95.277));
+        border-color: oklch(0.924 0.12 95.746);
+        background: oklch(0.987 0.022 95.277);
+        color: oklch(0.414 0.112 45.904);
+      }
+
+      sensible-alert[variant="warning"]:is(.dark *) {
+        border-color: oklch(0.414 0.112 45.904);
+        background: oklch(0.279 0.077 45.635);
+        color: oklch(0.987 0.022 95.277);
       }
 
       sensible-alert[variant="danger"] {

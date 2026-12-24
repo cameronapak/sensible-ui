@@ -81,6 +81,9 @@ test('keeps alert actions with their message when the container narrows', async 
   )
   const note = page.getByRole('note')
   const footer = note.locator('footer')
+  await expect(note).toHaveCSS('background-color', 'oklch(0.987 0.022 95.277)')
+  await page.locator('html').evaluate((root) => root.classList.add('dark'))
+  await expect(note).toHaveCSS('background-color', 'oklch(0.279 0.077 45.635)')
   expect((await footer.boundingBox())!.y).toBeLessThan(
     (await note.locator('p').boundingBox())!.y,
   )

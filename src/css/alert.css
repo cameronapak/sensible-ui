@@ -15,9 +15,15 @@
     overflow-wrap: anywhere;
 
     &[variant="warning"] {
-      border-color: light-dark(oklch(0.924 0.12 95.746), oklch(0.414 0.112 45.904));
-      background: light-dark(oklch(0.987 0.022 95.277), oklch(0.279 0.077 45.635));
-      color: light-dark(oklch(0.414 0.112 45.904), oklch(0.987 0.022 95.277));
+      border-color: oklch(0.924 0.12 95.746);
+      background: oklch(0.987 0.022 95.277);
+      color: oklch(0.414 0.112 45.904);
+
+      &:is(.dark *) {
+        border-color: oklch(0.414 0.112 45.904);
+        background: oklch(0.279 0.077 45.635);
+        color: oklch(0.987 0.022 95.277);
+      }
     }
 
     &[variant="danger"] {
