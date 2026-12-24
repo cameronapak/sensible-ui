@@ -302,6 +302,19 @@ If markup combines components, such as `<div data-slot="table-container" class="
 
 See [responsive tables](docs/tables.md) to stack simple records below 32rem or keep row headers in view while a matrix scrolls.
 
+## Alerts
+
+Use `<sensible-alert>` with the full stylesheet, `@faith-tools/sensible-ui/alert` or `@faith-tools/sensible-ui/scoped/alert`. No script is required.
+
+```html
+<sensible-alert variant="warning" role="note">
+  <strong>Server only</strong>
+  <p>Keep your private API key out of browser code.</p>
+</sensible-alert>
+```
+
+Use `info` (default), `tip`, `warning` or `danger`. A heading or `strong` gives the title. Add an optional decorative SVG before it, a `p` or `section` for details and a `footer` for an action. Use `role="alert"` only for urgent dynamic messages. The variant does not announce content.
+
 ## Layouts and optional utilities
 
 The core bundle includes named layout helpers for common composition patterns:

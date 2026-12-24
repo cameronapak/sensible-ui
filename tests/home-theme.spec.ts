@@ -92,6 +92,7 @@ test("puts native HTML before class-based components and optional extras", async
     "description-list",
     "table",
     "card",
+    "alert",
     "badges",
     "item",
     "spinner",

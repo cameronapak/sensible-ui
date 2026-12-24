@@ -22,6 +22,7 @@
   "exports": {
     ".": "./dist/sensible-ui.css",
     "./accordion": "./src/css/entries/accordion.css",
+    "./alert": "./src/css/entries/alert.css",
     "./badge": "./src/css/entries/badge.css",
     "./base": "./src/css/entries/base.css",
     "./button": "./src/css/entries/button.css",
@@ -44,6 +45,7 @@
     "./spinner": "./src/css/entries/spinner.css",
     "./scoped": "./dist/scoped/sensible-ui.css",
     "./scoped/accordion": "./dist/scoped/accordion.css",
+    "./scoped/alert": "./dist/scoped/alert.css",
     "./scoped/badge": "./dist/scoped/badge.css",
     "./scoped/base": "./dist/scoped/base.css",
     "./scoped/button": "./dist/scoped/button.css",

@@ -61,6 +61,41 @@ test('scopes component, root, and theme styles without changing the host page', 
   await expect(page.locator('#inside > small')).toHaveCSS('display', 'block')
 })
 
+test('keeps alert actions with their message when the container narrows', async ({
+  page,
+}) => {
+  await page.setContent(`
+    <sensible-alert>Outside</sensible-alert>
+    <div class="sensible-ui">
+      <sensible-alert variant="warning" role="note">
+        <strong>Server only</strong>
+        <p>Keep private keys on the server.</p>
+        <footer><a href="#details">Details</a></footer>
+      </sensible-alert>
+    </div>
+  `)
+  await page.addStyleTag({ path: './dist/scoped/alert.css' })
+  await expect(page.locator('body > sensible-alert')).toHaveCSS(
+    'display',
+    'inline',
+  )
+  const note = page.getByRole('note')
+  const footer = note.locator('footer')
+  await expect(note).toHaveCSS('background-color', 'oklch(0.987 0.022 95.277)')
+  await page.locator('html').evaluate((root) => root.classList.add('dark'))
+  await expect(note).toHaveCSS('background-color', 'oklch(0.279 0.077 45.635)')
+  expect((await footer.boundingBox())!.y).toBeLessThan(
+    (await note.locator('p').boundingBox())!.y,
+  )
+  await note.evaluate((element) => {
+    element.style.width = '240px'
+  })
+  const description = (await note.locator('p').boundingBox())!
+  const action = (await footer.boundingBox())!
+  expect(action.x).toBeGreaterThanOrEqual(description.x + description.width)
+  expect(action.y).toBe((await note.locator('strong').boundingBox())!.y)
+})
+
 test('keeps generated bundle variants and standalone exports equivalent', async ({
   page,
 }) => {

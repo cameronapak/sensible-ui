@@ -1,0 +1,862 @@
+@layer sensible-ui {
+  @scope (.sensible-ui) {
+    /* src/css/theme.css */
+    @layer base, typography, components, button, utilities;
+
+    :root {
+      --radius: 0.625rem;
+      --font-sans:
+        var(--font-geist-sans, "Geist"), ui-sans-serif, system-ui,
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans",
+        Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      --font-mono:
+        var(--font-geist-mono, "Geist Mono"), ui-monospace, SFMono-Regular,
+        Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.145 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.145 0 0);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.145 0 0);
+      --primary: oklch(0.205 0 0);
+      --primary-foreground: oklch(0.985 0 0);
+      --secondary: oklch(0.97 0 0);
+      --secondary-foreground: oklch(0.205 0 0);
+      --muted: oklch(0.97 0 0);
+      --muted-foreground: oklch(0.556 0 0);
+      --accent: oklch(0.97 0 0);
+      --accent-foreground: oklch(0.205 0 0);
+      --destructive: oklch(0.577 0.245 27.325);
+      --border: oklch(0.922 0 0);
+      --input: oklch(0.922 0 0);
+      --ring: oklch(0.708 0 0);
+      --chart-1: oklch(0.646 0.222 41.116);
+      --chart-2: oklch(0.6 0.118 184.704);
+      --chart-3: oklch(0.398 0.07 227.392);
+      --chart-4: oklch(0.828 0.189 84.429);
+      --chart-5: oklch(0.769 0.188 70.08);
+      --sidebar: oklch(0.985 0 0);
+      --sidebar-foreground: oklch(0.145 0 0);
+      --sidebar-primary: oklch(0.205 0 0);
+      --sidebar-primary-foreground: oklch(0.985 0 0);
+      --sidebar-accent: oklch(0.97 0 0);
+      --sidebar-accent-foreground: oklch(0.205 0 0);
+      --sidebar-border: oklch(0.922 0 0);
+      --sidebar-ring: oklch(0.708 0 0);
+      --sidebar-width: 16rem;
+      --sidebar-mobile-width: 18rem;
+      --scrollbar-track: transparent;
+      --scrollbar-thumb: #0000004d;
+      --scrollbar-width: 6px;
+      --scrollbar-radius: 6px;
+      --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.556 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.556 0 0 / 0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.556 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-icon lucide-check"><path d="M20 6 9 17l-5-5"/></svg>');
+    }
+
+    :where(:scope) {
+      --radius: 0.625rem;
+      --font-sans:
+        var(--font-geist-sans, "Geist"), ui-sans-serif, system-ui,
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans",
+        Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      --font-mono:
+        var(--font-geist-mono, "Geist Mono"), ui-monospace, SFMono-Regular,
+        Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.145 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.145 0 0);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.145 0 0);
+      --primary: oklch(0.205 0 0);
+      --primary-foreground: oklch(0.985 0 0);
+      --secondary: oklch(0.97 0 0);
+      --secondary-foreground: oklch(0.205 0 0);
+      --muted: oklch(0.97 0 0);
+      --muted-foreground: oklch(0.556 0 0);
+      --accent: oklch(0.97 0 0);
+      --accent-foreground: oklch(0.205 0 0);
+      --destructive: oklch(0.577 0.245 27.325);
+      --border: oklch(0.922 0 0);
+      --input: oklch(0.922 0 0);
+      --ring: oklch(0.708 0 0);
+      --chart-1: oklch(0.646 0.222 41.116);
+      --chart-2: oklch(0.6 0.118 184.704);
+      --chart-3: oklch(0.398 0.07 227.392);
+      --chart-4: oklch(0.828 0.189 84.429);
+      --chart-5: oklch(0.769 0.188 70.08);
+      --sidebar: oklch(0.985 0 0);
+      --sidebar-foreground: oklch(0.145 0 0);
+      --sidebar-primary: oklch(0.205 0 0);
+      --sidebar-primary-foreground: oklch(0.985 0 0);
+      --sidebar-accent: oklch(0.97 0 0);
+      --sidebar-accent-foreground: oklch(0.205 0 0);
+      --sidebar-border: oklch(0.922 0 0);
+      --sidebar-ring: oklch(0.708 0 0);
+      --sidebar-width: 16rem;
+      --sidebar-mobile-width: 18rem;
+      --scrollbar-track: transparent;
+      --scrollbar-thumb: #0000004d;
+      --scrollbar-width: 6px;
+      --scrollbar-radius: 6px;
+      --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.556 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.556 0 0 / 0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.556 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-icon lucide-check"><path d="M20 6 9 17l-5-5"/></svg>');
+    }
+
+    .dark {
+      --background: oklch(0.145 0 0);
+      --foreground: oklch(0.985 0 0);
+      --card: oklch(0.205 0 0);
+      --card-foreground: oklch(0.985 0 0);
+      --popover: oklch(0.269 0 0);
+      --popover-foreground: oklch(0.985 0 0);
+      --primary: oklch(0.922 0 0);
+      --primary-foreground: oklch(0.205 0 0);
+      --secondary: oklch(0.269 0 0);
+      --secondary-foreground: oklch(0.985 0 0);
+      --muted: oklch(0.269 0 0);
+      --muted-foreground: oklch(0.708 0 0);
+      --accent: oklch(0.371 0 0);
+      --accent-foreground: oklch(0.985 0 0);
+      --destructive: oklch(0.704 0.191 22.216);
+      --border: oklch(1 0 0 / 10%);
+      --input: oklch(1 0 0 / 15%);
+      --ring: oklch(0.556 0 0);
+      --chart-1: oklch(0.488 0.243 264.376);
+      --chart-2: oklch(0.696 0.17 162.48);
+      --chart-3: oklch(0.769 0.188 70.08);
+      --chart-4: oklch(0.627 0.265 303.9);
+      --chart-5: oklch(0.645 0.246 16.439);
+      --sidebar: oklch(0.205 0 0);
+      --sidebar-foreground: oklch(0.985 0 0);
+      --sidebar-primary: oklch(0.488 0.243 264.376);
+      --sidebar-primary-foreground: oklch(0.985 0 0);
+      --sidebar-accent: oklch(0.269 0 0);
+      --sidebar-accent-foreground: oklch(0.985 0 0);
+      --sidebar-border: oklch(1 0 0 / 10%);
+      --sidebar-ring: oklch(0.439 0 0);
+      --scrollbar-thumb: #ffffff4d;
+      --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.708 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.708 0 0 / 0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.708 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-icon lucide-check"><path d="M20 6 9 17l-5-5"/></svg>');
+      --buncss-light: ;
+      --buncss-dark: initial;
+      color-scheme: dark;
+    }
+
+    :where(:scope):is(.dark, .dark *) {
+      --background: oklch(0.145 0 0);
+      --foreground: oklch(0.985 0 0);
+      --card: oklch(0.205 0 0);
+      --card-foreground: oklch(0.985 0 0);
+      --popover: oklch(0.269 0 0);
+      --popover-foreground: oklch(0.985 0 0);
+      --primary: oklch(0.922 0 0);
+      --primary-foreground: oklch(0.205 0 0);
+      --secondary: oklch(0.269 0 0);
+      --secondary-foreground: oklch(0.985 0 0);
+      --muted: oklch(0.269 0 0);
+      --muted-foreground: oklch(0.708 0 0);
+      --accent: oklch(0.371 0 0);
+      --accent-foreground: oklch(0.985 0 0);
+      --destructive: oklch(0.704 0.191 22.216);
+      --border: oklch(1 0 0 / 10%);
+      --input: oklch(1 0 0 / 15%);
+      --ring: oklch(0.556 0 0);
+      --chart-1: oklch(0.488 0.243 264.376);
+      --chart-2: oklch(0.696 0.17 162.48);
+      --chart-3: oklch(0.769 0.188 70.08);
+      --chart-4: oklch(0.627 0.265 303.9);
+      --chart-5: oklch(0.645 0.246 16.439);
+      --sidebar: oklch(0.205 0 0);
+      --sidebar-foreground: oklch(0.985 0 0);
+      --sidebar-primary: oklch(0.488 0.243 264.376);
+      --sidebar-primary-foreground: oklch(0.985 0 0);
+      --sidebar-accent: oklch(0.269 0 0);
+      --sidebar-accent-foreground: oklch(0.985 0 0);
+      --sidebar-border: oklch(1 0 0 / 10%);
+      --sidebar-ring: oklch(0.439 0 0);
+      --scrollbar-thumb: #ffffff4d;
+      --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.708 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.708 0 0 / 0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down"><path d="m6 9 6 6 6-6"/></svg>');
+      --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="oklch(0.708 0 0)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-icon lucide-check"><path d="M20 6 9 17l-5-5"/></svg>');
+      --buncss-light: ;
+      --buncss-dark: initial;
+      color-scheme: dark;
+    }
+
+    /* src/css/base.css */
+    @layer base {
+      *,
+      :before,
+      :after {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      :where(:scope) {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      ::backdrop {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      ::-webkit-file-upload-button {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      ::file-selector-button {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      :where(:scope):before {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      :where(:scope):after {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      :where(:scope)::backdrop {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      :where(:scope)::-webkit-file-upload-button {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      :where(:scope)::file-selector-button {
+        box-sizing: border-box;
+        border: 0 solid var(--border);
+        margin: 0;
+        padding: 0;
+      }
+
+      * {
+        outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+        flex-shrink: 0;
+        scroll-margin-top: 1rem;
+      }
+
+      :where(:scope) {
+        outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+        flex-shrink: 0;
+        scroll-margin-top: 1rem;
+      }
+
+      html {
+        font-family: var(--font-sans);
+        overflow-wrap: break-word;
+        line-height: 1.5;
+      }
+
+      :where(:scope) {
+        font-family: var(--font-sans);
+        overflow-wrap: break-word;
+        line-height: 1.5;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overscroll-behavior: none;
+      }
+
+      :where(:scope:root) {
+        scroll-behavior: smooth;
+        overscroll-behavior: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        :where(:scope:root) {
+          scroll-behavior: auto;
+        }
+      }
+
+      :-webkit-any(h1, h2, h3, h4, h5, h6) {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+
+      :-moz-any(h1, h2, h3, h4, h5, h6) {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+
+      :is(h1, h2, h3, h4, h5, h6) {
+        font-size: inherit;
+        font-weight: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: inherit;
+      }
+
+      :-webkit-any(
+        a[href],
+        button,
+        input:-webkit-any(
+          [type="button"],
+          [type="reset"],
+          [type="submit"],
+          [type="checkbox"],
+          [type="radio"]
+        ),
+        select,
+        summary
+      ) {
+        touch-action: manipulation;
+      }
+
+      :-moz-any(
+        a[href],
+        button,
+        input:-moz-any(
+          [type="button"],
+          [type="reset"],
+          [type="submit"],
+          [type="checkbox"],
+          [type="radio"]
+        ),
+        select,
+        summary
+      ) {
+        touch-action: manipulation;
+      }
+
+      :is(
+        a[href],
+        button,
+        input:is(
+          [type="button"],
+          [type="reset"],
+          [type="submit"],
+          [type="checkbox"],
+          [type="radio"]
+        ),
+        select,
+        summary
+      ) {
+        touch-action: manipulation;
+      }
+
+      :-webkit-any(ul, ol) {
+        list-style: none;
+      }
+
+      :-moz-any(ul, ol) {
+        list-style: none;
+      }
+
+      :is(ul, ol) {
+        list-style: none;
+      }
+
+      :-webkit-any(img, svg, video, canvas, audio, iframe, embed, object) {
+        display: block;
+        vertical-align: middle;
+      }
+
+      :-moz-any(img, svg, video, canvas, audio, iframe, embed, object) {
+        display: block;
+        vertical-align: middle;
+      }
+
+      :is(img, svg, video, canvas, audio, iframe, embed, object) {
+        display: block;
+        vertical-align: middle;
+      }
+
+      :-webkit-any(img, video) {
+        max-width: 100%;
+        height: auto;
+      }
+
+      :-moz-any(img, video) {
+        max-width: 100%;
+        height: auto;
+      }
+
+      :is(img, video) {
+        max-width: 100%;
+        height: auto;
+      }
+
+      img {
+        object-fit: cover;
+      }
+
+      table {
+        border-collapse: collapse;
+        text-indent: 0;
+      }
+
+      :-webkit-any(button, input, select, optgroup, textarea) {
+        font: inherit;
+        color: inherit;
+        background-color: #0000;
+      }
+
+      :-moz-any(button, input, select, optgroup, textarea) {
+        font: inherit;
+        color: inherit;
+        background-color: #0000;
+      }
+
+      :is(button, input, select, optgroup, textarea) {
+        font: inherit;
+        color: inherit;
+        background-color: #0000;
+      }
+
+      :-webkit-any(
+        button,
+        input[type="button"],
+        input[type="reset"],
+        input[type="submit"]
+      ) {
+        appearance: button;
+      }
+
+      :-moz-any(
+        button,
+        input[type="button"],
+        input[type="reset"],
+        input[type="submit"]
+      ) {
+        appearance: button;
+      }
+
+      :is(
+        button,
+        input[type="button"],
+        input[type="reset"],
+        input[type="submit"]
+      ) {
+        appearance: button;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      [hidden]:not([hidden="until-found"]) {
+        display: none !important;
+      }
+
+      hr {
+        border-top-width: 1px;
+      }
+
+      body {
+        background: var(--background);
+        color: var(--foreground);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      :where(:scope:not(:root)) {
+        background: var(--background);
+        color: var(--foreground);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      body {
+        overscroll-behavior: none;
+        scrollbar-gutter: stable;
+      }
+    }
+
+    /* src/css/alert.css */
+    @layer components {
+      sensible-alert {
+        position: relative;
+        display: grid;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--card);
+        color: var(--card-foreground);
+        text-align: start;
+        overflow-wrap: anywhere;
+        gap: 0.125rem;
+        width: 100%;
+        padding: 0.5rem 0.625rem;
+        font-size: 0.875rem;
+        line-height: 1.42857;
+      }
+
+      sensible-alert[variant="warning"] {
+        border-color: oklch(0.924 0.12 95.746);
+        background: oklch(0.987 0.022 95.277);
+        color: oklch(0.414 0.112 45.904);
+      }
+
+      sensible-alert[variant="warning"]:is(.dark *) {
+        border-color: oklch(0.414 0.112 45.904);
+        background: oklch(0.279 0.077 45.635);
+        color: oklch(0.987 0.022 95.277);
+      }
+
+      sensible-alert[variant="danger"] {
+        color: var(--destructive);
+        --alert-description: color-mix(
+          in oklab,
+          var(--destructive) 90%,
+          transparent
+        );
+      }
+
+      sensible-alert:has(> svg) {
+        grid-template-columns: auto 1fr;
+        column-gap: 0.5rem;
+      }
+
+      sensible-alert > svg {
+        grid-row: span 2;
+        color: currentColor;
+        width: 1rem;
+        height: 1rem;
+        translate: 0 0.125rem;
+      }
+
+      sensible-alert
+        > :-webkit-any(h1, h2, h3, h4, h5, h6, strong, [data-title]) {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        min-height: 1rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      sensible-alert > :-moz-any(h1, h2, h3, h4, h5, h6, strong, [data-title]) {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        min-height: 1rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      sensible-alert > :is(h1, h2, h3, h4, h5, h6, strong, [data-title]) {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        min-height: 1rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      sensible-alert > :-webkit-any(p, section, div):not([data-title]) {
+        font: inherit;
+        color: var(--alert-description, var(--muted-foreground));
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      @media (min-width: 48rem) {
+        sensible-alert > :-webkit-any(p, section, div):not([data-title]) {
+          text-wrap: pretty;
+        }
+      }
+
+      sensible-alert > :-moz-any(p, section, div):not([data-title]) {
+        font: inherit;
+        color: var(--alert-description, var(--muted-foreground));
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      @media (min-width: 48rem) {
+        sensible-alert > :-moz-any(p, section, div):not([data-title]) {
+          text-wrap: pretty;
+        }
+      }
+
+      sensible-alert > :is(p, section, div):not([data-title]) {
+        font: inherit;
+        color: var(--alert-description, var(--muted-foreground));
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      @media (min-width: 48rem) {
+        sensible-alert > :is(p, section, div):not([data-title]) {
+          text-wrap: pretty;
+        }
+      }
+
+      sensible-alert > :-webkit-any(section, div):not([data-title]) {
+        display: grid;
+        justify-items: start;
+        gap: 0.25rem;
+      }
+
+      sensible-alert > :-moz-any(section, div):not([data-title]) {
+        display: grid;
+        justify-items: start;
+        gap: 0.25rem;
+      }
+
+      sensible-alert > :is(section, div):not([data-title]) {
+        display: grid;
+        justify-items: start;
+        gap: 0.25rem;
+      }
+
+      sensible-alert
+        > :-webkit-any(section, div):not([data-title])
+        :-webkit-any(p, ul, ol) {
+        list-style-position: inside;
+        margin: 0;
+        padding: 0;
+      }
+
+      sensible-alert
+        > :-webkit-any(section, div):not([data-title])
+        :-webkit-any(p, ul, ol):not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      sensible-alert
+        > :-moz-any(section, div):not([data-title])
+        :-moz-any(p, ul, ol) {
+        list-style-position: inside;
+        margin: 0;
+        padding: 0;
+      }
+
+      sensible-alert
+        > :-moz-any(section, div):not([data-title])
+        :-moz-any(p, ul, ol):not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      sensible-alert > :is(section, div):not([data-title]) :is(p, ul, ol) {
+        list-style-position: inside;
+        margin: 0;
+        padding: 0;
+      }
+
+      sensible-alert
+        > :is(section, div):not([data-title])
+        :is(p, ul, ol):not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      sensible-alert:has(> footer) {
+        padding-inline-end: 4.5rem;
+      }
+
+      sensible-alert > footer {
+        position: absolute;
+        top: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:not(
+          :-webkit-any(
+            :lang(ae),
+            :lang(ar),
+            :lang(arc),
+            :lang(bcc),
+            :lang(bqi),
+            :lang(ckb),
+            :lang(dv),
+            :lang(fa),
+            :lang(glk),
+            :lang(he),
+            :lang(ku),
+            :lang(mzn),
+            :lang(nqo),
+            :lang(pnb),
+            :lang(ps),
+            :lang(sd),
+            :lang(ug),
+            :lang(ur),
+            :lang(yi)
+          )
+        ) {
+        right: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:not(
+          :-moz-any(
+            :lang(ae),
+            :lang(ar),
+            :lang(arc),
+            :lang(bcc),
+            :lang(bqi),
+            :lang(ckb),
+            :lang(dv),
+            :lang(fa),
+            :lang(glk),
+            :lang(he),
+            :lang(ku),
+            :lang(mzn),
+            :lang(nqo),
+            :lang(pnb),
+            :lang(ps),
+            :lang(sd),
+            :lang(ug),
+            :lang(ur),
+            :lang(yi)
+          )
+        ) {
+        right: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:not(
+          :is(
+            :lang(ae),
+            :lang(ar),
+            :lang(arc),
+            :lang(bcc),
+            :lang(bqi),
+            :lang(ckb),
+            :lang(dv),
+            :lang(fa),
+            :lang(glk),
+            :lang(he),
+            :lang(ku),
+            :lang(mzn),
+            :lang(nqo),
+            :lang(pnb),
+            :lang(ps),
+            :lang(sd),
+            :lang(ug),
+            :lang(ur),
+            :lang(yi)
+          )
+        ) {
+        right: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:-webkit-any(
+          :lang(ae),
+          :lang(ar),
+          :lang(arc),
+          :lang(bcc),
+          :lang(bqi),
+          :lang(ckb),
+          :lang(dv),
+          :lang(fa),
+          :lang(glk),
+          :lang(he),
+          :lang(ku),
+          :lang(mzn),
+          :lang(nqo),
+          :lang(pnb),
+          :lang(ps),
+          :lang(sd),
+          :lang(ug),
+          :lang(ur),
+          :lang(yi)
+        ) {
+        left: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:-moz-any(
+          :lang(ae),
+          :lang(ar),
+          :lang(arc),
+          :lang(bcc),
+          :lang(bqi),
+          :lang(ckb),
+          :lang(dv),
+          :lang(fa),
+          :lang(glk),
+          :lang(he),
+          :lang(ku),
+          :lang(mzn),
+          :lang(nqo),
+          :lang(pnb),
+          :lang(ps),
+          :lang(sd),
+          :lang(ug),
+          :lang(ur),
+          :lang(yi)
+        ) {
+        left: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:is(
+          :lang(ae),
+          :lang(ar),
+          :lang(arc),
+          :lang(bcc),
+          :lang(bqi),
+          :lang(ckb),
+          :lang(dv),
+          :lang(fa),
+          :lang(glk),
+          :lang(he),
+          :lang(ku),
+          :lang(mzn),
+          :lang(nqo),
+          :lang(pnb),
+          :lang(ps),
+          :lang(sd),
+          :lang(ug),
+          :lang(ur),
+          :lang(yi)
+        ) {
+        left: 0.5rem;
+      }
+
+      sensible-alert > :not(footer) a[href]:not(.button) {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      sensible-alert > :not(footer) a[href]:not(.button):hover {
+        color: var(--foreground);
+      }
+    }
+
+    /* src/css/entries/alert.css */
+  }
+}

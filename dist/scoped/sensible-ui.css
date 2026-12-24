@@ -757,6 +757,358 @@
       }
     }
 
+    /* src/css/alert.css */
+    @layer components {
+      sensible-alert {
+        position: relative;
+        display: grid;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--card);
+        color: var(--card-foreground);
+        text-align: start;
+        overflow-wrap: anywhere;
+        gap: 0.125rem;
+        width: 100%;
+        padding: 0.5rem 0.625rem;
+        font-size: 0.875rem;
+        line-height: 1.42857;
+      }
+
+      sensible-alert[variant="warning"] {
+        border-color: oklch(0.924 0.12 95.746);
+        background: oklch(0.987 0.022 95.277);
+        color: oklch(0.414 0.112 45.904);
+      }
+
+      sensible-alert[variant="warning"]:is(.dark *) {
+        border-color: oklch(0.414 0.112 45.904);
+        background: oklch(0.279 0.077 45.635);
+        color: oklch(0.987 0.022 95.277);
+      }
+
+      sensible-alert[variant="danger"] {
+        color: var(--destructive);
+        --alert-description: color-mix(
+          in oklab,
+          var(--destructive) 90%,
+          transparent
+        );
+      }
+
+      sensible-alert:has(> svg) {
+        grid-template-columns: auto 1fr;
+        column-gap: 0.5rem;
+      }
+
+      sensible-alert > svg {
+        grid-row: span 2;
+        color: currentColor;
+        width: 1rem;
+        height: 1rem;
+        translate: 0 0.125rem;
+      }
+
+      sensible-alert
+        > :-webkit-any(h1, h2, h3, h4, h5, h6, strong, [data-title]) {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        min-height: 1rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      sensible-alert > :-moz-any(h1, h2, h3, h4, h5, h6, strong, [data-title]) {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        min-height: 1rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      sensible-alert > :is(h1, h2, h3, h4, h5, h6, strong, [data-title]) {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        min-height: 1rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      sensible-alert > :-webkit-any(p, section, div):not([data-title]) {
+        font: inherit;
+        color: var(--alert-description, var(--muted-foreground));
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      @media (min-width: 48rem) {
+        sensible-alert > :-webkit-any(p, section, div):not([data-title]) {
+          text-wrap: pretty;
+        }
+      }
+
+      sensible-alert > :-moz-any(p, section, div):not([data-title]) {
+        font: inherit;
+        color: var(--alert-description, var(--muted-foreground));
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      @media (min-width: 48rem) {
+        sensible-alert > :-moz-any(p, section, div):not([data-title]) {
+          text-wrap: pretty;
+        }
+      }
+
+      sensible-alert > :is(p, section, div):not([data-title]) {
+        font: inherit;
+        color: var(--alert-description, var(--muted-foreground));
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      @media (min-width: 48rem) {
+        sensible-alert > :is(p, section, div):not([data-title]) {
+          text-wrap: pretty;
+        }
+      }
+
+      sensible-alert > :-webkit-any(section, div):not([data-title]) {
+        display: grid;
+        justify-items: start;
+        gap: 0.25rem;
+      }
+
+      sensible-alert > :-moz-any(section, div):not([data-title]) {
+        display: grid;
+        justify-items: start;
+        gap: 0.25rem;
+      }
+
+      sensible-alert > :is(section, div):not([data-title]) {
+        display: grid;
+        justify-items: start;
+        gap: 0.25rem;
+      }
+
+      sensible-alert
+        > :-webkit-any(section, div):not([data-title])
+        :-webkit-any(p, ul, ol) {
+        list-style-position: inside;
+        margin: 0;
+        padding: 0;
+      }
+
+      sensible-alert
+        > :-webkit-any(section, div):not([data-title])
+        :-webkit-any(p, ul, ol):not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      sensible-alert
+        > :-moz-any(section, div):not([data-title])
+        :-moz-any(p, ul, ol) {
+        list-style-position: inside;
+        margin: 0;
+        padding: 0;
+      }
+
+      sensible-alert
+        > :-moz-any(section, div):not([data-title])
+        :-moz-any(p, ul, ol):not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      sensible-alert > :is(section, div):not([data-title]) :is(p, ul, ol) {
+        list-style-position: inside;
+        margin: 0;
+        padding: 0;
+      }
+
+      sensible-alert
+        > :is(section, div):not([data-title])
+        :is(p, ul, ol):not(:last-child) {
+        margin-bottom: 1rem;
+      }
+
+      sensible-alert:has(> footer) {
+        padding-inline-end: 4.5rem;
+      }
+
+      sensible-alert > footer {
+        position: absolute;
+        top: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:not(
+          :-webkit-any(
+            :lang(ae),
+            :lang(ar),
+            :lang(arc),
+            :lang(bcc),
+            :lang(bqi),
+            :lang(ckb),
+            :lang(dv),
+            :lang(fa),
+            :lang(glk),
+            :lang(he),
+            :lang(ku),
+            :lang(mzn),
+            :lang(nqo),
+            :lang(pnb),
+            :lang(ps),
+            :lang(sd),
+            :lang(ug),
+            :lang(ur),
+            :lang(yi)
+          )
+        ) {
+        right: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:not(
+          :-moz-any(
+            :lang(ae),
+            :lang(ar),
+            :lang(arc),
+            :lang(bcc),
+            :lang(bqi),
+            :lang(ckb),
+            :lang(dv),
+            :lang(fa),
+            :lang(glk),
+            :lang(he),
+            :lang(ku),
+            :lang(mzn),
+            :lang(nqo),
+            :lang(pnb),
+            :lang(ps),
+            :lang(sd),
+            :lang(ug),
+            :lang(ur),
+            :lang(yi)
+          )
+        ) {
+        right: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:not(
+          :is(
+            :lang(ae),
+            :lang(ar),
+            :lang(arc),
+            :lang(bcc),
+            :lang(bqi),
+            :lang(ckb),
+            :lang(dv),
+            :lang(fa),
+            :lang(glk),
+            :lang(he),
+            :lang(ku),
+            :lang(mzn),
+            :lang(nqo),
+            :lang(pnb),
+            :lang(ps),
+            :lang(sd),
+            :lang(ug),
+            :lang(ur),
+            :lang(yi)
+          )
+        ) {
+        right: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:-webkit-any(
+          :lang(ae),
+          :lang(ar),
+          :lang(arc),
+          :lang(bcc),
+          :lang(bqi),
+          :lang(ckb),
+          :lang(dv),
+          :lang(fa),
+          :lang(glk),
+          :lang(he),
+          :lang(ku),
+          :lang(mzn),
+          :lang(nqo),
+          :lang(pnb),
+          :lang(ps),
+          :lang(sd),
+          :lang(ug),
+          :lang(ur),
+          :lang(yi)
+        ) {
+        left: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:-moz-any(
+          :lang(ae),
+          :lang(ar),
+          :lang(arc),
+          :lang(bcc),
+          :lang(bqi),
+          :lang(ckb),
+          :lang(dv),
+          :lang(fa),
+          :lang(glk),
+          :lang(he),
+          :lang(ku),
+          :lang(mzn),
+          :lang(nqo),
+          :lang(pnb),
+          :lang(ps),
+          :lang(sd),
+          :lang(ug),
+          :lang(ur),
+          :lang(yi)
+        ) {
+        left: 0.5rem;
+      }
+
+      sensible-alert
+        > footer:is(
+          :lang(ae),
+          :lang(ar),
+          :lang(arc),
+          :lang(bcc),
+          :lang(bqi),
+          :lang(ckb),
+          :lang(dv),
+          :lang(fa),
+          :lang(glk),
+          :lang(he),
+          :lang(ku),
+          :lang(mzn),
+          :lang(nqo),
+          :lang(pnb),
+          :lang(ps),
+          :lang(sd),
+          :lang(ug),
+          :lang(ur),
+          :lang(yi)
+        ) {
+        left: 0.5rem;
+      }
+
+      sensible-alert > :not(footer) a[href]:not(.button) {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      sensible-alert > :not(footer) a[href]:not(.button):hover {
+        color: var(--foreground);
+      }
+    }
+
     /* src/css/badge.css */
     @layer components {
       a > .badge {
